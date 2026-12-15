@@ -1,0 +1,43 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: pip install pillow && python3 build.py
+      - run: npm install
+      - run: npx cap add android
+      - name: Разрешение на камеру и иконка
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application#' "$M"
+          for d in mipmap-mdpi:48 mipmap-hdpi:72 mipmap-xhdpi:96 mipmap-xxhdpi:144 mipmap-xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}
+            python3 - "$n" "$s" <<'PY'
+          import sys
+          from PIL import Image
+          n,s=sys.argv[1],int(sys.argv[2])
+          im=Image.open("www/icon-512.png").resize((s,s),Image.LANCZOS)
+          for f in ("ic_launcher.png","ic_launcher_round.png","ic_launcher_foreground.png"):
+              im.save(f"android/app/src/main/res/{n}/{f}")
+          PY
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+      - run: npx cap sync android
+      - name: Сборка
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotik-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

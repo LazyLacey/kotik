@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Собирает папку www/ (сайт/PWA) из dragon.html + src/*. Запуск: python3 build.py"""
+import glob, json, os, re, shutil, sys, time
+from PIL import Image
+here = os.path.dirname(os.path.abspath(__file__))
+os.chdir(here)
+SRC = os.environ.get("DRAGON_HTML", os.path.join(here, "..", "dragon.html"))
+if not os.path.exists(SRC): SRC = os.path.join(here, "dragon.html")
+ASSETS = os.path.join(here, "assets")
+shutil.rmtree("www", ignore_errors=True); os.makedirs("www")
+html = open(SRC, encoding="utf-8").read()
+html = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", html)
+head = '''<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#301e39">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Котик">
+<script src="config.js"></script>
+<script src="ai.js"></script>
+'''
+html = html.replace('<title>', head + '<title>', 1)
+# тренер без токена и подробные ошибки
+html = html.replace('function coach(){if(!sample)', 'function coach(){if(window.kotikToken&&!window.kotikToken.has()&&window.tokenCard)return tokenCard();if(!sample)', 1)
+html = html.replace('reply.content=e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":"Не получилось ответить, попробуй ещё раз."',
+                    'reply.content=window.aiErr?aiErr(e):"Не получилось ответить, попробуй ещё раз."', 1)
+html = html.replace('m.err=e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":e&&e.code==="not_granted"',
+                    'm.err=window.aiErr&&e&&e.code?aiErr(e):e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":e&&e.code==="not_granted"', 1)
+# регистрация service worker
+html = html.replace('</body>', '<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>\n</body>', 1)
+open("www/index.html", "w", encoding="utf-8").write(html)
+# файлы
+pat = ["cat-*.webp", "f-*.png", "fon2.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "zxing.min.js"]
+skip = {"m-peek.webp", "m-peek.bak.webp"}
+n = 0
+for p in pat:
+    for f in glob.glob(os.path.join(ASSETS, p)):
+        if os.path.basename(f) in skip: continue
+        shutil.copy(f, "www"); n += 1
+for f in ["ai.js", "config.js", "manifest.webmanifest"]:
+    shutil.copy(os.path.join("src", f), "www")
+# иконки из кота
+cat = Image.open(os.path.join(ASSETS, "cat-joy.webp")).convert("RGBA")
+def icon(size, pad):
+    bg = Image.new("RGBA", (size, size), (0x30, 0x1e, 0x39, 255))
+    box = int(size * (1 - 2 * pad)); k = min(box / cat.width, box / cat.height)
+    c = cat.resize((int(cat.width * k), int(cat.height * k)), Image.LANCZOS)
+    bg.alpha_composite(c, ((size - c.width) // 2, (size - c.height) // 2)); return bg.convert("RGB")
+icon(192, .08).save("www/icon-192.png"); icon(512, .08).save("www/icon-512.png")
+icon(512, .2).save("www/icon-maskable-512.png"); icon(180, .08).save("www/apple-touch-icon.png")
+files = sorted(os.listdir("www"))
+sw = open("src/sw.js", encoding="utf-8").read().replace("__VERSION__", "kotik-" + str(int(time.time()))).replace("__FILES__", json.dumps(["./"] + [f for f in files if f != "sw.js"], ensure_ascii=False))
+open("www/sw.js", "w", encoding="utf-8").write(sw)
+print("ok", len(os.listdir("www")), "files")

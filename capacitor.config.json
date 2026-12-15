@@ -1,0 +1,7 @@
+{
+  "appId": "ru.anika.kotik",
+  "appName": "Котик",
+  "webDir": "www",
+  "backgroundColor": "#301e39",
+  "android": { "allowMixedContent": false }
+}
