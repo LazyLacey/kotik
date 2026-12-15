@@ -6,5 +6,5 @@ compatibility_date = "2025-01-01"
 PROVIDER = "anthropic"
 MODEL_COACH = "claude-sonnet-5-5"
 MODEL_VISION = "claude-haiku-5-5"
-ALLOWED_ORIGINS = "https://lazylacey.github.io,https://localhost"
+ALLOWED_ORIGINS = "https://kotik.krahobory5273.workers.dev,https://lazylacey.github.io,https://localhost"
 # Секреты APP_TOKEN и API_KEY задаются отдельно, в файл их не пиши.
