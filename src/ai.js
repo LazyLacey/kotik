@@ -2,7 +2,7 @@
 (function () {
   if (window.claude) return;
   var cfg = window.KOTIK || {};
-  var api = function () { return String(cfg.api || "").replace(/\/$/, ""); };
+  var api = function () { var u = String(cfg.api || "").replace(/\/$/, ""); return /ТВОЙ|^$/.test(u) ? "" : u; };
   var tok = function () { try { return localStorage.getItem("kotik_token") || ""; } catch (e) { return ""; } };
   function err(code) { var e = new Error(code); e.code = code; return e; }
   window.kotikToken = {
@@ -11,7 +11,7 @@
   };
   window.aiErr = function (e) {
     var c = e && e.code;
-    if (c === "no_api") return "Не задан адрес сервера. Заполни config.js.";
+    if (c === "no_api") return "ИИ пока не подключён. Выбери продукты из списка или найди штрихкод.";
     if (c === "no_token") return "Сначала введи код доступа во вкладке «Тренер».";
     if (c === "bad_token") return "Код доступа не подошёл. Введи заново во вкладке «Тренер».";
     if (c === "rate_limited") return "Лимит запросов, попробуй позже.";
@@ -48,6 +48,7 @@
   window.claude = { use: async function (n) { return n === "sample" ? sample : null; } };
 
   window.tokenCard = function () {
+    if (!api()) return '<div class="card"><h2>Тренер</h2><p>ИИ-тренер пока не подключён. Остальное приложение работает: вылазки, меню, штрихкоды, подсчёт КБЖУ.</p></div>';
     return '<div class="card"><h2>Тренер</h2><p>Введи код доступа, который ты задала на сервере. Он сохранится на этом телефоне.</p>' +
       '<p class="row"><input id="tok" type="password" autocomplete="off" placeholder="код доступа" style="flex:1"></p>' +
       '<button class="p" data-a="settok">Сохранить</button></div>';
