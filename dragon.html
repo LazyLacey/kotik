@@ -27,7 +27,7 @@ input{font:16px PS,monospace;width:100%;padding:12px 8px;background:var(--dark);
 .top{display:flex;justify-content:space-between;gap:16px;padding:2px 4px 12px}
 .pill{flex:1;display:flex;align-items:center;gap:10px;background:var(--dark);padding:5px 10px;height:40px}.pill img{height:26px}
 .bar{flex:1;height:10px;background:var(--card)}.bar i{display:block;height:100%;background:var(--gold)}
-.scene{position:relative;margin:0 -14px 14px;height:clamp(250px,calc(100dvh - 395px),460px);overflow:hidden;border-block:4px solid var(--dark)}
+.scene{position:relative;margin:0 -14px 14px;height:clamp(250px,calc(var(--H,100dvh) - 395px),460px);overflow:hidden;border-block:4px solid var(--dark)}
 .stage{position:absolute;left:0;width:100%;top:83%;transform:translateY(-64%)}
 .stage img.bg{display:block;width:100%}
 .stage img.cat{position:absolute;bottom:32%;height:auto;filter:drop-shadow(0 4px 3px rgba(40,15,10,.5))}
@@ -58,8 +58,8 @@ button.step{width:48px;height:48px;border-width:10px;border-image:url(f-pill.png
 nav button{display:flex;align-items:center;justify-content:center;padding:0;height:56px}
 nav img{display:block;margin:0;height:30px;width:40px;object-fit:contain;position:relative;top:-2px}
 main.h{padding:0}
-.home{position:relative;height:calc(100dvh - 80px);min-height:520px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.home .stage{top:min(0px,calc(100dvh - 318px - min(117vw,540px)));transform:none}
+.home{position:relative;height:calc(var(--H,100dvh) - 80px);min-height:520px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.home .stage{top:min(0px,calc(var(--H,100dvh) - 318px - min(117vw,540px)));transform:none}
 .home .top{position:relative;padding:12px 14px}
 .panel{position:relative;padding:36px 14px 4px;background:linear-gradient(transparent,rgba(48,30,57,.82) 44px,var(--bg) 85%)}
 .panel .big{height:58px;margin-bottom:6px}.big img{height:32px}
@@ -108,6 +108,7 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 <main id="app"><div class="card">Котик просыпается…</div></main>
 <nav id="nav"></nav>
 <script>
+const setH=()=>{try{document.documentElement.style.setProperty("--H",window.innerHeight+"px")}catch(e){}};setH();addEventListener("resize",setH);addEventListener("orientationchange",setH);if(window.visualViewport)visualViewport.addEventListener("resize",setH);
 ["m-peek2.webp","m-fat.webp","m-carb.webp","m-fiber.webp","m-camera.webp","m-back.webp","m-check.webp","m-fire.webp","m-muscle.webp","m-note.webp","m-pencil.webp"].forEach(u=>{const i=new Image();i.src=u;(window._pre=window._pre||[]).push(i)});
 const TREE={
 push:{n:"Отжимание",l:[["От стены","Тело прямое, локти под 45°."],["От столешницы","Грудь к краю, корпус одной линией."],["От дивана","Руки на сиденье, живот и попа напряжены."],["Медленное опускание с пола","Вниз за 3–5 секунд, вверх как угодно."],["Полное отжимание","Грудь почти до пола."]]},
