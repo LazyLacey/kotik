@@ -29,6 +29,12 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .wsex button{flex:1;font-size:12px}.wopt{display:flex;align-items:center;gap:12px;width:calc(100% - 8px);text-align:left;margin:0 4px 10px;min-height:76px}.wopt img,.wchk img{width:44px;height:44px;flex:none}.wopt span{font-size:11px;line-height:1.5}
 .wgear{padding:4px}.wchk{display:flex;align-items:center;gap:10px;width:100%;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;padding:6px 4px;text-align:left}.wchk span{flex:1;font-size:11px}.wchk b{width:26px;height:26px;line-height:26px;text-align:center;background:var(--dark);box-shadow:0 0 0 3px var(--line);color:var(--gold)}.wchk.on b{box-shadow:0 0 0 3px var(--gold)}
 .wq small{display:block;margin-bottom:8px;line-height:1.6}.wq .row{gap:6px;flex-wrap:nowrap}.wq button{flex:1;min-width:0;height:44px;padding:0 2px;font-size:10px;border-width:9px}.wres{display:flex;align-items:center;gap:12px}.wres img{width:40px;height:40px}.wres b{font-size:12px;line-height:1.6}
+.tsum{margin-bottom:8px}.tmap{position:relative;height:min(62dvh,560px);overflow:auto;-webkit-overflow-scrolling:touch;background:#26142a;box-shadow:0 0 0 4px var(--line);margin:4px 4px 10px;touch-action:pan-x pan-y}
+.tcan{position:relative;width:calc(1280px*var(--z));height:calc(1280px*var(--z))}.tcan>*{transform-origin:0 0}.tcan svg,.tcan .tcat,.tcan .tn,.tcan .tbl{position:absolute}.tcan svg{left:0;top:0;transform:scale(var(--z))}
+.tl{stroke:#6b3450;stroke-width:5}.tl.on{stroke:var(--gold)}.tl.cb{stroke-dasharray:6 10;stroke-width:3;opacity:.55}.tl.cb.on{opacity:1}
+.tn{width:64px;height:64px;margin:calc(-32px*var(--z)) 0 0 calc(-32px*var(--z));padding:0;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;transform:scale(var(--z))}
+.tn .fr{position:absolute;inset:0;width:64px;height:64px}.tn .ti{position:absolute;left:14px;top:14px;width:36px;height:36px;object-fit:contain}.tn.lock .ti{opacity:.35;filter:grayscale(.7)}.tn .tck{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px}.tn.open .fr{animation:tpulse 1.6s ease-in-out infinite}@keyframes tpulse{50%{filter:brightness(1.35) drop-shadow(0 0 6px #f5b52e)}}@media (prefers-reduced-motion:reduce){.tn.open .fr{animation:none}}.tn.sel{outline:3px dashed var(--ink);outline-offset:3px}.tn.t-boss .ti{left:12px;top:14px;width:40px;height:40px}
+.tcat{width:110px;height:auto;margin:calc(-62px*var(--z)) 0 0 calc(-55px*var(--z));transform:scale(var(--z))}.tbl{font-size:10px;color:var(--ink);background:#26142acc;padding:3px 5px;white-space:nowrap;transform:translate(-50%,-50%) scale(var(--z))}.tzoom{justify-content:center;gap:8px}.tzoom button{min-width:56px;height:48px}
 textarea{font:12px/1.4 monospace;width:100%;background:var(--dark);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:8px;margin:4px 0}
 input{font:16px PS,monospace;width:100%;padding:12px 8px;background:var(--dark);color:var(--ink);margin:4px 0}
 .top{display:flex;justify-content:space-between;gap:16px;padding:2px 4px 12px}
@@ -122,7 +128,7 @@ push:{n:"Отжимание",l:[["От стены","Тело прямое, ло�
 pull:{n:"Подтягивание",l:[["Тяга гантели в наклоне","Рука и колено на опоре, гантель тянешь к поясу."],["Тяга тяжелее с паузой","Секунду держишь вверху."],["Вис на турнике","Плечи вниз от ушей. Вместо повторов секунды."],["Медленное опускание с турника","Залезла со стула, вниз 3–5 секунд."],["Подтягивание","Подбородок над перекладиной."]]},
 legs:{n:"Пистолетик",l:[["Присед до стула","Колени по направлению носков."],["Присед с гантелью у груди","Спина ровная, пятки на полу."],["Выпад назад","На каждую ногу."],["Болгарский присед","Задняя нога на диване."],["Пистолетик на стул","Садишься на одной ноге."]]},
 split:{n:"Шпагат",l:[["Растяжка в выпаде","30–60 секунд на сторону."],["Полушпагат","Носок на себя, спина длинная."],["Шпагат на высоких подушках","Таз опирается, без боли."],["Подушки ниже","Убираешь по одной."],["Шпагат","Без рывков."]]}};
-const SHOP=[["beanie","Вязаная шапочка",30],["glasses","Круглые очки",30],["crown","Золотая корона",150],["scarf","Полосатый шарф",40],["plant","Горшок с цветком",50],["lamp","Настольная лампа",60],["skates","Ролики",80],["sewing","Швейная машинка",100],["books","Стопка книг",60],["fish","Плюшевая рыбка",40],["trophy","Кубок",200],["gift","Подарок",120]];
+const SHOP=[["beanie","Вязаная шапочка",30],["glasses","Круглые очки",30],["crown","Золотая корона",150],["scarf","Полосатый шарф",40],["plant","Горшок с цветком",50],["lamp","Настольная лампа",60],["skates","Ролики",80],["sewing","Швейная машинка",100],["books","Стопка книг",60],["fish","Плюшевая рыбка",40],["trophy","Кубок",200],["gift","Подарок",120],["glove","Боксёрская перчатка",null],["medal","Медаль",null],["headband","Повязка",null],["pillow","Подушка-звезда",null],["bandana","Бандана",null],["backpack","Рюкзачок",null]];
 const TIX=[["rest","Вечер без дел","Никаких вылазок и угрызений.",80],["sweet","Сладкое без вины","Любая вкусняшка, не считается.",50],["fabric","Ткань или выкройка","Покупаешь себе для шитья.",150],["skate","Покатушки","Час на роликах только для себя.",100]];
 const MODES=[["full","Полная","20 минут, всё тело"],["quick","Быстрая","10 минут, два упражнения"],["dance","Под музыку","Танцы и силовые вперемешку"],["stretch","Растяжка","Для ленивых дней"],["upper","Верх и пресс","Руки, спина, живот"],["lower","Ноги и попа","Приседы и мостики"],["random","Сюрприз","Выбери за меня"]];
 const POOL={warm:[["Разминка-танец","Один трек, танцуй как угодно."],["Суставная разминка","Плечи, таз, колени, по 10 кругов."],["Звёздочки","3 раза по 20 секунд."],["Колени вверх на месте","2 минуты, руки помогают."]],
@@ -133,8 +139,8 @@ stretch:[["Скрутка лёжа","Колени в сторону, 60 секу
 const pk1=a=>a[Math.floor(Math.random()*a.length)],smp=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
 const stp=(t,d,sets,rest)=>({t,d,sets,rest,done:0});
 const fromPool=(k,n,sets,rest)=>smp(POOL[k],n).map(x=>stp(x[0],x[1],sets,rest));
-const tr=k=>{const x=TREE[k].l[Math.min(S.lv[k],4)];return stp(x[0],x[1]+" 3 подхода, в запасе 1–2 повтора.",3,45)};
-const splitStep=()=>{const x=TREE.split.l[Math.min(S.lv.split,4)];return stp(x[0],x[1]+" По разу на сторону.",2,15)};
+const tr=k=>{const n=curEx(k);return stp(n.n,n.desc+" 3 подхода, в запасе 1–2 повтора.",3,45)};
+const splitStep=()=>{const n=curEx("flex");return stp(n.n,n.desc+" По разу на сторону.",2,15)};
 function build(m){if(m==="random")m=pk1(MODES.slice(0,6))[0];
  const W=()=>fromPool("warm",1,1,0),St=n=>fromPool("stretch",n,1,0);
  const o={full:()=>[...W(),tr("push"),tr("pull"),tr("legs"),...fromPool("glute",1,3,45),splitStep()],
@@ -175,12 +181,125 @@ function home(){
  <button class="big" style="width:calc(100% - 8px)" data-a="rest"><img src="i-cal.webp" alt=""><span>Привал<small>нет сил, один подход</small></span></button>
  <div class="mini"><span><img src="m-fire.webp" alt="Калории">${totals().k}<small>/${KCAL}</small></span><span><img src="m-muscle.webp" alt="Белок">${totals().p}<small>/${PROT} г</small></span></div>
  <div class="row meals">${[["Завтрак","apple"],["Обед","bowl"],["Ужин","bottle"]].map(([m,i])=>`<button data-a="eat" data-v="${m}" class="${f.includes(m)?"on":""}" aria-pressed="${f.includes(m)}"><img src="i-${i}.webp" alt="">${m}</button>`).join("")}</div></div></div>`}
-function tree(){return (flash==="crown"?`<div class="card" style="text-align:center"><img src="cat-crown.webp" alt="Котик в короне" style="width:170px"><h2>Новый уровень!</h2></div>`:"")+Object.entries(TREE).map(([k,b])=>{const c=S.lv[k];return `<div class="card"><h2>${b.n}</h2>${k==="split"?'<img src="cat-stretch.webp" alt="" style="float:right;width:90px">':""}${b.l.map((x,i)=>`<div class="lvl ${i>c?"mut":""}"><img class="ic" src="i-${i<c?"check":i===c?"flag":"lock"}.webp" alt="${i<c?"пройден":i===c?"сейчас":"закрыт"}: ">${x[0]}</div>`).join("")}
- <p class="row">${c<5?`<button data-a="up" data-v="${k}">${ask===k?"Точно: 3×8 чисто?":"Уровень пройден"}</button>`:'<span><img class="ic" src="i-trophy.webp" alt="">Трюк твой!</span>'}${c>0?`<button data-a="down" data-v="${k}">Вернуть назад</button>`:""}</p></div>`}).join("")+`<small>Условие: 3 подхода по 8 (медленные опускания 3 по 5, вис 3 по 20 секунд).</small>`}
+const BR={push:["Руки","b-push",-90],pull:["Спина","b-pull",-45],legs:["Ноги","b-legs",0],flex:["Гибкость","b-flex",45],core:["Кор","b-core",90],bal:["Баланс","b-bal",135],end:["Выносливость","b-end",180],hab:["Привычки","b-hab",225]};
+// [id, ветка, глубина, полоса, тип, название, как делать, требования ("a,b" все; "a|b" любой), награда]
+const NODES=[
+["p1","push",1,0,"ex","Отжимание от стены","Тело прямое, локти под 45°. 3×10."],
+["p2","push",2,0,"ex","От столешницы","Грудь к краю, корпус одной линией. 3×10.","p1"],
+["p3","push",3,0,"ex","От дивана","Руки на сиденье, живот и попа напряжены. 3×8.","p2"],
+["pP","push",3,1,"perk","Сильные лапки","+5% монет за вылазки.","p3"],
+["p4a","push",4,-.6,"ex","Узкие от дивана","Локти вдоль тела, работает трицепс. 3×8.","p3"],
+["p4b","push",4,.6,"ex","Широкие от дивана","Руки шире плеч, работает грудь. 3×8.","p3"],
+["p5","push",5,0,"ex","Медленное опускание с пола","Вниз за 3–5 секунд, вверх с колен. 3×5.","p4a|p4b"],
+["p6","push",6,0,"ex","Полное отжимание","Грудь почти до пола. 3×5.","p5"],
+["pX","push",7,0,"boss","Испытание: 10 отжиманий","Десять полных отжиманий подряд.","p6","glove"],
+["p7","push",8,0,"ex","Отжимания с паузой","Секунда внизу, без отдыха на полу. 3×6.","pX"],
+["u1","pull",1,0,"ex","Тяга гантели в наклоне","Рука и колено на опоре, гантель к поясу. 3×10."],
+["u2","pull",2,0,"ex","Тяга с паузой вверху","Секунду держишь гантель у пояса. 3×10.","u1"],
+["u3","pull",3,0,"ex","Супермен","Лёжа на животе поднимаешь руки и ноги, 2 секунды вверху. 3×10.","u2"],
+["uP","pull",3,-1,"perk","Ровная спинка","+5% монет за вылазки.","u3"],
+["u4a","pull",4,-.6,"ex","Вис на турнике","Плечи вниз от ушей. 3×20 секунд.","u3"],
+["u4b","pull",4,.6,"ex","Тяга резинки к груди","Сидя, локти назад, лопатки вместе. 3×12.","u3"],
+["u5","pull",5,-.6,"ex","Медленное опускание с турника","Залезла со стула, вниз 3–5 секунд. 3×4.","u4a"],
+["u5b","pull",5,.6,"ex","Тяга резинки одной рукой","По 10 на руку, корпус не крутится.","u4b"],
+["u6","pull",6,-.6,"ex","Подтягивание","Подбородок над перекладиной. 3×1–3.","u5"],
+["uX","pull",7,-.6,"boss","Испытание: 3 подтягивания","Три подтягивания подряд.","u6","medal"],
+["l1","legs",1,0,"ex","Присед до стула","Колени по направлению носков. 3×12."],
+["l2","legs",2,0,"ex","Присед","Пятки на полу, спина ровная. 3×15.","l1"],
+["l3","legs",3,0,"ex","Присед с гантелью у груди","Гантель у груди, локти вниз. 3×12.","l2"],
+["lP","legs",3,1,"perk","Крепкие лапы","+5% монет за вылазки.","l3"],
+["l4a","legs",4,-.6,"ex","Выпад назад","По 10 на ногу, колено не падает внутрь.","l3"],
+["l4b","legs",4,.6,"ex","Мостик на одной ноге","По 10 на ногу, вверху пауза.","l3"],
+["l5","legs",5,0,"ex","Болгарский присед","Задняя нога на диване. По 8 на ногу.","l4a|l4b"],
+["l6","legs",6,0,"ex","Пистолетик на стул","Садишься на одной ноге. По 5 на ногу.","l5"],
+["lX","legs",7,0,"boss","Испытание: пистолетики","По 5 пистолетиков на стул на каждую ногу подряд.","l6","headband"],
+["l7","legs",8,0,"ex","Полный пистолетик","Без опоры, можно держаться за дверь. По 3.","lX"],
+["f1","flex",1,0,"ex","Растяжка в выпаде","30–60 секунд на сторону."],
+["f2","flex",2,0,"ex","Полушпагат","Носок на себя, спина длинная. 60 секунд.","f1"],
+["f3","flex",3,0,"ex","Складка сидя","Тянись грудью к ногам. 60 секунд.","f2"],
+["fP","flex",3,-1,"perk","Гибкий хвост","+5% монет за вылазки.","f3"],
+["f4a","flex",4,-.6,"ex","Продольный на подушках","Таз опирается, без боли. 60 секунд на сторону.","f3"],
+["f4b","flex",4,.6,"ex","Бабочка и лягушка","По 60 секунд, колени вниз мягко.","f3"],
+["f5a","flex",5,-.6,"ex","Продольный ниже","Убираешь подушки по одной.","f4a"],
+["f5b","flex",5,.6,"ex","Поперечный на подушках","Ноги в стороны, опора под тазом.","f4b"],
+["f6a","flex",6,-.6,"ex","Продольный шпагат","Без рывков, дыши.","f5a"],
+["f6b","flex",6,.6,"ex","Поперечный шпагат","Без рывков, дыши.","f5b"],
+["fX","flex",7,0,"boss","Испытание: шпагат 30 секунд","Любой шпагат без опоры полминуты.","f6a|f6b","pillow"],
+["c1","core",1,0,"ex","Мёртвый жук","Поясница прижата. 3×8 на сторону."],
+["c2","core",2,0,"ex","Планка 30 секунд","Живот втянут, попа не торчит."],
+["c3","core",3,0,"ex","Боковая планка с колен","По 20 секунд на сторону.","c2"],
+["cP","core",3,1,"perk","Стальной животик","+5% монет за вылазки.","c3"],
+["c4","core",4,0,"ex","Лодочка","Лёжа на спине, плечи и ноги над полом. 3×20 секунд.","c3"],
+["c5","core",5,0,"ex","Планка 60 секунд","Минута ровно.","c4"],
+["c6","core",6,0,"ex","Подъём ног лёжа","Поясница прижата. 3×10.","c5"],
+["cX","core",7,0,"boss","Испытание: планка 2 минуты","Две минуты без остановки.","c6","bandana"],
+["c7","core",8,0,"ex","Уголок на стуле","Руки на сиденье, ноги вверх. 3×10 секунд.","cX"],
+["b1","bal",1,0,"ex","На одной ноге 30 секунд","На каждую ногу."],
+["b2","bal",2,0,"ex","С закрытыми глазами","15 секунд на каждую ногу.","b1"],
+["b3","bal",3,0,"ex","Ласточка","20 секунд на ногу, спина ровная.","b2"],
+["b4","bal",4,0,"ex","Ходьба по линии на носках","10 шагов туда и обратно.","b3"],
+["bX","bal",5,0,"boss","Испытание: ласточка 30 секунд","На каждую ногу без касания пола.","b4"],
+["e1","end",1,0,"ex","Шаги на месте","3 минуты без остановки."],
+["e2","end",2,0,"ex","Звёздочки","3 раза по 30 секунд.","e1"],
+["e3","end",3,0,"ex","Колени вверх","1 минута в хорошем темпе.","e2"],
+["eP","end",3,1,"perk","Неутомимый","+5% монет за вылазки.","e3"],
+["e4","end",4,0,"ex","Скакалка","Настоящая или воображаемая, 2 минуты.","e3"],
+["e5","end",5,0,"ex","Интервалы 20/10","4 раунда: 20 секунд работы, 10 отдыха.","e4"],
+["e6","end",6,0,"ex","Бёрпи без прыжка","8 повторов в спокойном темпе.","e5"],
+["eX","end",7,0,"boss","Испытание: табата","8 раундов 20/10 без пропусков.","e6","backpack"],
+["h1","hab",1,0,"hab","Стакан воды утром","7 дней подряд."],
+["h2","hab",2,0,"hab","Белок в каждом приёме","3 дня подряд.","h1"],
+["h3","hab",3,0,"hab","Прогулка 20 минут","5 дней за неделю.","h2"],
+["hP","hab",3,-1,"perk","Пледик","Один пропущенный день серии не сгорит.","h3"],
+["h4","hab",4,0,"hab","Сон до полуночи","5 дней за неделю.","h3"],
+["h5","hab",5,0,"hab","Записывать еду неделю","Каждый день хотя бы один приём.","h4"],
+["h6","hab",6,0,"hab","Овощ в обед","7 дней подряд.","h5"],
+["x1","push",4.4,"pull","combo","Отжимание с тягой","Из упора лёжа тянешь гантель к поясу. По 5 на руку.","p3,u2"],
+["x2","pull",4.4,"legs","combo","Становая с гантелями","Спина ровная, таз назад. 3×10.","u2,l3"],
+["x3","legs",4.4,"flex","combo","Казачий присед","Широко, перекат с ноги на ногу. По 6.","l3,f3"],
+["x4","flex",4.4,"core","combo","Мостик с пола","Руки у ушей, толкаешь пол. 3×5 секунд.","f3,c4"],
+["x5","core",4.4,"bal","combo","Стойка у стены","Ноги на стене, руки прямые. 3×15 секунд.","c5,b3"],
+["x6","bal",4.4,"end","combo","Прыжки на одной ноге","По 15 на ногу.","b2,e3"],
+["x7","end",4.4,"hab","combo","Активный день","8000 шагов за день.","e2,h3"],
+["x8","hab",4.4,"push","combo","Утренняя зарядка","5 минут каждое утро неделю.","h1,p2"]];
+const ND={};NODES.forEach(r=>{const[id,b,d,lane,t,n,desc,req,rw]=r;ND[id]={id,b,d,lane,t,n,desc,req:req||"",rw}});
+const OLD={push:["p1","p2","p3","p5","p6"],pull:["u1","u2","u4a","u5","u6"],legs:["l1","l3","l4a","l5","l6"],split:["f1","f2","f4a","f5a","f6a"]};
+function tdone(){S.tree=S.tree||{done:{}};S.tree.done=S.tree.done||{};return S.tree.done}
+function syncLv(){const d=tdone();Object.entries(OLD).forEach(([k,ch])=>{const n=Math.min(Number(S.lv&&S.lv[k])||0,ch.length);for(let i=0;i<n;i++){const id=ch[i];d[id]=d[id]||1;
+ const nd=ND[id];if(nd&&nd.req)nd.req.split(",").forEach(g=>{if(!g.split("|").some(x=>d[x]))d[g.split("|")[0]]=d[g.split("|")[0]]||1})}})}
+function reqOk(n){const d=tdone();return !n.req||n.req.split(",").every(g=>g.split("|").some(x=>d[x]))}
+function nstate(n){return tdone()[n.id]?"done":reqOk(n)?"open":"lock"}
+function perks(){const d=tdone();return NODES.filter(r=>r[4]==="perk"&&d[r[0]]&&r[0]!=="hP").length}
+function curEx(b){const list=NODES.filter(r=>r[1]===b&&(r[4]==="ex")).map(r=>ND[r[0]]).sort((a,c)=>a.d-c.d);
+ return list.find(n=>nstate(n)==="open")||list.filter(n=>nstate(n)==="done").pop()||list[0]}
+function npos(n){const C=640,R=r=>40+r*96,L=74;let ang;if(n.t==="combo"){const a1=BR[n.b][2],a2=BR[n.lane][2];ang=(a1+(((a2-a1+540)%360)-180)/2)*Math.PI/180;return [C+R(n.d)*Math.cos(ang),C+R(n.d)*Math.sin(ang)]}
+ ang=BR[n.b][2]*Math.PI/180;const px=-Math.sin(ang),py=Math.cos(ang);return [C+R(n.d)*Math.cos(ang)+n.lane*L*px,C+R(n.d)*Math.sin(ang)+n.lane*L*py]}
+let tsel=null;
+function tree(){const d=tdone(),tot=NODES.length,dn=Object.keys(d).filter(k=>ND[k]).length;
+ const lines=NODES.flatMap(r=>{const n=ND[r[0]],[x2,y2]=npos(n);if(!n.req)return [`<line x1="640" y1="640" x2="${x2}" y2="${y2}" class="tl ${d[n.id]?"on":""}"/>`];
+  return n.req.split(/[,|]/).filter(x=>ND[x]).map(x=>{const[x1,y1]=npos(ND[x]);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="tl ${d[n.id]&&d[x]?"on":""} ${n.t==="combo"?"cb":""}"/>`})}).join("");
+ const nodes=NODES.map(r=>{const n=ND[r[0]],[x,y]=npos(n),st=nstate(n),fr=n.t==="boss"?(st==="done"?"done":st==="open"?"boss":"lock"):st,ic=n.t==="perk"?"i-star":n.t==="combo"?"i-paw":n.t==="boss"&&n.rw?"item-"+n.rw:BR[n.b][1];
+  return `<button class="tn ${st} t-${n.t} ${tsel===n.id?"sel":""}" style="left:calc(${x}px*var(--z));top:calc(${y}px*var(--z))" data-a="tsel" data-v="${n.id}" aria-label="${esc(n.n)}"><img class="fr" src="n-${fr==="done"?"open":fr}.webp" alt=""><img class="ti" src="${ic}.webp" alt="">${st==="done"?'<img class="tck" src="i-check.webp" alt="пройдено">':""}</button>`}).join("");
+ const labels=Object.entries(BR).map(([k,[nm,,a]])=>{const md=Math.max(...NODES.filter(r=>r[1]===k&&r[4]!=="combo").map(r=>r[2])),r=a*Math.PI/180,R=40+(md+.75)*96;return `<span class="tbl" style="left:calc(${Math.round(640+R*Math.cos(r))}px*var(--z));top:calc(${Math.round(640+R*Math.sin(r))}px*var(--z))">${nm}</span>`}).join("");
+ return (flash==="crown"?`<div class="card" style="text-align:center"><img src="cat-crown.webp" alt="Котик в короне" style="width:170px"><h2>Новый трюк!</h2></div>`:"")+
+ `<div class="card tsum"><h2>Дерево трюков</h2><small>Открыто ${dn} из ${tot}. Двигай карту пальцем, нажми на кружок.</small></div>
+ <div class="tmap" id="tmap"><div class="tcan" style="--z:${tz}"><svg width="1280" height="1280" aria-hidden="true">${lines}</svg><img class="tcat" style="left:calc(640px*var(--z));top:calc(640px*var(--z))" src="cat-joy.webp" alt="Котик в центре дерева">${labels}${nodes}</div></div>
+ <p class="row tzoom"><button data-a="tz" data-v="-1" aria-label="Отдалить">-</button><button data-a="tz" data-v="0">Котик</button><button data-a="tz" data-v="1" aria-label="Приблизить">+</button></p>${tsel?tcard(ND[tsel]):""}`}
+let tz=1;
+function tcard(n){const st=nstate(n),tn={ex:"Упражнение",perk:"Перк",boss:"Испытание",combo:"Комбо",hab:"Привычка"}[n.t],need=n.req?n.req.split(",").map(g=>g.split("|").map(x=>ND[x]?ND[x].n:x).join(" или ")).join(", "):"";
+ const cur=n.t==="ex"&&curEx(n.b).id===n.id;
+ return `<div class="card tcard" id="tcard"><p class="row" style="gap:10px;flex-wrap:nowrap"><img src="${BR[n.b][1]}.webp" alt="" style="width:44px;height:44px"><span><small>${BR[n.b][0]} · ${tn}</small><br><b>${esc(n.n)}</b></span></p><p>${esc(n.desc)}</p>
+ ${n.rw?`<p class="row" style="gap:8px"><img src="item-${n.rw}.webp" alt="" style="width:36px;height:36px"><small>Награда для котика</small></p>`:""}
+ ${cur?`<p><small>Сейчас попадает в вылазки.</small></p>`:""}
+ ${st==="done"?`<p><img class="ic" src="i-check.webp" alt="">Пройдено</p>`:st==="lock"?`<p class="mut"><img class="ic" src="i-lock.webp" alt="">Сначала: ${esc(need)}</p>`:
+  `<button class="p" data-a="tdo" data-v="${n.id}">${ask==="t"+n.id?(n.t==="perk"?"Точно взять?":"Точно получилось?"):n.t==="perk"?"Взять перк":n.t==="boss"?"Испытание пройдено":"Умею, засчитать"}</button>`}</div>`}
+function centerMap(){const m=document.getElementById("tmap");if(!m)return;const c=m.querySelector(".tcan");const s=tz;
+ let x=640*s-m.clientWidth/2,y=640*s-m.clientHeight/2;if(tsel&&ND[tsel]){const p=npos(ND[tsel]);x=p[0]*s-m.clientWidth/2;y=p[1]*s-m.clientHeight/2}m.scrollLeft=x;m.scrollTop=y}
+
 function shop(){const c=Number(S.coins)||0,own=S.own||[],tx=S.tix||{};
  return `<div class="mtop"><button class="back" data-a="tab" data-v="home" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Лавка</h2></div>
  <div class="card"><p class="row" style="justify-content:space-between"><span><img class="ic" src="i-coin.webp" alt="Монеты">${c}</span><span>${own.length}/${SHOP.length} на полке</span></p></div>
- <div class="card"><h2>Полка</h2><div class="shelf">${SHOP.map(([id,n,p])=>{const h=own.includes(id);return `<div class="slot ${h?"has":""}"><img src="item-${id}.webp" alt="${h?n:"Закрыто"}"><small>${h?n:p+" монет"}</small>${h?"":`<button data-a="buy" data-v="${id}" ${c<p?"disabled":""}>${ask===id?"Точно?":"Взять"}</button>`}</div>`}).join("")}</div></div>
+ <div class="card"><h2>Полка</h2><div class="shelf">${SHOP.map(([id,n,p])=>{const h=own.includes(id);return `<div class="slot ${h?"has":""}"><img src="item-${id}.webp" alt="${h?n:"Закрыто"}"><small>${h?n:p==null?"из дерева":p+" монет"}</small>${h||p==null?"":`<button data-a="buy" data-v="${id}" ${c<p?"disabled":""}>${ask===id?"Точно?":"Взять"}</button>`}</div>`}).join("")}</div></div>
  <div class="card"><h2>Награды в жизни</h2>${TIX.map(([id,n,d,p])=>`<div class="tix"><b>${n}</b><small>${d}</small><p class="row"><button data-a="buyt" data-v="${id}" ${c<p?"disabled":""}>${ask==="t"+id?"Точно?":"Купить за "+p}</button>${tx[id]?`<span>×${tx[id]}</span><button class="p" data-a="use" data-v="${id}">${ask==="u"+id?"Точно?":"Использовать"}</button>`:""}</p></div>`).join("")}<small>Купленную награду можно приберечь. Используешь её по-настоящему, когда захочешь.</small></div>`}
 let G1=55,G2=49;const fmt=n=>String(Math.round(n*10)/10).replace(".",","),dt=d=>new Date(d+"T12:00").toLocaleDateString("ru",{day:"numeric",month:"short"});
 function chart(pts,goal,unit){if(pts.length<2)return `<small>Запиши ${unit} ещё раз, и здесь появится график.</small>`;
@@ -267,7 +386,7 @@ function profText(){const p=S.prof||{},g=[p.db&&"гантели",p.band&&"рез
  return "Пользователь: "+(p.name?p.name+", ":"")+(p.sex==="m"?"мужчина":"женщина")+(p.a?" "+p.a+" лет":"")+(p.h?", рост "+p.h+" см":"")+(p.smoke?", курит":"")+(ACT[p.act]?", образ жизни: "+ACT[p.act][0].toLowerCase():"")+", дома: "+g+"."+(p.note?" О себе: "+p.note+".":"")+" Цель: первый этап "+G1+" кг, потом "+G2+" кг. Скорость похудения 0,25–0,5 кг в неделю, ориентир "+KCAL+" ккал, "+PROT+" г белка, жиры до ~"+FAT+" г, углеводы около "+CARB+" г, клетчатка от "+FIB+" г, это не жёсткие рамки."}
 function coachInfo(){const w=S.body.filter(x=>x.k>0),wa=S.body.filter(x=>x.w>0),M=S.meals||{},days=Object.keys(M).sort().slice(-7);
  const cur=w.length?w[w.length-1].k:null,start=w.length?w[0].k:null;
- const lv=Object.entries(TREE).map(([k,b])=>b.n+": уровень "+(Math.min(S.lv[k],4)+1)+" из 5, сейчас «"+b.l[Math.min(S.lv[k],4)][0]+"»").join("; ");
+ const lv=Object.entries(BR).filter(([k])=>k!=="hab").map(([k,[nm]])=>nm+": сейчас «"+curEx(k).n+"»").join("; ")+". Пройдено узлов дерева: "+Object.keys(tdone()).length+" из "+NODES.length;
  const act={};S.log.filter(x=>!x.u).forEach(x=>{act[x.d]=(act[x.d]||0)+1});
  const fd=days.map(d=>{const t=sm(M[d]);return d+": ~"+r0(t.k)+" ккал, белок "+r0(t.p)+" г, жиры "+r0(t.f)+" г, углеводы "+r0(t.c)+" г"+(t.fi>0?", клетчатка "+r0(t.fi)+" г":"")+(t.mf?" (жиры и углеводы посчитаны не полностью)":"")}).join("; ");
  return "Ты тренер в игровом приложении с котиком. Отвечай по-русски, кратко и прямо, без стыжения и без длинных вступлений. "+profText()+" Не предлагай жёстких диет и голодания. При боли, головокружении или долгой апатии советуй врача. Если просят разбор недели: три коротких пункта (что получилось, что улучшить, один шаг на завтра). Сегодня "+day()+". Данные приложения. Вес: "+(cur?("сейчас "+cur+" кг, первая запись "+start+" кг"):"пока не записан")+(wa.length?", талия "+wa[wa.length-1].w+" см":"")+". Уровни: "+lv+". Вылазки и привалы по дням (последние): "+(JSON.stringify(Object.fromEntries(Object.entries(act).slice(-10)))||"нет")+". Еда за последние дни: "+(fd||"нет подсчётов")+". Сегодня съедено: "+JSON.stringify(S.meals?.[day()]||{})}
@@ -382,16 +501,17 @@ function render(){
  $.className=tab==="home"&&!quest&&!meal&&!pick?"h":"";
  if(!S.prof&&!wiz)wiz={st:0,p:{sex:"f"}};
  if(wiz){document.getElementById("nav").hidden=true;$.className="";$.innerHTML=onb();return}
+ const _m=document.getElementById("tmap"),_sl=_m&&_m.scrollLeft,_st=_m&&_m.scrollTop;
  $.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():diary());
- document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}" aria-label="${n}"><img src="n-${i}.webp" alt=""></button>`).join("")}
-function reward(xp,r){S.xp+=xp;S.coins+=xp;S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
+ document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}" aria-label="${n}"><img src="n-${i}.webp" alt=""></button>`).join("");if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
+function reward(xp,r){S.xp+=xp;S.coins+=Math.round(xp*(1+.05*perks()));S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- if(!["up","buy","buyt","use","delbody","delmeal"].includes(a))ask=null;
+ if(!["up","buy","buyt","use","delbody","delmeal","tdo"].includes(a))ask=null;
  if(a!=="up"&&a!=="down")flash=null;
  if(a==="tab"){meal=null;tab=v;render()}
  else if(a==="wnext"){wiz.err=wizOk();if(wiz.err){render();return}
   if(wiz.st<4){wiz.st++;render();scrollTo(0,0);return}
-  const p={...wiz.p};["db","band","none"].forEach(k=>p[k]=!!p[k]);const first=!S.prof;if(p.test){Object.assign(S.lv,testLv(p))}
+  const p={...wiz.p};["db","band","none"].forEach(k=>p[k]=!!p[k]);const first=!S.prof;if(p.test){Object.assign(S.lv,testLv(p));syncLv()}
   delete p.err;S.prof=p;applyProf();if(first&&!S.body.some(x=>x.k>0))S.body.push({d:day(),k:p.w});wiz=null;tab="home";save();render();scrollTo(0,0)}
  else if(a==="wback"){if(wiz.st>0)wiz.st--;else if(wiz.edit){wiz=null;tab="diary"}wiz&&(wiz.err="");render()}
  else if(a==="wset"){const[k,x]=v.split(":");wiz.p[k]=x;wiz.err="";render()}
@@ -428,8 +548,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="delbody"){const i=Number(v);if(!S.body[i])return;if(ask!=="d"+i){ask="d"+i;render();return}ask=null;S.body.splice(i,1);save()}
  else if(a==="day"){openDay=openDay===v?"-":v;render()}
  else if(a==="delmeal"){if(ask!=="m"+v){ask="m"+v;render();return}ask=null;const[d,n]=v.split("|");if(S.meals?.[d]){const x={...S.meals[d]};delete x[n];const mm={...S.meals};if(Object.keys(x).length)mm[d]=x;else delete mm[d];S.meals=mm}if(S.food?.[d]){const f=S.food[d].filter(y=>y!==n);S.food=f.length?{...S.food,[d]:f}:Object.fromEntries(Object.entries(S.food).filter(([k])=>k!==d))}save()}
- else if(a==="up"){if(ask!==v){ask=v;render();return}ask=null;S.lv[v]++;S.xp+=50;S.coins+=50;flash="crown";save();scrollTo(0,0)}
- else if(a==="down"){S.lv[v]--;save()}
+ else if(a==="tsel"){tsel=tsel===v?null:v;render();const c=document.getElementById("tcard");if(c)c.scrollIntoView({block:"nearest"})}
+ else if(a==="tz"){const m=document.getElementById("tmap");const cx=m?(m.scrollLeft+m.clientWidth/2)/tz:640,cy=m?(m.scrollTop+m.clientHeight/2)/tz:640;if(v==="0"){tz=1;tsel=null}else tz=Math.max(.5,Math.min(1.4,Math.round((tz+Number(v)*.25)*100)/100));render();const m2=document.getElementById("tmap");if(m2){if(v==="0")centerMap();else{m2.scrollLeft=cx*tz-m2.clientWidth/2;m2.scrollTop=cy*tz-m2.clientHeight/2}}return}
+ else if(a==="tdo"){const n=ND[v];if(!n||nstate(n)!=="open")return;if(ask!=="t"+v){ask="t"+v;render();return}ask=null;tdone()[v]=1;
+  if(n.t==="perk"){save()}else{const xp=n.t==="boss"?120:n.t==="combo"?70:50;S.xp+=xp;S.coins+=xp;if(n.rw&&!S.own.includes(n.rw))S.own=[...S.own,n.rw];flash="crown";save();scrollTo(0,0)}}
  else if(a==="ask")talk();
  else if(a==="chip"){draft=CHIPS[v][1];talk()}
  else if(a==="week"){tab="coach";draft=CHIPS[0][1];talk()}
@@ -442,7 +564,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   if(db&&user){const r=db.doc("data/users/"+await user.id()+"/game");const snap=await r.get();if(snap.exists)S={...S,...JSON.parse(JSON.stringify(snap.data()))};ref=r}}
  catch(e){saving="Облако недоступно, прогресс хранится только в этом браузере."}
  (S.custom||[]).forEach(x=>{if(Array.isArray(x)&&!PRODUCTS.some(p=>p[0]===x[0])){PRODUCTS.push(x);if(x[8])BARC[x[8]]=x[0]}});
- applyProf();
+ applyProf();syncLv();
  chat=Array.isArray(S.chat)?S.chat.filter(m=>m&&(m.role==="user"||m.role==="assistant")&&typeof m.content==="string"):[];
  render();
  try{sample=window.claude&&await claude.use("sample")}catch(e){}
