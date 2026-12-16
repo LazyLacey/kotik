@@ -37,13 +37,35 @@
     if (opts && opts.onText) { try { opts.onText({ text: text }); } catch (e) {} }
     return { text: text };
   };
+  function tryParse(t) {
+    t = String(t || "").replace(/```(?:json)?/gi, "");
+    var a = t.indexOf("{"), b = t.lastIndexOf("}");
+    if (a < 0) return null;
+    var c = b > a ? t.slice(a, b + 1) : t.slice(a);
+    var tries = [c, c.replace(/,\s*([}\]])/g, "$1")];
+    var s2 = t.slice(a), cuts = 0;
+    for (var pos = s2.length - 1; pos > 0 && cuts < 25; pos--) {
+      if (s2[pos] !== "}" && s2[pos] !== "]") continue; cuts++;
+      var part = s2.slice(0, pos + 1), st = [], inS = false, esc = false;
+      for (var i = 0; i < part.length; i++) { var ch = part[i]; if (esc) { esc = false; continue; } if (ch === "\\") { esc = true; continue; } if (ch === '"') { inS = !inS; continue; } if (inS) continue; if (ch === "{" || ch === "[") st.push(ch); else if (ch === "}" || ch === "]") st.pop(); }
+      if (inS) continue;
+      tries.push(part + st.reverse().map(function (x) { return x === "{" ? "}" : "]"; }).join(""));
+    }
+    for (var k = 0; k < tries.length; k++) { try { return JSON.parse(tries[k]); } catch (e) {} }
+    return null;
+  }
   sample.json = async function (prompt, opts) {
     var blobs = (opts && opts.images) || [];
     var imgs = await Promise.all(blobs.map(async function (b) { return { type: "image", source: { type: "base64", media_type: b.type || "image/jpeg", data: await b64(b) } }; }));
-    var text = await call({ task: imgs.length ? "vision" : "text", messages: [{ role: "user", content: imgs.concat([{ type: "text", text: prompt }]) }] });
-    var m = text.match(/\{[\s\S]*\}/);
-    if (!m) throw err("bad_json");
-    return JSON.parse(m[0]);
+    var p2 = prompt + " Ответь строго валидным JSON без markdown и комментариев, коротко.";
+    var text = await call({ task: imgs.length ? "vision" : "text", messages: [{ role: "user", content: imgs.concat([{ type: "text", text: p2 }]) }] });
+    var j = tryParse(text);
+    if (!j) {
+      var t2 = await call({ task: "text", messages: [{ role: "user", content: "Исправь в валидный JSON, верни только JSON:\n" + String(text).slice(0, 6000) }] });
+      j = tryParse(t2);
+    }
+    if (!j) { var e = err("bad_json"); e.detail = String(text).slice(0, 120); throw e; }
+    return j;
   };
   sample.limits = async function () { return { images: { maxCount: 4 } }; };
   window.claude = { use: async function (n) { return n === "sample" ? sample : null; } };
