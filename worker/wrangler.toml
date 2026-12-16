@@ -4,3 +4,6 @@ compatibility_date = "2025-01-01"
 # Переменные (PROVIDER, MODEL_*, ALLOWED_ORIGINS) живут в панели Cloudflare, деплой их не трогает.
 keep_vars = true
 # Секреты APP_TOKEN и API_KEY задаются отдельно, в файл их не пиши.
+
+[observability]
+enabled = true

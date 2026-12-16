@@ -15,20 +15,66 @@
     if (c === "no_token") return "Сначала введи код доступа во вкладке «Тренер».";
     if (c === "bad_token") return "Код доступа не подошёл. Введи заново во вкладке «Тренер».";
     if (c === "rate_limited") return "Лимит запросов, попробуй позже.";
-    if (e instanceof TypeError) return "Нет связи с сервером. Проверь интернет.";
+    if (c === "timeout") return "Сервер не ответил за 90 секунд, связь слишком медленная.";
+    if (e instanceof TypeError) return "Нет связи с сервером.";
     if (c) return "Ошибка сервера: " + c + (e.detail ? " — " + e.detail : "");
     return "Не получилось, попробуй ещё раз.";
   };
+  // Журнал связи: последние 40 запросов хранятся на телефоне и отправляются на сервер, когда связь есть.
+  var LK = "kotik_log";
+  function logs() { try { return JSON.parse(localStorage.getItem(LK) || "[]"); } catch (e) { return []; } }
+  function addLog(x) { var l = logs(); l.push(x); try { localStorage.setItem(LK, JSON.stringify(l.slice(-40))); } catch (e) {} }
+  function net() { var c = navigator.connection || {}; return (c.type || "") + (c.effectiveType ? "/" + c.effectiveType : "") + (c.downlink ? " " + c.downlink + "Mb" : "") + (navigator.onLine ? "" : " offline"); }
+  async function flush() {
+    var l = logs(), todo = l.filter(function (x) { return !x.sent; });
+    if (!todo.length || !api() || !tok()) return;
+    try {
+      var r = await fetch(api() + "/log", { method: "POST", headers: { "content-type": "application/json", "x-app-token": tok() }, body: JSON.stringify({ logs: todo }) });
+      if (r.ok) { l.forEach(function (x) { x.sent = 1; }); localStorage.setItem(LK, JSON.stringify(l)); }
+    } catch (e) {}
+  }
   async function call(body) {
     if (!api()) throw err("no_api");
     if (!tok()) throw err("no_token");
-    var r = await fetch(api() + "/ai", { method: "POST", headers: { "content-type": "application/json", "x-app-token": tok() }, body: JSON.stringify(body) });
-    if (r.status === 401) throw err("bad_token");
-    if (r.status === 429) throw err("rate_limited");
-    if (!r.ok) { var jj = {}; try { jj = await r.json(); } catch (e) {} var ee = err(jj.error || ("http_" + r.status)); ee.detail = String(jj.detail || "").slice(0, 160); throw ee; }
-    var j = await r.json();
-    return j.text || "";
+    var raw = JSON.stringify(body), t0 = Date.now(), rec = { t: new Date().toISOString().slice(5, 19).replace("T", " "), task: body.task, kb: Math.round(raw.length / 1024), net: net() };
+    var ctl = window.AbortController ? new AbortController() : null, tm = ctl && setTimeout(function () { ctl.abort(); }, 90000);
+    try {
+      var r = await fetch(api() + "/ai", { method: "POST", headers: { "content-type": "application/json", "x-app-token": tok() }, body: raw, signal: ctl && ctl.signal });
+      rec.ms = Date.now() - t0; rec.st = r.status;
+      if (r.status === 401) throw err("bad_token");
+      if (r.status === 429) throw err("rate_limited");
+      if (!r.ok) { var jj = {}; try { jj = await r.json(); } catch (e) {} var ee = err(jj.error || ("http_" + r.status)); ee.detail = String(jj.detail || "").slice(0, 160); throw ee; }
+      var j = await r.json();
+      rec.ok = 1; addLog(rec); flush();
+      return j.text || "";
+    } catch (e) {
+      if (!rec.ok) { rec.ms = Date.now() - t0; rec.err = (e && e.name === "AbortError") ? "timeout 90s" : (e && (e.code || e.name)) + ": " + String(e && (e.detail || e.message) || "").slice(0, 120); addLog(rec); }
+      if (e && e.name === "AbortError") throw err("timeout");
+      throw e;
+    } finally { if (tm) clearTimeout(tm); }
   }
+  window.logCard = function () {
+    if (!api()) return "";
+    var l = logs().slice(-8).reverse();
+    var row = function (x) { return '<p class="mnote" style="margin:4px 0">' + x.t + " · " + x.task + " · " + x.kb + " КБ · " + (x.ms != null ? (x.ms / 1000).toFixed(1) + " с · " : "") + (x.ok ? "ок" : "<b style=\"color:#dc544c;font-weight:400\">" + String(x.err || x.st).replace(/</g, "&lt;") + "</b>") + " · " + (x.net || "?") + (x.sent ? "" : " · не отправлено") + "</p>"; };
+    return '<div class="card"><h2>Журнал связи</h2>' + (l.length ? l.map(row).join("") : '<p class="mnote">Пока пусто.</p>') +
+      '<p id="lgmsg" class="mnote"></p><div class="row" style="gap:6px"><button data-lg="ping">Проверить связь</button><button data-lg="send">Отправить</button><button data-lg="copy">Скопировать</button></div></div>';
+  };
+  document.addEventListener("click", async function (e) {
+    var b = e.target.closest && e.target.closest("[data-lg]"); if (!b) return;
+    var m = document.getElementById("lgmsg"), say = function (t) { if (m) m.textContent = t; };
+    var k = b.getAttribute("data-lg");
+    if (k === "copy") { var t = JSON.stringify(logs(), null, 1); try { await navigator.clipboard.writeText(t); say("Скопировано, вставь в чат с Claude."); } catch (x) { say(t); } }
+    if (k === "send") { say("Отправляю…"); await flush(); say(logs().some(function (x) { return !x.sent; }) ? "Не дошло: сервер недоступен из этой сети." : "Отправлено."); if (window.render) window.render(); }
+    if (k === "ping") {
+      say("Проверяю…"); var t0 = Date.now(), small = "?", big = "?";
+      try { var r1 = await fetch(api() + "/ping?" + t0, { cache: "no-store" }); small = r1.ok ? "ок " + (Date.now() - t0) + " мс" : "ошибка " + r1.status; } catch (x) { small = "нет связи (" + x.name + ")"; }
+      var t1 = Date.now();
+      try { var r2 = await fetch(api() + "/ping", { method: "POST", body: new Blob([new Uint8Array(400 * 1024)]) }); big = r2.ok ? "ок " + ((Date.now() - t1) / 1000).toFixed(1) + " с" : "ошибка " + r2.status; } catch (x) { big = "нет связи (" + x.name + ")"; }
+      addLog({ t: new Date().toISOString().slice(5, 19).replace("T", " "), task: "ping", kb: 400, ms: Date.now() - t0, ok: /^ок/.test(small) && /^ок/.test(big) ? 1 : 0, err: "малый: " + small + "; 400 КБ: " + big, net: net() });
+      say("Малый запрос: " + small + ". Отправка 400 КБ: " + big + "."); flush();
+    }
+  });
   function b64(blob) {
     return new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(String(f.result).split(",")[1]); }; f.onerror = no; f.readAsDataURL(blob); });
   }

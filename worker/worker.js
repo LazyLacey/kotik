@@ -20,15 +20,30 @@ export default {
     const cors = {
       "access-control-allow-origin": okOrigin ? (origin || "*") : "null",
       "access-control-allow-headers": "content-type,x-app-token",
-      "access-control-allow-methods": "POST,OPTIONS",
+      "access-control-allow-methods": "GET,POST,OPTIONS",
       "vary": "origin",
     };
     const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { ...cors, "content-type": "application/json" } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(req.url);
-    if (url.pathname !== "/ai" || req.method !== "POST") return json({ error: "not_found" }, 404);
-    if (!okOrigin) return json({ error: "origin" }, 403);
-    if (!env.APP_TOKEN || req.headers.get("x-app-token") !== env.APP_TOKEN) return json({ error: "bad_token" }, 401);
+    const cf = req.cf || {};
+    const where = (cf.country || "?") + " " + (cf.asOrganization || "?") + " via " + (cf.colo || "?");
+    // Проверка связи: GET — маленький ответ, POST — принимает тело и говорит, сколько дошло.
+    if (url.pathname === "/ping") {
+      let got = 0;
+      if (req.method === "POST") { try { got = (await req.arrayBuffer()).byteLength; } catch (e) { got = -1; } }
+      console.log(JSON.stringify({ kind: "ping", method: req.method, got, where }));
+      return json({ ok: true, got, where });
+    }
+    if (req.method !== "POST" || (url.pathname !== "/ai" && url.pathname !== "/log")) return json({ error: "not_found" }, 404);
+    if (!okOrigin) { console.log(JSON.stringify({ kind: "deny", origin, where })); return json({ error: "origin" }, 403); }
+    if (!env.APP_TOKEN || req.headers.get("x-app-token") !== env.APP_TOKEN) { console.log(JSON.stringify({ kind: "bad_token", where })); return json({ error: "bad_token" }, 401); }
+    if (url.pathname === "/log") {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      (Array.isArray(b.logs) ? b.logs.slice(-40) : []).forEach(x => console.log(JSON.stringify({ kind: "phone", ...x, where })));
+      return json({ ok: true });
+    }
+    const t0 = Date.now();
 
     const len = Number(req.headers.get("content-length") || 0);
     if (len > 8_000_000) return json({ error: "too_big" }, 413);
@@ -55,10 +70,12 @@ export default {
     try {
       const out = await run(provider, env, model, system, messages, maxTokens, task === "coach");
       const text = typeof out === "string" ? out : out.text;
+      console.log(JSON.stringify({ kind: "ai", task, kb: Math.round(len / 1024), ms: Date.now() - t0, ok: !!text, info: typeof out === "string" ? "" : out.info, where }));
       if (!text) return json({ error: "empty", detail: typeof out === "string" ? "" : out.info }, 502);
       return json({ text });
     } catch (e) {
       const st = e && e.status === 429 ? 429 : 502;
+      console.log(JSON.stringify({ kind: "ai_error", task, kb: Math.round(len / 1024), ms: Date.now() - t0, err: String(e && e.message || e).slice(0, 300), where }));
       return json({ error: st === 429 ? "rate_limited" : "upstream", detail: String(e && e.message || e).slice(0, 300) }, st);
     }
   },
