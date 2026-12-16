@@ -76,6 +76,7 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .csq{flex:1}.csq p{margin:0}.xans{display:flex;gap:6px;margin-top:8px}.xans button{flex:1;height:40px;padding:0 4px;font-size:9px;border-width:8px}
 .lslot{cursor:pointer}.lslot.on{transform:translateY(-4px);filter:brightness(1.2) drop-shadow(0 4px 0 #f5b52e88)}.lhint{margin-top:-4px;text-align:center}
 .wadd{width:34px;height:34px;padding:0;font-size:14px;border-width:8px;flex:none}
+.ledit{margin-top:10px}.ledit small{display:block;font-size:8px;color:#7a4a45;margin:8px 0 6px;line-height:1.6}.ledit input{width:100%;margin:0}.lnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.lnum label span{display:block;font-size:7px;color:#7a4a45;margin-bottom:4px}.lnum input{padding:6px 4px;text-align:center;font-size:12px}
 .pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 4px}.pk2{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 2px;text-align:center}.pk2 img{width:40px;height:40px}.pk2 b{font-weight:400;font-size:10px}.pk2 small{font-size:7px;color:var(--mut);line-height:1.5}.pk2.rnd{grid-column:1/-1;min-height:84px;border-image-source:url(f-gold.png)}
 .qhead{display:flex;align-items:center;gap:12px}.qhead img{width:84px;height:auto}.qhead>div{flex:1}.qhead h2{margin:0 0 6px}.qhead small{display:block;margin-bottom:6px;color:var(--mut)}.qdone{opacity:.55}
 .tsum{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}.tsum h2{margin:0}.tsum span{font-size:10px;color:var(--gold)}
@@ -498,6 +499,109 @@ function macro(t){return `жиры ${r0(t.f)} г, углеводы ${r0(t.c)} г
 function flags(t){const a=[];if(t.f>FAT*1.15)a.push("жиров многовато");if(t.c>CARB*1.2)a.push("углеводов многовато");if(t.fi>0&&t.fi<FIB*.5)a.push("клетчатки маловато");const j=a.join(", ");return j?j[0].toUpperCase()+j.slice(1):""}
 function totals(){return sm(S.meals?.[day()])}
 const PRODUCTS=[
+["h1", "Хлебник: Круассан классический", 310, 5, "bread", 0, 0.5, "100 г", "", 14, 40, null],
+["h2", "Хлебник: Круассан с шоколадом", 295, 4.7, "bread", 0, 0.5, "100 г", "", 10.9, 44.6, null],
+["h3", "Хлебник: Круассан с миндалём", 366, 6.4, "bread", 0, 0.5, "100 г", "", 21.5, 36.4, null],
+["h4", "Хлебник: Круассан с ветчиной и сыром", 387, 11.9, "bread", 0, 0.5, "100 г", "", 20.7, 38.3, null],
+["h5", "Хлебник: Круассан с ветчиной", 487, 32.3, "bread", 0, 1, "1 шт", "", 8.9, 40.2, null],
+["h6", "Хлебник: Круассан с копчёным лососем", 478, 30.1, "bread", 0, 1, "1 шт", "", 12.4, 39.6, null],
+["h7", "Хлебник: Круассан с маринованным цыплёнком", 519, 32.5, "bread", 0, 1, "1 шт", "", 16.1, 40.6, null],
+["h8", "Хлебник: Сэндвич горячий с куриным филе", 580, 34.4, "bread", 0, 1, "1 шт", "", 24, 43.5, null],
+["h9", "Хлебник: Сэндвич с курицей и терияки", 202, 10.9, "bread", 0, 0.5, "100 г", "", 5.1, 28.1, null],
+["h10", "Хлебник: Сэндвич с ветчиной и сыром", 304, 6.8, "bread", 0, 0.5, "100 г", "", 14.9, 21.5, null],
+["h11", "Хлебник: Флэт с беконом и моцареллой", 389, 29, "bread", 0, 1, "1 шт", "", 5.1, 26.8, null],
+["h12", "Хлебник: Флэт с томатами и моцареллой", 277, 16, "bread", 0, 1, "1 шт", "", 4.7, 28.6, null],
+["h13", "Хлебник: Хачапури", 320, 8.7, "bread", 0, 0.5, "100 г", "", 20, 26.1, null],
+["h14", "Хлебник: Киш с курицей и грибами", 362, 15.9, "dumpl", 0, 0.5, "100 г", "", 13.8, 43.8, null],
+["h15", "Хлебник: Курник", 329, 9.3, "dumpl", 0, 0.5, "100 г", "", 18.1, 32.2, null],
+["h16", "Хлебник: Сосиска в тесте", 289, 9.3, "bread", 0, 0.5, "100 г", "", 12.1, 35.7, null],
+["h17", "Хлебник: Сосиска в слоёном тесте", 273, 6.2, "bread", 0, 0.5, "100 г", "", 18.9, 19.5, null],
+["h18", "Хлебник: Пирожок с печенью", 330, 9, "dumpl", 0, 0.5, "100 г", "", 17, 36, null],
+["h19", "Хлебник: Пирожок с яблоком", 260, 4.1, "dumpl", 0, 0.5, "100 г", "", 5.8, 47.7, null],
+["h20", "Хлебник: Сочень с творогом", 242, 11.3, "bread", 0, 0.5, "100 г", "", 4.4, 30.6, null],
+["h21", "Хлебник: Сырники с малиновым соусом", 168, 17.1, "cheese", 0, 0.5, "100 г", "", 3.8, 15.6, null],
+["h22", "Хлебник: Творожная запеканка", 200, 14.1, "cheese", 0, 0.5, "100 г", "", 10.4, 12.5, null],
+["h23", "Хлебник: Омлет с ветчиной", 156, 10.6, "egg", 0, 0.5, "100 г", "", 8.7, 1.6, null],
+["h24", "Хлебник: Каша овсяная", 158, 3.6, "grain", 0, 0.5, "100 г", "", 7.5, 24.1, null],
+["h25", "Хлебник: Каша овсяная с сушёными ягодами", 186, 7.2, "grain", 0, 0.5, "100 г", "", 4.4, 29.2, null],
+["h26", "Хлебник: Паста с цыплёнком и грибами", 197, 6.6, "pasta", 0, 0.5, "100 г", "", 13.6, 12, null],
+["h27", "Хлебник: Суширитто с лососем", 197, 5, "sushi", 0, 0.5, "100 г", "", 7.6, 27.3, null],
+["h28", "Хлебник: Рулет с корицей", 344, 5, "bread", 0, 0.5, "100 г", "", 18.7, 38.8, null],
+["h29", "Хлебник: Рулет с маком", 287, 4.7, "bread", 0, 0.5, "100 г", "", 12.6, 38.6, null],
+["h30", "Хлебник: Плетёнка кленовая (кленовый пекан)", 382, 4.4, "bread", 0, 0.5, "100 г", "", 19.2, 47.5, null],
+["h31", "Хлебник: Розан с творогом и персиком", 441, 8.3, "bread", 0, 0.5, "100 г", "", 23.7, 48.8, null],
+["h32", "Хлебник: Слойка с клубникой", 313, 5.1, "bread", 0, 0.5, "100 г", "", 5.3, 61.3, null],
+["h33", "Хлебник: Штрудель маково-творожный", 302, 6.9, "sweet", 0, 0.5, "100 г", "", 18.9, 26.2, null],
+["h34", "Хлебник: Эклер сливочный", 344, 5.6, "sweet", 0, 0.5, "100 г", "", 25.5, 25.3, null],
+["h35", "Хлебник: Чизкейк", 433, 7, "sweet", 0, 0.5, "100 г", "", 29.7, 34.4, null],
+["h36", "Хлебник: Торт Наполеон", 300, 3.3, "sweet", 0, 0.5, "100 г", "", 21.8, 23, null],
+["h37", "Хлебник: Торт морковный", 330, 4, "sweet", 0, 0.5, "100 г", "", 19, 36, null],
+["h38", "Хлебник: Пирожное картошка", 342, 3.3, "sweet", 0, 0.5, "100 г", "", 11.2, 57, null],
+["h39", "Хлебник: Маффин лесная ягода", 324, 3.6, "sweet", 0, 0.5, "100 г", "", 22.9, 25.9, null],
+["h40", "Хлебник: Кекс банановый с грецким орехом", 348, 5.1, "sweet", 0, 0.5, "100 г", "", 18.3, 40.7, null],
+["h41", "Хлебник: Ромовая баба", 424, 3.6, "sweet", 0, 0.5, "100 г", "", 4.9, 91.3, null],
+["h42", "Хлебник: Хлеб Кантри", 183, 5.3, "bread", 0, 0.5, "100 г", "", 2, 36.1, null],
+["h43", "Хлебник: Хлеб Немецкий", 173, 5.4, "bread", 0, 0.5, "100 г", "", 1, 35.7, null],
+["h44", "Хлебник: Чиабатта ржано-пшеничная", 238, 6.3, "bread", 0, 0.5, "100 г", "", 4.4, 43.4, null],
+["h45", "Хлебник: Капучино 300 мл", 120, 6, "coffee", 0, 1, "1 стакан", "", 6.4, 9.4, 0],
+["h46", "Хлебник: Капучино 400 мл", 160, 8, "coffee", 0, 1, "1 стакан", "", 8.5, 12.5, 0],
+["h47", "Хлебник: Латте 300 мл", 150, 7.3, "coffee", 0, 1, "1 стакан", "", 8, 11.8, 0],
+["h48", "Хлебник: Латте 400 мл", 200, 9.7, "coffee", 0, 1, "1 стакан", "", 10.7, 15.7, 0],
+["h49", "Хлебник: Флэт уайт 200–250 мл", 90, 4.4, "coffee", 0, 1, "1 стакан", "", 4.8, 7, 0],
+["h50", "Хлебник: Раф ванильный 300 мл", 310, 5.4, "coffee", 0, 1, "1 стакан", "", 20, 29, 0],
+["h51", "Хлебник: Раф ванильный 400 мл", 410, 7, "coffee", 0, 1, "1 стакан", "", 27, 38, 0],
+["h52", "Хлебник: Какао 300 мл", 260, 10, "coffee", 0, 1, "1 стакан", "", 10, 33, 0],
+["h53", "Хлебник: Матча латте 300 мл", 180, 8, "coffee", 0, 1, "1 стакан", "", 8, 18, 0],
+["h54", "Хлебник: Американо", 5, 0.3, "coffee", 0, 1, "1 стакан", "", 0, 0.5, 0],
+["h55", "Хлебник: Морс 300 мл", 120, 0, "drink", 0, 1, "1 стакан", "", 0, 30, 0],
+["h56", "Хлебник: Компот 300 мл", 93, 0, "drink", 0, 1, "1 стакан", "", 0, 23, 0],
+["k1", "Буханка: Круассан с маслом, 60 г", 223, 3.7, "bread", 0, 1, "1 шт", "", 12.0, 24.0, null],
+["k2", "Буханка: Французский круассан", 375, 8.4, "bread", 0, 0.5, "100 г", "", 21.6, 35.8, null],
+["k3", "Буханка: Круассан с малиной, 90 г", 308, 4.7, "bread", 0, 1, "1 шт", "", 12.6, 42.3, null],
+["k4", "Буханка: Круассан с миндальным кремом, 155 г", 617, 6.8, "bread", 0, 1, "1 шт", "", 27.9, 89.0, null],
+["k5", "Буханка: Бельгийский круассан с шоколадом", 363, 7.4, "bread", 0, 0.5, "100 г", "", 19, 40, null],
+["k6", "Буханка: Сырники, порция 140 г", 342, 17.8, "cheese", 0, 1, "1 шт", "", 15.4, 30.1, null],
+["k7", "Буханка: Маффин шоколадный, 120 г", 564, 6.6, "sweet", 0, 1, "1 шт", "", 32.2, 61.8, null],
+["k8", "Буханка: Кленовый пекан, 90 г", 367, 4.2, "bread", 0, 1, "1 шт", "", 24.3, 34.2, null],
+["k9", "Буханка: Улитка с корицей", 299, 5.5, "bread", 0, 0.5, "100 г", "", 16.5, 32.2, null],
+["k10", "Буханка: Хачапури с сыром", 287, 9.4, "bread", 0, 0.5, "100 г", "", 15.6, 27.2, null],
+["k11", "Буханка: Самса с мясом", 235, 8.1, "dumpl", 0, 0.5, "100 г", "", 9.3, 29.7, null],
+["k12", "Буханка: Сосиска в тесте", 255, 4, "bread", 0, 0.5, "100 г", "", 10.3, 11.3, null],
+["k13", "Буханка: Пирог с курицей и грибами", 356, 12.3, "dumpl", 0, 0.5, "100 г", "", 16.7, 39.6, null],
+["k14", "Буханка: Пирог с ветчиной и сыром", 230, 11.9, "dumpl", 0, 0.5, "100 г", "", 17.1, 24.4, null],
+["k15", "Буханка: Бурек с картошкой и грибами", 240, 5, "dumpl", 0, 0.5, "100 г", "", 11, 30, null],
+["k16", "Буханка: Турновер с сыром и ветчиной", 370, 8.1, "bread", 0, 0.5, "100 г", "", 25.5, 27, null],
+["k17", "Буханка: Треугольник с брынзой и зеленью", 370, 8.1, "bread", 0, 0.5, "100 г", "", 25.5, 27, null],
+["k18", "Буханка: Ватрушка с творогом", 280, 6.1, "bread", 0, 0.5, "100 г", "", 2.3, 58.7, null],
+["k19", "Буханка: Чизкейк", 363, 6.3, "sweet", 0, 0.5, "100 г", "", 24.3, 29.8, null],
+["k20", "Буханка: Наполеон", 340, 4, "sweet", 0, 0.5, "100 г", "", 22.8, 29.8, null],
+["k21", "Буханка: Медовик", 323, 5.8, "sweet", 0, 0.5, "100 г", "", 9, 54.8, null],
+["k22", "Буханка: Морковный торт", 299, 4, "sweet", 0, 0.5, "100 г", "", 20.5, 24, null],
+["k23", "Буханка: Пирожное картошка", 410, 7.4, "sweet", 0, 0.5, "100 г", "", 22.7, 44.4, null],
+["k24", "Буханка: Эклер с ванильным кремом", 390, 4.5, "sweet", 0, 0.5, "100 г", "", 22, 41, null],
+["k25", "Буханка: Брауни", 400, 4.5, "sweet", 0, 0.5, "100 г", "", 21, 49, null],
+["k26", "Буханка: Торт миндальный, 85 г", 355, 7.1, "sweet", 0, 1, "1 шт", "", 17.2, 43.2, null],
+["k27", "Буханка: Штрудель с маком", 286, 7, "sweet", 0, 0.5, "100 г", "", 22.4, 25.1, null],
+["k28", "Буханка: Фисташковый рулет с малиной", 352, 5.8, "sweet", 0, 0.5, "100 г", "", 16.3, 45.5, null],
+["k29", "Буханка: Бельгийские вафли", 322, 5.2, "sweet", 0, 0.5, "100 г", "", 15.8, 39.7, null],
+["k30", "Буханка: Печенье Курабье", 495, 6.7, "sweet", 0, 0.5, "100 г", "", 24.8, 61.7, null],
+["k31", "Буханка: Хлеб Питерский", 210, 7.4, "bread", 0, 0.5, "100 г", "", 1.2, 42.6, null],
+["k32", "Буханка: Хлеб подовый", 253, 6.8, "bread", 0, 0.5, "100 г", "", 1, 52.8, null],
+["k33", "Буханка: Хлеб ржано-пшеничный с семечками", 300, 11, "bread", 0, 0.5, "100 г", "", 8, 46, null],
+["k34", "Буханка: Итальянская чиабатта", 253, 3.5, "bread", 0, 0.5, "100 г", "", 7.5, 46.6, null],
+["k35", "Буханка: Багет чесночный", 341, 9.5, "bread", 0, 0.5, "100 г", "", 11.8, 49.1, null],
+["k36", "Буханка: Капучино 300 мл", 120, 6, "coffee", 0, 1, "1 стакан", "", 6.4, 9.4, 0],
+["k37", "Буханка: Капучино 400 мл", 160, 8, "coffee", 0, 1, "1 стакан", "", 8.5, 12.5, 0],
+["k38", "Буханка: Латте 300 мл", 150, 7.3, "coffee", 0, 1, "1 стакан", "", 8, 11.8, 0],
+["k39", "Буханка: Латте 400 мл", 200, 9.7, "coffee", 0, 1, "1 стакан", "", 10.7, 15.7, 0],
+["k40", "Буханка: Флэт уайт 200–250 мл", 90, 4.4, "coffee", 0, 1, "1 стакан", "", 4.8, 7, 0],
+["k41", "Буханка: Раф ванильный 300 мл", 310, 5.4, "coffee", 0, 1, "1 стакан", "", 20, 29, 0],
+["k42", "Буханка: Раф ванильный 400 мл", 410, 7, "coffee", 0, 1, "1 стакан", "", 27, 38, 0],
+["k43", "Буханка: Какао 300 мл", 260, 10, "coffee", 0, 1, "1 стакан", "", 10, 33, 0],
+["k44", "Буханка: Матча латте 300 мл", 180, 8, "coffee", 0, 1, "1 стакан", "", 8, 18, 0],
+["k45", "Буханка: Американо", 5, 0.3, "coffee", 0, 1, "1 стакан", "", 0, 0.5, 0],
+["k46", "Буханка: Морс 300 мл", 120, 0, "drink", 0, 1, "1 стакан", "", 0, 30, 0],
+["k47", "Буханка: Капучино протеиновый 300 мл", 150, 15, "coffee", 0, 1, "1 стакан", "", 5, 10, 0],
 ["lepeshka","Лепёшка Rizyk Roti сырная, 1 шт",297,5.5,"bread",1,1,"",,13.77,34.02,1.2],
 ["neo","NEO High Protein карамельный латте, 260 г",134,20,"drink",1,1,"",,0.3,12.9,0],
 ["expo","Exponenta High-Pro клубника-арбуз, 250 г",150,30,"drink",1,1,"",,0,6.3,0],
@@ -585,11 +689,11 @@ const hasB=m=>Object.values(m.basket||{}).some(q=>q>0);
 const canCount=m=>!m.busy&&(hasB(m)||((m.photo||m.note.trim())&&!!sample));
 function mealView(){const m=meal,t=sm(S.meals?.[m.d||day()]),r=m.res,old=m.app?null:S.meals?.[m.d||day()]?.[m.name];
  const top=`<div class="mtop"><button class="back" data-a="back" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>${m.name}${m.d&&m.d!==day()?" · "+dt(m.d):""}</h2></div>`;
- if(m.pick){const q=(m.q||"").trim().toLowerCase().replace(/макдон\S*|mcdon\S*|мак\b/g,"вкусно"),B=m.basket||{};const L=PRODUCTS.filter(x=>!/^[gotv]\d/.test(x[0])?(!q||x[1].toLowerCase().includes(q)):(B[x[0]]>0||(q&&x[1].toLowerCase().includes(q))));const row=([id,n,k,p,t,ok,st,u,,fa,ca])=>{const c=B[id]||0;return `<div class="rrow ${c?"on":""}"><img src="${TYPES.includes(t)?"food2-"+t:"i-bowl"}.webp" alt=""><span><b>${esc(n)}</b><small>${u?esc(u)+": ":""}${k} ккал · ${p} г белка${fa!=null?`<br>Ж ${fa} У ${ca}`:""}${ok?"":" (примерно)"}</small></span><span class="stepper"><button data-a="dec" data-v="${id}" aria-label="Меньше">−</button><b>${c}</b><button data-a="inc" data-v="${id}" aria-label="Больше">+</button></span></div>`};return `<div class="mtop"><button class="back" data-a="pickdone" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Мои продукты</h2></div><input id="pq" class="note" placeholder="Поиск" value="${esc(m.q||"")}" style="width:100%;margin-bottom:8px"><div class="card bcard bcode"><div><label class="bcam" aria-label="Сфоткать штрихкод"><img src="m-camera.webp" alt=""><input type="file" id="bcpic" accept="image/*" capture="environment" hidden></label><input id="bcnum" inputmode="numeric" placeholder="штрихкод цифрами"><button data-a="bcfind">Найти</button></div>${m.scan?.msg?`<p class="mnote">${esc(m.scan.msg)}</p>`:""}${m.scan?.need&&!m.scan.busy?`<label class="again" style="display:block;text-align:center;margin-top:6px">Сфоткать таблицу КБЖУ<input type="file" id="lblpic" accept="image/*" capture="environment" hidden></label>`:""}</div><div class="card bcard" id="pl">${L.map(row).join("")||`<p class="mnote">В твоём списке такого нет.</p>`}</div>${q.length>=3?(m.web&&m.web.q===(m.q||"").trim()?`<div class="card bcard"><p class="bh">${m.web.busy?"Ищу в базе…":"Из базы Open Food Facts"}</p>${m.web.err?`<p class="mnote">${m.web.err}</p><button class="link" data-a="wfind">Попробовать ещё</button>`:""}${!m.web.busy&&!m.web.err&&!m.web.list.length?`<p class="mnote">Ничего не нашла. Попробуй короче или сфоткай этикетку.</p>`:""}${m.web.list.map((x,k)=>`<div class="rrow"><img src="${ptype(x.name)!=="other"?"food2-"+ptype(x.name):"i-bowl"}.webp" alt=""><span><b>${esc(x.name)}</b><small>на 100 г: ${Math.round(x.kc)} ккал · ${r0(x.pr||0)} г белка${isFinite(x.fa)&&isFinite(x.ca)?`<br>Ж ${r0(x.fa)} У ${r0(x.ca)}`:""}${x.g?` · уп. ${x.g} г`:""}</small></span><button class="wadd" data-a="wadd" data-v="${k}" aria-label="Добавить">+</button></div>`).join("")}</div>`:`<button class="wide bbig bmid" data-a="wfind"><img src="i-dice.webp" alt=""><span>Найти «${esc((m.q||"").trim())}» в базе</span></button>`):""}<p class="mnote">«100 г»: вес кладёшь шагом 50 г.</p><button class="p wide" data-a="pickdone">Готово</button>`}
+ if(m.pick){const q=(m.q||"").trim().toLowerCase().replace(/макдон\S*|mcdon\S*|мак\b/g,"вкусно"),B=m.basket||{};const qw=q.split(/\s+/).filter(Boolean),hit=n=>{n=n.toLowerCase().replace(/ё/g,"е");return qw.every(w=>n.includes(w.replace(/ё/g,"е")))};const L=PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])?(!q||hit(x[1])):(B[x[0]]>0||(q&&hit(x[1]))));const row=([id,n,k,p,t,ok,st,u,,fa,ca])=>{const c=B[id]||0;return `<div class="rrow ${c?"on":""}"><img src="${TYPES.includes(t)?"food2-"+t:"i-bowl"}.webp" alt=""><span><b>${esc(n)}</b><small>${u?esc(u)+": ":""}${k} ккал · ${p} г белка${fa!=null?`<br>Ж ${fa} У ${ca}`:""}${ok?"":" (примерно)"}</small></span><span class="stepper"><button data-a="dec" data-v="${id}" aria-label="Меньше">−</button><b>${c}</b><button data-a="inc" data-v="${id}" aria-label="Больше">+</button></span></div>`};return `<div class="mtop"><button class="back" data-a="pickdone" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Мои продукты</h2></div><input id="pq" class="note" placeholder="Поиск" value="${esc(m.q||"")}" style="width:100%;margin-bottom:8px"><div class="card bcard bcode"><div><label class="bcam" aria-label="Сфоткать штрихкод"><img src="m-camera.webp" alt=""><input type="file" id="bcpic" accept="image/*" capture="environment" hidden></label><input id="bcnum" inputmode="numeric" placeholder="штрихкод цифрами"><button data-a="bcfind">Найти</button></div>${m.scan?.msg?`<p class="mnote">${esc(m.scan.msg)}</p>`:""}${m.scan?.need&&!m.scan.busy?`<label class="again" style="display:block;text-align:center;margin-top:6px">Сфоткать таблицу КБЖУ<input type="file" id="lblpic" accept="image/*" capture="environment" hidden></label>`:""}</div><div class="card bcard" id="pl">${L.map(row).join("")||`<p class="mnote">В твоём списке такого нет.</p>`}</div>${q.length>=3?(m.web&&m.web.q===(m.q||"").trim()?`<div class="card bcard"><p class="bh">${m.web.busy?"Ищу в базе…":"Из базы Open Food Facts"}</p>${m.web.err?`<p class="mnote">${m.web.err}</p><button class="link" data-a="wfind">Попробовать ещё</button>`:""}${!m.web.busy&&!m.web.err&&!m.web.list.length?`<p class="mnote">Ничего не нашла. Попробуй короче или сфоткай этикетку.</p>`:""}${m.web.list.map((x,k)=>`<div class="rrow"><img src="${ptype(x.name)!=="other"?"food2-"+ptype(x.name):"i-bowl"}.webp" alt=""><span><b>${esc(x.name)}</b><small>на 100 г: ${Math.round(x.kc)} ккал · ${r0(x.pr||0)} г белка${isFinite(x.fa)&&isFinite(x.ca)?`<br>Ж ${r0(x.fa)} У ${r0(x.ca)}`:""}${x.g?` · уп. ${x.g} г`:""}</small></span><button class="wadd" data-a="wadd" data-v="${k}" aria-label="Добавить">+</button></div>`).join("")}</div>`:`<button class="wide bbig bmid" data-a="wfind"><img src="i-dice.webp" alt=""><span>Найти «${esc((m.q||"").trim())}» в базе</span></button>`):""}<p class="mnote">«100 г»: вес кладёшь шагом 50 г.</p><button class="p wide" data-a="pickdone">Готово</button>`}
  const err=m.err?`<p class="mnote">${esc(m.err)}</p>`:"";
  if(r)return top+`<div class="peek"><img src="m-peek2.webp" decoding="sync" alt="Котик с вилкой"></div>
  <div class="frame csay">${m.photo?`<img class="cthumb" src="${m.photos[0]}" alt="Фото еды">`:""}<div class="csq">${r.extra&&r.extra.ans==null?`<p>${esc(r.extra.q)}</p><div class="xans">${[[0,"Нет"],[1,r.extra.kind==="сахар"?"1 ложка":"Ложка"],[2,"Две+"]].map(([n,l])=>`<button data-a="xans" data-v="${n}">${l}</button>`).join("")}</div>`:`<p>${esc(r.tip||(r.p>=25?"Белка много, отлично!":"Записываю?"))}</p>`}</div></div>
- <p class="bh lh">${m.name}: +${r0(r.k)} ккал, ${r0(r.p)} г белка</p><div class="loot ${r.items.length>6?"many":""}">${r.items.map((i,ri)=>`<div class="lslot ${(Number(i.protein)||0)>=20?"gold":""} ${m.sel===ri?"on":""}" data-a="lsel" data-v="${ri}" role="button" tabindex="0"><button class="sx" data-a="rmitem" data-v="${ri}" aria-label="Убрать">×</button><img src="${TYPES.includes(i.type)?"food2-"+i.type:i.xtra?"i-bottle":"i-bowl"}.webp" alt=""><b>${esc(i.name)}</b><small>${Number(i.grams)?Number(i.grams)+" г · ":""}${Number(i.kcal)||0} ккал</small><em>${r0(i.protein)} г белка</em></div>`).join("")}</div>${m.sel!=null&&r.items[m.sel]?(()=>{const i=r.items[m.sel];return `<div class="bport"><small>${esc(i.name)}: порция</small><div class="bchips2">${[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"]].map(([k,l])=>`<button class="${(i.m||1)===k?"on":""}" data-a="lmul" data-v="${k}">${l}</button>`).join("")}</div>${Number(i.grams)||i.per?`<div class="bgr"><input id="lg" type="number" inputmode="decimal" value="${Number(i.grams)||""}" aria-label="Граммы"><span>г</span><button data-a="lgram">Ок</button></div>`:""}</div>`})():`<p class="mnote lhint">Нажми на блюдо, чтобы поправить порцию.</p>`}
+ <p class="bh lh">${m.name}: +${r0(r.k)} ккал, ${r0(r.p)} г белка</p><div class="loot ${r.items.length>6?"many":""}">${r.items.map((i,ri)=>`<div class="lslot ${(Number(i.protein)||0)>=20?"gold":""} ${m.sel===ri?"on":""}" data-a="lsel" data-v="${ri}" role="button" tabindex="0"><button class="sx" data-a="rmitem" data-v="${ri}" aria-label="Убрать">×</button><img src="${TYPES.includes(i.type)?"food2-"+i.type:i.xtra?"i-bottle":"i-bowl"}.webp" alt=""><b>${esc(i.name)}</b><small>${Number(i.grams)?Number(i.grams)+" г · ":""}${Number(i.kcal)||0} ккал</small><em>${r0(i.protein)} г белка</em></div>`).join("")}</div>${m.sel!=null&&r.items[m.sel]?(()=>{const i=r.items[m.sel];return `<div class="bport"><small>${esc(i.name)}: порция</small><div class="bchips2">${[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"]].map(([k,l])=>`<button class="${(i.m||1)===k?"on":""}" data-a="lmul" data-v="${k}">${l}</button>`).join("")}</div>${Number(i.grams)||i.per?`<div class="bgr"><input id="lg" type="number" inputmode="decimal" value="${Number(i.grams)||""}" aria-label="Граммы"><span>г</span><button data-a="lgram">Ок</button></div>`:""}${m.edit?`<div class="ledit"><small>Что это на самом деле</small><input id="ln" list="lnl" value="${esc(i.name)}" placeholder="Название"><datalist id="lnl">${F100.map(x=>`<option value="${esc(x[0])}">`).join("")}${PRODUCTS.map(x=>`<option value="${esc(x[1])}">`).join("")}</datalist><small>Если выберешь из подсказок, цифры посчитаю сама. Или впиши свои:</small><div class="lnum">${[["lk","ккал",i.kcal],["lp","белок",i.protein],["lf","жиры",i.fat],["lc","углев.",i.carbs]].map(([id,l,v])=>`<label><span>${l}</span><input id="${id}" type="number" inputmode="decimal" value="${v==null?"":r0(v)}" data-o="${v==null?"":r0(v)}"></label>`).join("")}</div><button class="p wide" data-a="lsave">Сохранить</button></div>`:`<button class="link" data-a="ledit">Это другое блюдо или цифры не те</button>`}</div>`})():`<p class="mnote lhint">Нажми на блюдо, чтобы поправить порцию.</p>`}
  ${(()=>{const o={...(S.meals?.[m.d||day()]||{})};if(!m.app)delete o[m.name];const d0=sm(o);return sumCard({k:d0.k+r.k,p:d0.p+r.p,f:d0.f+r.f,c:d0.c+r.c,fi:d0.fi+r.fi,mf:d0.mf+(r.mf?1:0)},"За день вместе с этим")})()}<p class="mnote">Оценка на глаз, ошибка до 20–30%.</p>${err}
  <div class="acts"><button class="p" data-a="keep"><img src="m-check.webp" alt="">Записать${!m.app&&(m.d||day())===day()&&!(S.food[day()]||[]).includes(m.name)?`<span class="bonus">+3<img src="i-coin.webp" alt="монеты"></span>`:""}</button><button data-a="addmore"><img src="m-pencil.webp" alt="">Ещё</button></div>`;
  const pick=`<input type="file" id="pic" accept="image/*" ${(m.max||1)>1?"multiple":""} hidden>`;
@@ -613,7 +717,7 @@ async function count(){const m=meal;if(m.busy)return;m.busy=true;m.err="";render
  const pr=Object.entries(m.basket||{}).filter(([,q])=>q>0).map(([id,q])=>{const x=PRODUCTS.find(a=>a[0]===id);return {name:x[1].split(",")[0]+(q!==1?" ×"+q:""),grams:0,kcal:Math.round(x[2]*q),protein:Math.round(x[3]*q*10)/10,fat:x[9]==null?null:Math.round(x[9]*q*10)/10,carbs:x[10]==null?null:Math.round(x[10]*q*10)/10,fiber:x[11]==null?null:Math.round(x[11]*q*10)/10,type:x[4]}});
  let items=pr,tip="";const base=m.base?.items||[];
  if(m.photo||m.note.trim()){
-  const known=PRODUCTS.filter(x=>!/^[gotv]\d/.test(x[0])).map(x=>x[1]).join("; ");
+  const nl=m.note.toLowerCase(),known=PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])||(/хлебник/.test(nl)&&x[0][0]==="h")||(/буханк/.test(nl)&&x[0][0]==="k")).map(x=>x[1]).join("; ");
   const ref=F100.map(x=>x[0]).join(", ");
   const ask="Разбери еду для дневника питания"+(m.photo?(m.photos.length>1?" по "+m.photos.length+" фото одного приёма пищи":" по фото"):"")+". Приём пищи: "+m.name+". Уточнение пользователя: "+(m.note.trim()||"нет")+". Уточнение важнее фото, граммы из уточнения бери как есть. "+(pr.length?"Эти продукты уже учтены отдельно, их не включай: "+pr.map(x=>x.name).join(", ")+". ":"")+"Твоя задача: узнать каждый компонент и оценить его вес в граммах. Калории НЕ считай, их посчитает приложение. Для веса ориентируйся на тарелку (около 24 см), вилку, ладонь, стакан 250 мл, если они видны. Для каждого компонента выбери ref — точное название из справочника: "+ref+". Если подходящего нет, ref = null и дай per100 — КБЖУ на 100 г. Если узнаёшь продукт пользователя из списка, верни product (название как в списке) и units (сколько единиц), без grams: "+known+". Масло, майонез, сметану, соус для заправки и сахар в напиток в items НЕ включай. Вместо этого, если блюдо жарили, заправляли или в напиток могли положить сахар, верни extra: kind (масло, майонез, сметана, соус или сахар) и q — короткий вопрос, например «Салат заправляли маслом?». Иначе extra = null. Ответь только JSON: {\"items\":[{\"name\":\"гречка\",\"ref\":\"гречка варёная\",\"grams\":180,\"type\":\"grain\"},{\"name\":\"соус терияки\",\"ref\":null,\"grams\":30,\"per100\":{\"kcal\":90,\"protein\":6,\"fat\":0,\"carbs\":16,\"fiber\":0},\"type\":\"other\"}],\"extra\":{\"kind\":\"масло\",\"q\":\"Курицу жарили на масле?\"},\"tip\":\"одна короткая дружелюбная подсказка про белок или сытость, без осуждения\"}. type — одно из: meat, fish, greens, fruit, grain, pasta, soup, egg, cheese, bread, pizza, burger, dumpl, sushi, nuts, chips, sweet, icecream, drink, coffee, other. Названия и подсказка по-русски. Если еды нет, верни пустой items.";
   try{const r=await sample.json(ask,m.blobs&&m.blobs.length?{images:m.blobs,cache:false}:{cache:false});const ex=r.extra&&XTRA[r.extra.kind]?{kind:r.extra.kind,q:String(r.extra.q||"Было "+r.extra.kind+"?"),ans:null}:null;items=[...pr,...(Array.isArray(r.items)?r.items:[]).slice(0,12).map(resolveItem),...(ex?[xItem(ex.kind,1)]:[])];tip=String(r.tip||"");m.ex=ex}
@@ -665,7 +769,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="rmitem"){const r=meal.res;if(r){meal.sel=null;setRes(r.items.filter((_,j)=>j!==Number(v)));render()}}
  else if(a==="wfind")offFind();
  else if(a==="wadd"){const x=meal.web&&meal.web.list[Number(v)];if(!x)return;const e=addCustom(x.name,x.kc,x.pr,x.fa,x.ca,x.fb,x.g,x.code);meal.basket={...meal.basket,[e[0]]:e[6]||1};meal.web.list.splice(Number(v),1);meal.q="";meal.scan={msg:"Добавила: "+e[1]+" ("+e[7]+").",bc:"",need:false};render()}
- else if(a==="lsel"){meal.sel=meal.sel===Number(v)?null:Number(v);render()}
+ else if(a==="lsel"){meal.sel=meal.sel===Number(v)?null:Number(v);meal.edit=false;render()}
+ else if(a==="ledit"){meal.edit=true;render()}
+ else if(a==="lsave"){const r=meal.res,k=meal.sel,i=r&&r.items[k];if(!i)return;const val=id=>{const x=parseFloat(String((document.getElementById(id)||{}).value||"").replace(",","."));return isFinite(x)?x:null};
+  const n=String((document.getElementById("ln")||{}).value||"").trim()||i.name,g=Number(i.grams)||0,f=F100.find(x=>x[0]===n.toLowerCase()),P=PRODUCTS.find(x=>x[1]===n);let ni;
+  const typed=["lk","lp","lf","lc"].some(id=>{const e=document.getElementById(id);return e&&e.value!==e.dataset.o});
+  if(!typed&&f&&n!==i.name)ni=fromPer(n,g||100,f.slice(1,6),f[6]);
+  else if(!typed&&P&&n!==i.name)ni={name:P[1].split(",")[0],grams:0,kcal:P[2],protein:P[3],fat:P[9],carbs:P[10],fiber:P[11],type:P[4]};
+  else ni={...i,name:n,kcal:val("lk")??i.kcal,protein:val("lp")??i.protein,fat:val("lf")??i.fat,carbs:val("lc")??i.carbs,per:null,b:null,m:null,type:i.type||ptype(n)};
+  const it=[...r.items];it[k]=ni;setRes(it);meal.edit=false;render()}
  else if(a==="lmul"||a==="lgram"){const r=meal.res,k=meal.sel,i=r&&r.items[k];if(!i)return;let ni;if(a==="lgram"){const g=parseFloat((document.getElementById("lg")||{}).value);if(!(g>0))return;if(i.per)ni=fromPer(i.name,g,i.per,i.type);else{const bg=(i.b&&i.b.grams)||Number(i.grams);if(!(bg>0))return;ni=scaleItem(i,Math.round(g/bg*100)/100)}}else ni=scaleItem(i,Number(v));const it=[...r.items];it[k]={...ni,xtra:i.xtra};setRes(it);render()}
  else if(a==="xans"){const r=meal.res;if(!r||!r.extra)return;const n=Number(v),it=r.items.filter(i=>!i.xtra);if(n)it.push(xItem(r.extra.kind,n));r.extra.ans=n;setRes(it);meal.res.extra={...r.extra};render()}
  else if(a==="addmore"){meal.base=meal.res;meal.res=null;meal.basket={};meal.note="";meal.photo="";meal.photos=[];meal.blobs=[];meal.pick=false;render();scrollTo(0,0)}
