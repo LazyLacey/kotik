@@ -64,7 +64,7 @@
       var t2 = await call({ task: "text", messages: [{ role: "user", content: "Исправь в валидный JSON, верни только JSON:\n" + String(text).slice(0, 6000) }] });
       j = tryParse(t2);
     }
-    if (!j) { var e = err("bad_json"); e.detail = String(text).slice(0, 120); throw e; }
+    if (!j) { var e = err("bad_json"); e.detail = text ? String(text).slice(0, 120) : "пустой ответ"; throw e; }
     return j;
   };
   sample.limits = async function () { return { images: { maxCount: 4 } }; };

@@ -50,10 +50,12 @@ export default {
     const model = task === "coach" ? (env.MODEL_COACH || def.coach) : (env.MODEL_VISION || def.vision);
     if (!model) return json({ error: "no_model" }, 500);
     const system = task === "coach" ? COACH_SYSTEM : "Отвечай только тем, о чём просят. Если просят JSON, верни один JSON без пояснений и без markdown.";
-    const maxTokens = task === "coach" ? 1000 : 1500;
+    const maxTokens = task === "coach" ? 2000 : 4000;
 
     try {
-      const text = await run(provider, env, model, system, messages, maxTokens);
+      const out = await run(provider, env, model, system, messages, maxTokens);
+      const text = typeof out === "string" ? out : out.text;
+      if (!text) return json({ error: "empty", detail: typeof out === "string" ? "" : out.info }, 502);
       return json({ text });
     } catch (e) {
       const st = e && e.status === 429 ? 429 : 502;
@@ -77,7 +79,8 @@ async function run(provider, env, model, system, messages, maxTokens) {
       model, max_tokens: maxTokens, system,
       messages: messages.map(m => ({ role: m.role, content: parts(m.content) })),
     });
-    return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+    const text = (j.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+    return { text, info: "stop=" + j.stop_reason + " blocks=" + (j.content || []).map(b => b.type).join("+") + " out=" + (j.usage && j.usage.output_tokens) };
   }
   if (provider === "openai" || provider === "openrouter") {
     const base = provider === "openai" ? "https://api.openai.com/v1" : "https://openrouter.ai/api/v1";
