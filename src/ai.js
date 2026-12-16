@@ -16,6 +16,7 @@
     if (c === "bad_token") return "Код доступа не подошёл. Введи заново во вкладке «Тренер».";
     if (c === "rate_limited") return "Лимит запросов, попробуй позже.";
     if (e instanceof TypeError) return "Нет связи с сервером. Проверь интернет.";
+    if (c) return "Ошибка сервера: " + c + (e.detail ? " — " + e.detail : "");
     return "Не получилось, попробуй ещё раз.";
   };
   async function call(body) {
@@ -24,7 +25,7 @@
     var r = await fetch(api() + "/ai", { method: "POST", headers: { "content-type": "application/json", "x-app-token": tok() }, body: JSON.stringify(body) });
     if (r.status === 401) throw err("bad_token");
     if (r.status === 429) throw err("rate_limited");
-    if (!r.ok) throw err("server");
+    if (!r.ok) { var jj = {}; try { jj = await r.json(); } catch (e) {} var ee = err(jj.error || ("http_" + r.status)); ee.detail = String(jj.detail || "").slice(0, 160); throw ee; }
     var j = await r.json();
     return j.text || "";
   }
