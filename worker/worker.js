@@ -53,7 +53,7 @@ export default {
     const maxTokens = task === "coach" ? 2000 : 4000;
 
     try {
-      const out = await run(provider, env, model, system, messages, maxTokens);
+      const out = await run(provider, env, model, system, messages, maxTokens, task === "coach");
       const text = typeof out === "string" ? out : out.text;
       if (!text) return json({ error: "empty", detail: typeof out === "string" ? "" : out.info }, 502);
       return json({ text });
@@ -73,14 +73,19 @@ async function post(url, headers, payload) {
   return JSON.parse(t);
 }
 
-async function run(provider, env, model, system, messages, maxTokens) {
+async function run(provider, env, model, system, messages, maxTokens, cache) {
   if (provider === "anthropic") {
     const j = await post("https://api.anthropic.com/v1/messages", { "x-api-key": env.API_KEY, "anthropic-version": "2023-06-01" }, {
       model, max_tokens: maxTokens, system,
-      messages: messages.map(m => ({ role: m.role, content: parts(m.content) })),
+      messages: messages.map((m, i) => {
+        const c = parts(m.content).map(p => ({ ...p }));
+        // Кэш для чата тренера: начало разговора (данные + история) переиспользуется 5 минут за 10% цены.
+        if (cache && i === messages.length - 1 && c.length) c[c.length - 1].cache_control = { type: "ephemeral" };
+        return { role: m.role, content: c };
+      }),
     });
     const text = (j.content || []).filter(b => b.type === "text").map(b => b.text).join("");
-    return { text, info: "stop=" + j.stop_reason + " blocks=" + (j.content || []).map(b => b.type).join("+") + " out=" + (j.usage && j.usage.output_tokens) };
+    return { text, info: "stop=" + j.stop_reason + " blocks=" + (j.content || []).map(b => b.type).join("+") + " out=" + (j.usage && j.usage.output_tokens) + " cache=" + (j.usage && j.usage.cache_read_input_tokens) };
   }
   if (provider === "openai" || provider === "openrouter") {
     const base = provider === "openai" ? "https://api.openai.com/v1" : "https://openrouter.ai/api/v1";
