@@ -11,7 +11,7 @@ shutil.rmtree("www", ignore_errors=True); os.makedirs("www")
 html = open(SRC, encoding="utf-8").read()
 html = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", html)
 head = '''<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#301e39">
+<meta name="theme-color" content="#3a1f26">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
