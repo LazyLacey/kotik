@@ -497,6 +497,29 @@ nav button.on{background:#5c3530!important;box-shadow:inset 0 3px 0 #6e4239,inse
 .fscene .fdoor .fnote::before{left:-24px;top:-14px}
 html{background:#3a1f26}
 nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+.tov{position:absolute;inset:0;z-index:4;background:rgba(20,10,30,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tcard2{position:relative;width:260px;height:351px;background:url(card-common.webp) center/260px 351px no-repeat;color:var(--dark);flex:none;filter:drop-shadow(0 6px 0 rgba(10,5,20,.4))}
+.tcard2.rare{background-image:url(card-rare.webp)}
+.tcard2.legend{background-image:url(card-legend.webp)}
+.tcard2>*{position:absolute;box-sizing:border-box}
+.tc-name{left:18%;right:16%;top:4%;height:8%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;font-size:7px;line-height:1.35}
+.tc-art{left:7.5%;right:7.5%;top:15%;height:37.5%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,#fff6e8 0,#f3dcc4 60%,#e6c7ad 100%)}
+.rare .tc-art{background:radial-gradient(circle at 50% 55%,#f6f1ff 0,#dcd3f0 60%,#c6bde4 100%)}
+.legend .tc-art{background:radial-gradient(circle at 50% 55%,#fff8e0 0,#f8e3a8 60%,#efc978 100%)}
+.tc-art>img{width:92px;height:92px;object-fit:contain}
+.tc-art .tc-ck{position:absolute;right:8px;bottom:6px;width:30px;height:30px}
+.lock .tc-art>img:first-child{opacity:.4;filter:grayscale(.8)}
+.tc-type{left:9%;right:9%;top:56.5%;height:5.5%;display:flex;align-items:center;gap:6px;padding:0 6px;font-size:7px;color:#5a3a40}
+.tc-type img{width:16px;height:16px}
+.tc-text{left:9%;right:9%;top:65.5%;height:21%;padding:4px 6px;overflow:auto;font-size:7px;line-height:1.6}
+.tc-text p{margin:0 0 4px}
+.tc-text small{display:block;font-size:6px;color:#7a4a45;line-height:1.5}
+.tc-rw{display:flex;align-items:center;gap:4px;color:#7a4a45}.tc-rw img{width:18px;height:18px}
+.tc-foot{left:29%;right:29%;top:88.3%;height:7%;display:flex;align-items:center;justify-content:center;font-size:6px;color:#5a3a40}
+.tov .tc-btn{width:260px!important;max-width:260px;flex:none;height:46px;margin:0}
+.tov button.tc-btn{border-width:9px 10px;border-image:url(bt-red.png) 18 22 20 52 fill/9px 11px 10px 26px stretch;color:#fff6e8}
+.tov i.tc-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-style:normal;font-size:9px;color:#6a3410;border-style:solid;border-width:9px 12px 10px;border-image:url(bt-gold.png) 18 28 21 36 fill/9px 14px 10.5px 18px stretch;padding-top:5px}
+.tc-name{left:15%;right:13%;font-size:6.5px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -711,12 +734,14 @@ document.addEventListener("touchmove",e=>{if(!pz||e.touches.length!==2)return;e.
 document.addEventListener("touchend",e=>{if(pz&&e.touches.length<2)pz=null});
 document.addEventListener("wheel",e=>{const m=e.target.closest&&e.target.closest("#tmap");if(!m||!e.ctrlKey)return;e.preventDefault();const r=m.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;zset(m,tz*Math.exp(-e.deltaY*.01),cx,cy,(m.scrollLeft+cx)/tz,(m.scrollTop+cy)/tz)},{passive:false});
 function tcard(n){const st=nstate(n),tn={ex:"Упражнение",perk:"Перк",boss:"Испытание",combo:"Комбо",hab:"Привычка"}[n.t],need=n.req?n.req.split(",").map(g=>g.split("|").map(x=>ND[x]?ND[x].n:x).join(" или ")).join(", "):"";
- const cur=n.t==="ex"&&curEx(n.b).id===n.id;
- return `<div class="card tcard" id="tcard"><button class="tx" data-a="tsel" data-v="${n.id}" aria-label="Закрыть">✕</button><p class="row" style="gap:10px;flex-wrap:nowrap"><img src="${BR[n.b][1]}.webp" alt="" style="width:44px;height:44px"><span><small>${BR[n.b][0]} · ${tn}</small><br><b>${esc(n.n)}</b></span></p><p>${esc(n.desc)}</p>
- ${n.rw?`<p class="row" style="gap:8px"><img src="item-${n.rw}.webp" alt="" style="width:36px;height:36px"><small>Награда для котика</small></p>`:""}
- ${cur?`<p><small>Сейчас попадает в вылазки.</small></p>`:""}
- ${st==="done"?`<p><img class="ic" src="i-check.webp" alt="">Пройдено</p>`:st==="lock"?`<p class="mut"><img class="ic" src="i-lock.webp" alt="">Сначала: ${esc(need)}</p>`:
-  `<button class="p" data-a="tdo" data-v="${n.id}">${ask==="t"+n.id?(n.t==="perk"?"Точно взять?":"Точно получилось?"):n.t==="perk"?"Взять перк":n.t==="boss"?"Испытание пройдено":"Умею, засчитать"}</button>`}</div>`}
+ const cur=n.t==="ex"&&curEx(n.b).id===n.id,rar=n.t==="boss"?"legend":n.t==="ex"?"common":"rare",ic=n.t==="perk"?"i-star":n.t==="combo"?"i-paw":n.t==="boss"&&n.rw?"item-"+n.rw:BR[n.b][1];
+ return `<div class="tov" data-a="tsel" data-v="${n.id}"><div class="tcard2 ${rar} ${st}" id="tcard" data-a="noop">
+ <b class="tc-name">${esc(n.n)}</b>
+ <div class="tc-art"><img src="${ic}.webp" alt="">${st==="done"?'<img class="tc-ck" src="i-check.webp" alt="пройдено">':st==="lock"?'<img class="tc-ck" src="i-lock.webp" alt="закрыто">':""}</div>
+ <span class="tc-type"><img src="${BR[n.b][1]}.webp" alt="">${BR[n.b][0]}</span>
+ <div class="tc-text"><p>${esc(n.desc)}</p>${n.rw?`<p class="tc-rw"><img src="item-${n.rw}.webp" alt="">награда для котика</p>`:""}${cur?`<small>Сейчас попадает в вылазки</small>`:""}${st==="lock"?`<small>Сначала: ${esc(need)}</small>`:""}</div>
+ <span class="tc-foot">${tn}</span></div>
+ ${st==="done"?`<i class="cst tc-btn">Пройдено</i>`:st==="lock"?"":`<button class="p tc-btn" data-a="tdo" data-v="${n.id}">${ask==="t"+n.id?(n.t==="perk"?"Точно взять?":"Точно получилось?"):n.t==="perk"?"Взять перк":n.t==="boss"?"Испытание пройдено":"Умею, засчитать"}</button>`}</div>`}
 function centerMap(){const m=document.getElementById("tmap");if(!m)return;const c=m.querySelector(".tcan");const s=tz;
  let x=640*s-m.clientWidth/2,y=640*s-m.clientHeight/2;if(tsel&&ND[tsel]){const p=npos(ND[tsel]);x=p[0]*s-m.clientWidth/2;y=p[1]*s-m.clientHeight/2}m.scrollLeft=x;m.scrollTop=y}
 
