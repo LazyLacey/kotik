@@ -684,6 +684,13 @@ button.big.p small{color:#ffe3d8}
 .wput:active{transform:rotate(-1.5deg) translateY(1px)}
 .wlist li.done span{text-decoration-color:#c0464a;text-decoration-thickness:2px;opacity:.6}
 .wlist li.done img{opacity:.4}
+.wput{all:unset;align-self:flex-end;margin:12px 4px 0;font-family:Valera,PS,sans-serif;font-size:13px;color:#c0464a;transform:rotate(-1.5deg);text-align:right}
+.weraser{all:unset;cursor:pointer;position:absolute;right:4px;bottom:-30px;width:64px;height:28px;background:url(fr-eraser.webp) center bottom/64px auto no-repeat;z-index:2}
+.weraser:not(.on){opacity:.75;cursor:default}
+.weraser.on{animation:none}
+.weraser:active{transform:translateX(-6px)}
+.door2 .weraser{border:0!important;border-image:none!important;background:url(fr-eraser.webp) center bottom/64px auto no-repeat!important;box-shadow:none!important;width:64px!important;height:43px!important;min-height:0!important;bottom:-36px;right:6px;padding:0;margin:0}
+.wput{margin:10px 70px 6px 0;font-size:12px;line-height:1.25;max-width:220px}
 </style>
 </head>
 <body>
@@ -1103,7 +1110,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door2"><div class="fdoor fz">${seg}${add("shop","Купить: кефир 2 уп")}<button class="fnote" data-a="fbuy"><b>Что купить?</b><small>тренер составит список</small></button></div>
   <div class="fmain">
-  <div class="wboard"><i class="wmark"></i><div class="whrow"><h3 class="whead">Купить</h3></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>${done.length?`<button class="wput" data-a="fbought">→ разложить по полкам (${done.length})</button>`:""}`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
+  <div class="wboard"><i class="wmark"></i><button class="weraser ${done.length?"on":""}" data-a="${done.length?"fbought":"noop"}" aria-label="Стереть купленное и разложить по полкам"></button><div class="whrow"><h3 class="whead">Купить</h3></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>${done.length?`<p class="wput">сотри купленное — оно уедет на полки ↘</p>`:""}`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
   </div></div>`}
  let first=true;const shelf=([nm,ts])=>{const it=F.filter(x=>DAIRY.test(x.n)?ts.includes("cheese"):ts.includes(x.t)||(ts.includes("other")&&!ZONES.some(z=>z[1].includes(x.t))));const dr=ts.includes("greens");
   const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}"><span class="fic">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></span></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
