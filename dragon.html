@@ -406,6 +406,48 @@ nav button.on{background:#5c3530!important;box-shadow:inset 0 3px 0 #6e4239,inse
 .fscene .fmag.hw:not(.on){opacity:.7;filter:drop-shadow(0 3px 0 rgba(60,40,40,.2))}
 .fscene .fmags{margin:0 0 6px}
 .fscene{padding-bottom:calc(var(--N,80px) + 6px)}
+/* fridge review */
+.fscene .fit .fic{position:relative;display:block;width:56px;height:56px}
+.fscene .fit .fic i{right:-10px;top:auto;bottom:-2px;font-size:8px;color:var(--dark);background:#fff6e8;padding:2px 3px 1px;box-shadow:0 0 0 2px #7f97b4}
+.fscene .fit .fic s{left:-8px;top:-6px;width:16px;height:16px;line-height:16px;font-size:10px;background:#f0a030;color:#fff6e8;box-shadow:0 0 0 2px #7a3a1a}
+.fscene .fit.old img{filter:drop-shadow(0 4px 0 rgba(60,90,110,.35))}
+.fscene .fslot{border:0!important;height:56px;margin:0;font-size:16px;color:rgba(86,103,142,.4);background:radial-gradient(ellipse 22px 4px at 50% 92%,rgba(60,90,110,.18),transparent)!important}
+.fscene .fadd{grid-template-columns:1fr 48px;align-items:center;gap:8px}
+.fscene .fadd input{font-family:inherit;font-size:10px;height:46px;background:none!important;border-style:solid!important;border-width:10.5px 11px 10px!important;border-color:transparent!important;border-image:url(b-input.png) 21 22 20 22 fill/10.5px 11px 10px 11px stretch!important;box-shadow:none;color:var(--dark)!important;padding:0 2px}
+.fscene .fadd input::placeholder{font-family:inherit;font-size:10px;color:#a07a6a}
+.fscene .fadd>button{height:46px;width:48px!important;padding:0;border-width:9px 10px!important;border-image:url(bt-red.png) 18 22 20 52 fill/9px 11px 10px 26px stretch!important;color:#fff6e8;font-size:18px!important}
+.fnote b{font-size:10px}
+.fnote small{font-size:8px}
+.fnote .fsoon{font-size:8px;color:#8a4a1a;margin-bottom:8px;line-height:1.5}
+.fscene .fshelf+.fshelf{margin-top:-1px}
+.itip{background:none;padding:14px 14px 12px;border:12px solid transparent;border-width:14px 14px 12px;border-image:url(b-input.png) 21 22 20 22 fill/10.5px 11px 10px 11px stretch;color:var(--dark)}
+.itip .ix{right:-6px;top:-8px;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#9a6e5c}
+.itip .islot{border:0;border-image:none;width:64px;height:64px}
+.itip .ihead h2{color:var(--dark)}
+.itip .ihead em{font-size:8px;color:#7a4a45}
+.itip .ifresh small{font-size:8px;color:#7a4a45}
+.itip .ibar{background:#ecd9bf}
+.itip .istats{background:none;box-shadow:none;border-top:2px dashed #e5c48f;border-bottom:2px dashed #e5c48f;padding:8px 2px;border-radius:0}
+.itip .istats>small{font-size:8px;color:#7a4a45}
+.itip .istats span{color:#7a4a45}
+.itip .istats b{color:#3f7a2c}
+.itip .istats p:first-of-type b{color:#b5701a}
+.itip .iqty b{color:var(--dark)}
+.itip .iqty button{border-width:9px!important;border-image:url(b-input.png) 21 22 20 22 fill/9px stretch!important;color:#7a4a45}
+.itip .iact button.p{border-width:9px 10px;border-image:url(bt-red.png) 18 22 20 52 fill/9px 11px 10px 26px stretch;color:#fff6e8}
+.itip .iact .isec{background:none!important;border-width:9px!important;border-image:url(b-input.png) 21 22 20 22 fill/9px stretch!important;color:#7a4a45}
+.itip .ihint{font-size:8px;color:#9a6e5c}
+.fscene .sslot,.fscene .sslot.gold{border:0!important;border-image:none!important;aspect-ratio:auto;height:60px}
+.fscene .sslot img{width:56px;height:56px;filter:drop-shadow(0 3px 0 rgba(120,80,50,.25))}
+.fscene .sslot i{right:-2px;top:auto;bottom:0;font-size:8px;color:var(--dark);background:#fff6e8;box-shadow:0 0 0 2px #c99a64}
+.fscene .sslot em{inset:auto;right:4px;top:0;width:20px;height:20px;background:url(bt-check.webp) center/contain no-repeat}
+.fscene .sslot.gold+b{text-decoration:line-through;opacity:.6}
+.fscene .scell>b{font-size:8px}
+.fscene .sx{width:24px;height:24px;left:-6px;top:-8px;font-size:14px}
+.fscene .snote{font-size:8px}
+.fscene.door .sbtn{position:sticky;bottom:calc(var(--N,80px) + 8px);z-index:2}
+.ktoast{background:#fff6e8!important;color:var(--dark)!important;border:0!important;border-image:url(b-input.png) 21 22 20 22 fill/10.5px 11px 10px 11px stretch!important;border-style:solid!important;border-width:10px 11px!important;bottom:calc(var(--N,80px) + 12px)!important;box-shadow:none!important}
+.fscene .fnote{padding:10px 12px 10px 50px}
 </style>
 </head>
 <body>
@@ -821,22 +863,22 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
  const seg=`<div class="fmags"><button class="fmag hw ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home" aria-label="Дома">${F.length?`<small>${F.length}</small>`:""}</button><button class="fmag hw pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop" aria-label="Купить">${B.filter(x=>!x.done).length?`<small>${B.filter(x=>!x.done).length}</small>`:""}</button></div>`;
  const add=(l,ph)=>`<div class="fadd"><input id="fn" list="fnl" placeholder="${ph}" enterkeyhint="done" autocomplete="off"><datalist id="fnl">${F100.map(x=>`<option value="${esc(x[0])}">`).join("")}${PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])).map(x=>`<option value="${esc(x[1])}">`).join("")}</datalist><button class="p" data-a="fadd" data-v="${l}" aria-label="Добавить">+</button></div>`;
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
-  return `<div class="fscene door">${seg}${add("shop","Купить: кефир 2 уп")}${B.length?`<div class="sgrid">${[...open,...done].map(x=>`<div class="scell"><button class="sslot ${x.done?"gold":""}" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.n)}"><img src="${fIcon(x.t,x.n)}" alt="">${x.q&&!(x.u==="шт"&&x.q===1)?`<i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i>`:""}${x.done?`<em>✓</em>`:""}</button><b>${esc(x.n)}</b><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></div>`).join("")}</div><p class="snote">Нажми на то, что уже в корзине.</p>`:`<p class="snote">Список пуст. Сюда попадает всё, что закончилось.</p>`}${done.length?`<button class="p wide sbtn" data-a="fbought">Разложить купленное (${done.length})</button>`:""}</div>`}
+  return `<div class="fscene door">${seg}${add("shop","Купить: кефир 2 уп")}${B.length?`<div class="sgrid">${[...open,...done].map(x=>`<div class="scell"><button class="sslot ${x.done?"gold":""}" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.n)}"><img src="${fIcon(x.t,x.n)}" alt="">${x.q&&!(x.u==="шт"&&x.q===1)?`<i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i>`:""}${x.done?`<em></em>`:""}</button><b>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</b><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></div>`).join("")}</div><p class="snote">Нажми на то, что уже в корзине.</p>`:`<p class="snote">Список пуст. Сюда попадает всё, что закончилось.</p>`}${done.length?`<button class="p wide sbtn" data-a="fbought">Разложить купленное (${done.length})</button>`:""}</div>`}
  let first=true;const shelf=([nm,ts])=>{const it=F.filter(x=>DAIRY.test(x.n)?ts.includes("cheese"):ts.includes(x.t)||(ts.includes("other")&&!ZONES.some(z=>z[1].includes(x.t))));const dr=ts.includes("greens");
-  const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
+  const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}"><span class="fic">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></span></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
   if(dr)return `<div class="fbottom"><div class="fdrawer" aria-label="${nm}"><div class="fitems">${cells.join("")}</div></div></div>`;
   const rows=[];for(let i=0;i<cells.length;i+=4)rows.push(cells.slice(i,i+4));
   return rows.map((r,i)=>{const top=first;first=false;return `<div class="fshelf ${top?"ftop":""}" aria-label="${nm}"><div class="fitems">${r.join("")}</div></div>`}).join("")};
  const olds=F.filter(fOld);
- return `<div class="fscene">${seg}${add("fridge","Положить: курица 600 г")}${olds.length?`<p class="fold">${olds.length===1?esc(olds[0].n)+" лежит уже "+fAge(olds[0])+" дн.":"Пора съесть: "+olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</p>`:""}<div class="fridge">${F.length?`<button class="fnote" data-a="fcook"><b>Что приготовить?</b><small>тренер подберёт из того, что тут есть</small></button>`:""}${ZONES.map(shelf).join("")}</div></div>
+ return `<div class="fscene">${seg}${add("fridge","Положить: курица 600 г")}<div class="fridge">${F.length?`<button class="fnote" data-a="fcook">${olds.length?`<b class="fsoon">Пора съесть: ${olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</b>`:""}<b>Что приготовить?</b><small>спросить тренера</small></button>`:""}${ZONES.map(shelf).join("")}</div></div>
  ${sel?(()=>{const z=ZONES.find(([,ts])=>DAIRY.test(sel.n)?ts.includes("cheese"):ts.includes(sel.t))||ZONES[3],f=F100.find(x=>x[0]===sel.n.toLowerCase()),P=PRODUCTS.find(x=>x[1]===sel.n),per=PERISH.includes(sel.t)||DAIRY.test(sel.n),age=fAge(sel),life=per?Math.max(0,1-age/7):1,col=life>.55?"#8bbf5a":life>.25?"#f5b52e":"#dc544c";
   return `<div class="qov fov" data-a="fsel" data-v=""><div class="itip" data-a="noop"><button class="ix" data-a="fsel" data-v="" aria-label="Закрыть">×</button>
   <div class="ihead"><div class="islot"><img src="${fIcon(sel.t,sel.n)}" alt=""></div><div><h2>${esc(sel.n)}</h2><em>${esc(z[0].replace("Ящик: ",""))}</em></div></div>
-  ${per?`<div class="ifresh"><small>Свежесть</small><div class="ibar"><i style="width:${Math.round(life*100)}%;background:${col}"></i></div><small>${age===0?"сегодня":age+" дн."}</small></div>`:""}
+  ${per?`<div class="ifresh"><small>Свежесть</small><div class="ibar"><i style="width:${Math.round(life*100)}%;background:${col}"></i></div><small>${age===0?"сегодня":"лежит "+age+" дн."}</small></div>`:""}
   ${(()=>{const v=f?[f[1],f[2],f[3],f[4],f[5]]:P?[P[2],P[3],P[9],P[10],P[11]]:null;if(!v)return "";const L=[["fire","Калории",""],["muscle","Белки"," г"],["fat","Жиры"," г"],["carb","Углеводы"," г"],["fiber","Клетчатка"," г"]];
    return `<div class="istats"><small>${f?"на 100 г":esc(P[7]||"на порцию")}</small>${L.map(([ic,l,u],i)=>v[i]==null?"":`<p><img src="m-${ic}.webp" alt=""><span>${l}</span><b>${r0(v[i])}${u}</b></p>`).join("")}</div>`})()}
   <div class="iqty"><button data-a="fq" data-v="-1" aria-label="Меньше">−</button><b>${fq(sel)}</b><button data-a="fq" data-v="1" aria-label="Больше">+</button></div>
-  <div class="iact"><button class="p" data-a="fout">Закончилось</button><button data-a="fdel">Убрать</button></div><p class="ihint">«Закончилось» добавит в список покупок</p></div></div>`})():""}`}
+  <div class="iact"><button class="p" data-a="fout">Закончилось</button><button class="isec" data-a="fdel">Убрать</button></div><p class="ihint">«Закончилось» добавит в список покупок</p></div></div>`})():""}`}
 function coach(){if(!sample)return `<div class="card">Тренер доступен только когда приложение открыто внутри Claude.</div>`;
  const intro="Спроси про технику, еду или напиши, что сил нет. Я вижу твой вес, уровни, вылазки и еду.";
  const msgs=chat.length?chat.map((m,i)=>m.role==="user"?`<div class="bm me">${esc(m.content)}</div>`:`<div class="bm ${m.err?"err":""}">${m.content==="…"?'<span class="typing"><i></i><i></i><i></i></span>':esc(stripAct(m.content))}</div>${!(busy&&i===chat.length-1)?cards(m,i):""}`).join(""):`<div class="bm">${intro}</div>`;
