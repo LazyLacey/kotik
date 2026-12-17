@@ -643,6 +643,19 @@ button.big.p small{color:#ffe3d8}
 .fscene .fdoor .fmags{margin:0 0 16px!important}
 .fscene:not(.door2) .fdoor::before{border-width:105px 37.5px 13px 50px;border-image:url(fr-door-cut.png) 210 75 26 100 fill/105px 37.5px 13px 50px stretch}
 .fscene:not(.door2) .fdoor::before{border-width:105px 37.5px 35px 50px;border-image:url(fr-door-cut.png) 210 75 70 100 fill/105px 37.5px 35px 50px stretch}
+.whead{margin:0 0 8px;font-size:11px;font-weight:400;color:#c0464a;display:inline-block;border-bottom:2px solid #c0464a;padding-bottom:3px;transform:rotate(-1.5deg)}
+.wlist li{border-bottom:1px solid #e3ebf5}
+.wlist li:last-child{border-bottom:0}
+.wrow .wbox{transform:rotate(-4deg);border-radius:1px}
+.wlist li:nth-child(even) .wbox{transform:rotate(3deg)}
+.fbasket{all:unset;cursor:pointer;position:relative;align-self:center;display:flex;align-items:center;gap:10px;margin:6px 34px 0 0;padding:4px 12px 4px 4px}
+.fbasket img{width:88px;height:82px;filter:drop-shadow(0 4px 0 rgba(60,90,110,.25))}
+.fbasket:not(.full) img{opacity:.7}
+.fbasket b{position:absolute;left:68px;top:2px;min-width:22px;height:22px;box-sizing:border-box;padding:0 5px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:9px;color:#fff6e8;background:#dc544c;box-shadow:0 0 0 2px #fff6e8}
+.fbasket span{font-size:9px;line-height:1.6;color:#2b4a8a;max-width:150px}
+.fbasket.full span{color:#2b4a8a;border-bottom:2px dashed #2b4a8a;padding-bottom:2px}
+.fbasket:not(.full) span{color:#6a80aa;font-size:8px}
+.whead{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1062,8 +1075,8 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door2"><div class="fdoor fz">${seg}${add("shop","Купить: кефир 2 уп")}<button class="fnote" data-a="fbuy"><b>Что купить?</b><small>тренер составит список</small></button></div>
   <div class="fmain">
-  <div class="wboard">${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
-  ${done.length?`<button class="p wide sbtn" data-a="fbought">Разложить купленное (${done.length})</button>`:""}</div></div>`}
+  <div class="wboard"><h3 class="whead">Купить</h3>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
+  <button class="fbasket ${done.length?"full":""}" data-a="${done.length?"fbought":"noop"}" aria-label="${done.length?"Разложить купленное":"Корзина пуста"}"><img src="fr-basket${done.length?1:0}.webp" alt="">${done.length?`<b>${done.length}</b>`:""}<span>${done.length?"Разложить по полкам":"Отмечай, что положила в корзину"}</span></button></div></div>`}
  let first=true;const shelf=([nm,ts])=>{const it=F.filter(x=>DAIRY.test(x.n)?ts.includes("cheese"):ts.includes(x.t)||(ts.includes("other")&&!ZONES.some(z=>z[1].includes(x.t))));const dr=ts.includes("greens");
   const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}"><span class="fic">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></span></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
   if(dr)return `<div class="fbottom"><div class="fdrawer" aria-label="${nm}"><div class="fitems">${cells.join("")}</div></div></div>`;
