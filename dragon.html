@@ -227,7 +227,7 @@ function mood(){const t=S.log.filter(x=>x.d===day()),f=S.food[day()]?.length,h=n
  if(flash)return flash;if(t.some(x=>!x.r))return ["joy","dance","skate"][n];if(t.length)return "blanket";
  if(!f)return h<12?"wave":"hungry";return ["lazy","sew","box"][n]}
 // Комната: обставленный фон + мелочи поверх (x, y, ширина — в % картинки). cs — масштаб кота, cb — его низ, chest — сундук.
-const ROOMS={home:{bg:"room-home-a",cs:.8,cb:42,chest:[66,40,15],decor:[["garland",0,8.44,100],["rings",35.3,13.2,7.8],["sill",16.25,23.8,12.5],["pictures",73.4,14.9,21.9]]}};
+const ROOMS={home:{bg:"fon2",cs:1,cb:34,chest:[73,31,17],decor:[]},homeA:{bg:"room-home-a",cs:.8,cb:42,chest:[66,40,15],decor:[["garland",0,8.44,100],["rings",35.3,13.2,7.8],["sill",16.25,23.8,12.5],["pictures",73.4,14.9,21.9]]}};
 const room=()=>ROOMS[(S.room&&S.room.id)||"home"]||ROOMS.home;
 const roomDecor=()=>room().decor.filter(d=>!(S.room&&S.room.off||[]).includes(d[0])).map(([n,x,y,w])=>`<img class="rdec" src="r-${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%">`).join("");
 function dragon(){const m=mood(),w={lazy:42,coach:46,joy:43,sleep:45,tired:49,hungry:40,eat:42,crown:41,stretch:45,sew:44,skate:44,dance:45,blanket:44,box:43,wave:45}[m];
