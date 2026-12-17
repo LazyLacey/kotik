@@ -564,6 +564,8 @@ button.big:not(.p){border-width:10px 11px!important;border-style:solid;border-co
 button.big:not(.p) small{color:#7a4a45}
 button.big.p{border-width:9px 10px 10px!important;border-style:solid;border-image:url(bt-red.png) 18 22 20 52 fill/9px 11px 10px 26px stretch;color:#fff6e8}
 button.big.p small{color:#ffe3d8}
+.fscene.door::before{bottom:0}
+.fscene.door{min-height:calc(var(--H,100dvh) - var(--N,80px));padding-bottom:28px}
 </style>
 </head>
 <body>
@@ -988,7 +990,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
   const rows=[];for(let i=0;i<cells.length;i+=4)rows.push(cells.slice(i,i+4));
   return rows.map((r,i)=>{const top=first;first=false;return `<div class="fshelf ${top?"ftop":""}" aria-label="${nm}"><div class="fitems">${r.join("")}</div></div>`}).join("")};
  const olds=F.filter(fOld);
- return `<div class="fscene"><div class="fdoor">${seg}${add("fridge","Положить: курица 600 г")}${F.length?`<button class="fnote" data-a="fcook">${olds.length?`<b class="fsoon">Пора съесть: ${olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</b>`:""}<b>Что приготовить?</b><small>спросить тренера</small></button>`:""}</div><div class="fridge">${ZONES.map(shelf).join("")}</div></div>
+ return `<div class="fscene"><div class="fdoor">${seg}${add("fridge","Положить: курица 600 г")}<button class="fnote" data-a="fcook">${olds.length?`<b class="fsoon">Пора съесть: ${olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</b>`:""}<b>${F.length?"Что приготовить?":"Что купить?"}</b><small>спросить тренера</small></button></div><div class="fridge">${ZONES.map(shelf).join("")}</div></div>
  ${sel?(()=>{const z=ZONES.find(([,ts])=>DAIRY.test(sel.n)?ts.includes("cheese"):ts.includes(sel.t))||ZONES[3],f=F100.find(x=>x[0]===sel.n.toLowerCase()),P=PRODUCTS.find(x=>x[1]===sel.n),per=PERISH.includes(sel.t)||DAIRY.test(sel.n),age=fAge(sel),life=per?Math.max(0,1-age/7):1,col=life>.55?"#8bbf5a":life>.25?"#f5b52e":"#dc544c";
   return `<div class="qov fov" data-a="fsel" data-v=""><div class="itip" data-a="noop"><button class="ix" data-a="fsel" data-v="" aria-label="Закрыть">×</button>
   <div class="ihead"><div class="islot"><img src="${fIcon(sel.t,sel.n)}" alt=""></div><div><h2>${esc(sel.n)}</h2><em>${esc(z[0].replace("Ящик: ",""))}</em></div></div>
@@ -1287,7 +1289,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="ftick"){const x=(S.shop||[]).find(y=>y.id===v);if(x){x.done=!x.done;save();render()}}
  else if(a==="fsdel"){S.shop=(S.shop||[]).filter(y=>y.id!==v);save();render()}
  else if(a==="fbought"){const d=(S.shop||[]).filter(x=>x.done);d.forEach(x=>fridgeAdd("fridge",x.n,x.q,x.u));S.shop=(S.shop||[]).filter(x=>!x.done);save();fr.seg="home";render();toast("Разложила "+d.length+" в холодильник")}
- else if(a==="fcook"){tab="coach";draft="Дома есть: "+(S.fridge||[]).map(x=>x.n+(x.q?" ("+fq(x)+")":"")).join(", ")+". Что приготовить?";render();talk()}
+ else if(a==="fcook"){tab="coach";draft=(S.fridge||[]).length?"Дома есть: "+(S.fridge||[]).map(x=>x.n+(x.q?" ("+fq(x)+")":"")).join(", ")+". Что приготовить?":"Холодильник пустой. Что купить на 2–3 дня под мои цели?";render();talk()}
  else if(a==="crec"){recOpen=recOpen===v?null:v;render()}
  else if(a==="cdo"){const [i,k,rn]=v.split(":"),m=chat[Number(i)],key=k==="РЕЦЕПТ"?"РЕЦЕПТ:"+decodeURIComponent(rn||""):k;if(!m||isDone(m,key))return;const j=(marks(m.content).find(x=>x[0]===k&&(k!=="РЕЦЕПТ"||String(x[1].name||"Блюдо").slice(0,50)===decodeURIComponent(rn||"")))||[])[1];if(!j)return;const c0=S.coins;
   if(k==="АКТ"){const x=actOf(j);reward(x.xp,false);Object.assign(S.log[S.log.length-1],{k:"coach",t:x.t,kc:x.kc,min:x.min})}
