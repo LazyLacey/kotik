@@ -77,6 +77,15 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .lslot{cursor:pointer}.lslot.on{transform:translateY(-4px);filter:brightness(1.2) drop-shadow(0 4px 0 #f5b52e88)}.lhint{margin-top:-4px;text-align:center}
 .wadd{width:34px;height:34px;padding:0;font-size:14px;border-width:8px;flex:none}
 .ledit{margin-top:10px}.ledit small{display:block;font-size:8px;color:#7a4a45;margin:8px 0 6px;line-height:1.6}.ledit input{width:100%;margin:0}.lnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.lnum label span{display:block;font-size:7px;color:#7a4a45;margin-bottom:4px}.lnum input{padding:6px 4px;text-align:center;font-size:12px}
+.qstrip{display:flex;align-items:center;gap:10px;background:var(--dark);box-shadow:0 0 0 3px #6b3450;margin:0 4px 14px;padding:6px 10px;cursor:pointer}
+.qstrip>img{width:38px;height:38px}.qstrip>span:first-of-type{flex:1;display:flex;flex-direction:column;gap:6px}.qstrip b{font-weight:400;font-size:9px}.qstrip i{display:flex;gap:5px}.qstrip em{width:22px;height:6px;background:#4d2b45;box-shadow:0 0 0 2px #6b3450}.qstrip em.ok{background:var(--gold)}
+.qstrip.ready{box-shadow:0 0 0 3px var(--gold),0 0 14px #f5b52e88}.qstrip.ready>img{animation:qbob 1s ease-in-out infinite}
+.streak{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gold)}.streak img{width:22px;height:22px}
+@keyframes qbob{50%{transform:translateY(-4px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.qstrip.ready>img{animation:none}}
+.qov{position:fixed;inset:0;z-index:50;background:rgba(20,10,20,.7);display:flex;align-items:flex-end;justify-content:center}
+.qsh{width:min(100%,480px);background:var(--bg);box-shadow:0 -4px 0 var(--line);padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90%;overflow:auto}
+.qsh h2{margin:0 0 14px}.qi{display:flex;align-items:center;gap:10px;font-size:10px;line-height:1.6;margin:10px 0}.qi img{width:24px;height:24px;opacity:.45}.qi.ok{color:var(--gold)}.qi.ok img{opacity:1}
+.qchest{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 10px;text-align:center}.qchest img{width:110px;height:110px}.qchest p{font-size:9px;line-height:1.7;margin:0;color:var(--mut)}.qchest .p{width:100%}
 .pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 4px}.pk2{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 2px;text-align:center}.pk2 img{width:40px;height:40px}.pk2 b{font-weight:400;font-size:10px}.pk2 small{font-size:7px;color:var(--mut);line-height:1.5}.pk2.rnd{grid-column:1/-1;min-height:84px;border-image-source:url(f-gold.png)}
 .qhead{display:flex;align-items:center;gap:12px}.qhead img{width:84px;height:auto}.qhead>div{flex:1}.qhead h2{margin:0 0 6px}.qhead small{display:block;margin-bottom:6px;color:var(--mut)}.qdone{opacity:.55}
 .tsum{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}.tsum h2{margin:0}.tsum span{font-size:10px;color:var(--gold)}
@@ -214,6 +223,26 @@ function mood(){const t=S.log.filter(x=>x.d===day()),f=S.food[day()]?.length,h=n
  if(!f)return h<12?"wave":"hungry";return ["lazy","sew","box"][n]}
 function dragon(){const m=mood(),w={lazy:42,coach:46,joy:43,sleep:45,tired:49,hungry:40,eat:42,crown:41,stretch:45,sew:44,skate:44,dance:45,blanket:44,box:43,wave:45}[m];
 return `<img class="cat" src="cat-${m}.webp" alt="Котик" style="width:${w}%;left:${50-w/2}%">`}
+// Серия: дни подряд с вылазкой, привалом или отгулом. Перк «Пледик» прощает один пропуск в неделю.
+const actDay=d=>S.log.some(x=>x.d===d);
+function streak(){let n=0,d=day(),skips=0,last=-99,i=0;const plaid=!!tdone().hP;if(!actDay(d))d=addD(d,-1);
+ for(;i<400;i++,d=addD(d,-1)){if(actDay(d)){n++;continue}if(plaid&&i-last>=7&&actDay(addD(d,-1))){skips++;last=i;continue}break}return {n,skips}}
+// Ежедневные задания: три на день, набор зависит от даты.
+function quests(d=day()){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;const pick=a=>a[(h=(h*1103515245+12345)>>>0)%a.length];
+ const M=S.meals?.[d]||{},has=n=>(M[n]?.it||[]).length>0||(d===day()&&(S.food[d]||[]).includes(n)),t=sm(M),pr=Math.round(PROT*.8/5)*5;
+ const food=pick([["Запиши завтрак",()=>has("Завтрак")],["Запиши обед",()=>has("Обед")],["Запиши ужин",()=>has("Ужин")],["Запиши три приёма пищи",()=>["Завтрак","Обед","Ужин"].filter(has).length>=3]]);
+ const nut=pick([["Белок от "+pr+" г",()=>t.p>=pr],["Клетчатка от 20 г",()=>t.fi>=20],["Овощи или фрукты в миске",()=>Object.values(M).some(m=>(m.it||[]).some(i=>i.type==="greens"||i.type==="fruit"))]]);
+ const mv=["Вылазка или привал",()=>S.log.some(x=>x.d===d&&!x.u)];
+ return [mv,food,nut].map(([t,f])=>({t,ok:!!f()}))}
+function chestGift(){let h=7;for(const c of day())h=(h*33+c.charCodeAt(0))>>>0;return 15+h%16}
+let qs=false;
+function questStrip(){const q=quests(),n=q.filter(x=>x.ok).length,st=streak().n,open=(S.chest||{})[day()],ready=n===3&&!open;
+ return `<div class="qstrip ${ready?"ready":""}" role="button" tabindex="0" data-a="qs" aria-label="Задания на сегодня"><img src="${open?"m-chest-open":"m-chest"}.webp" alt=""><span><b>${ready?"Сундук готов!":open?"Сундук открыт":"Задания дня"}</b><i>${q.map(x=>`<em class="${x.ok?"ok":""}"></em>`).join("")}</i></span><span class="streak" aria-label="Серия ${st} дней"><img src="m-fire.webp" alt="">${st}</span></div>`}
+function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],sk=streak();
+ return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня</h2>${q.map(x=>`<p class="qi ${x.ok?"ok":""}"><img src="${x.ok?"i-paw":"a-check"}.webp" alt="">${esc(x.t)}</p>`).join("")}
+ <div class="qchest"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="Сундук">${open?`<p>Сегодня из сундука: +${open} монет. Завтра новые задания.</p>`:n===3?`<button class="p" data-a="chest">Открыть сундук</button>`:`<p>Выполни все три, и откроется сундук.</p>`}</div>
+ <p class="mnote">Серия: ${sk.n} ${sk.n%10===1&&sk.n%100!==11?"день":[2,3,4].includes(sk.n%10)&&![12,13,14].includes(sk.n%100)?"дня":"дней"} подряд с вылазкой или привалом.${tdone().hP?" Пледик прощает один пропуск в неделю"+(sk.skips?", уже спас серию "+sk.skips+" раз":"")+".":" Перк «Пледик» в ветке привычек спасёт серию при пропуске."}</p>
+ <button class="wide" data-a="qsx">Закрыть</button></div></div>`}
 function home(){
  const f=S.food[day()]||[],done=S.log.filter(x=>x.d===day()).length;
  if(pick){const MI={full:"i-dumb",quick:"m-fire",dance:"b-end",stretch:"b-flex",upper:"b-push",lower:"b-legs",random:"i-dice"};return `<div class="mtop"><button class="back" data-a="cancel" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Какая вылазка?</h2></div><p class="mnote" style="text-align:left">Упражнения берутся из твоих веток дерева.</p><div class="pkg">${MODES.map(([id,t,d])=>`<button class="pk2 ${id==="random"?"rnd":""}" data-a="go" data-v="${id}"><img src="${MI[id]}.webp" alt=""><b>${t}</b><small>${d}</small></button>`).join("")}</div>`}
@@ -222,11 +251,11 @@ function home(){
  <small>Нажимай на квадратик после каждого подхода, дальше включится отдых. ${S.prof&&S.prof.smoke?"Если куришь перед вылазкой, лучше отложи. ":""}Одышка или головокружение: остановись и отдохни.</small></div>
  <button class="p" data-a="finish" ${q.steps.some(s=>s.done>0)?"":"disabled"}>Вернуться с добычей</button><p><button data-a="cancel">Отмена</button></p>`}
  return `<div class="home"><div class="stage"><img class="bg" src="fon2.webp" alt="Уютная пиксельная комната котика">${dragon()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div></div>
- <div class="panel">
+ <div class="panel">${questStrip()}
  <button class="p big" data-a="start"><img src="i-dumb.webp" alt=""><span>Вылазка<small>${done?"сегодня уже была":"выбери режим"}</small></span></button>
  <button class="big" style="width:calc(100% - 8px)" data-a="rest"><img src="i-cal.webp" alt=""><span>Привал<small>нет сил, один подход</small></span></button>
  <div class="mini" role="button" tabindex="0" data-a="bowl" aria-label="Открыть миску"><span><img src="m-fire.webp" alt="Калории">${totals().k}<small>/${KCAL}</small></span><span><img src="m-muscle.webp" alt="Белок">${totals().p}<small>/${PROT} г</small></span></div>
- <div class="row meals">${[["Завтрак","apple"],["Обед","bowl"],["Ужин","bottle"]].map(([m,i])=>`<button data-a="eat" data-v="${m}" class="${f.includes(m)?"on":""}" aria-pressed="${f.includes(m)}"><img src="i-${i}.webp" alt="">${m}</button>`).join("")}</div></div></div>`}
+ <div class="row meals">${[["Завтрак","apple"],["Обед","bowl"],["Ужин","bottle"]].map(([m,i])=>`<button data-a="eat" data-v="${m}" class="${f.includes(m)?"on":""}" aria-pressed="${f.includes(m)}"><img src="i-${i}.webp" alt="">${m}</button>`).join("")}</div></div></div>${qs?questSheet():""}`}
 const BR={push:["Руки","b-push",-90],pull:["Спина","b-pull",-45],legs:["Ноги","b-legs",0],flex:["Гибкость","b-flex",45],core:["Кор","b-core",90],bal:["Баланс","b-bal",135],end:["Выносливость","b-end",180],hab:["Привычки","b-hab",225]};
 // [id, ветка, глубина, полоса, тип, название, как делать, требования ("a,b" все; "a|b" любой), награда]
 const NODES=[
@@ -769,6 +798,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="rmitem"){const r=meal.res;if(r){meal.sel=null;setRes(r.items.filter((_,j)=>j!==Number(v)));render()}}
  else if(a==="wfind")offFind();
  else if(a==="wadd"){const x=meal.web&&meal.web.list[Number(v)];if(!x)return;const e=addCustom(x.name,x.kc,x.pr,x.fa,x.ca,x.fb,x.g,x.code);meal.basket={...meal.basket,[e[0]]:e[6]||1};meal.web.list.splice(Number(v),1);meal.q="";meal.scan={msg:"Добавила: "+e[1]+" ("+e[7]+").",bc:"",need:false};render()}
+ else if(a==="qs"){qs=true;render()}
+ else if(a==="qsx"){qs=false;render()}
+ else if(a==="noop"){}
+ else if(a==="chest"){if((S.chest||{})[day()]||quests().some(x=>!x.ok))return;const g=chestGift();S.chest={[day()]:g};S.coins+=g;save();render();pop(g)}
  else if(a==="lsel"){meal.sel=meal.sel===Number(v)?null:Number(v);meal.edit=false;render()}
  else if(a==="ledit"){meal.edit=true;render()}
  else if(a==="lsave"){const r=meal.res,k=meal.sel,i=r&&r.items[k];if(!i)return;const val=id=>{const x=parseFloat(String((document.getElementById(id)||{}).value||"").replace(",","."));return isFinite(x)?x:null};
