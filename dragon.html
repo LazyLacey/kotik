@@ -393,6 +393,12 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 .cmsgs{-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px);padding-top:16px}
 .cscene .chead span{gap:6px}
 .cscene .chead b,.cscene .chead small{line-height:1;margin:0}
+nav{background:#3a1f26!important;border-top:3px solid #5a2e22!important;padding:6px 8px calc(8px + env(safe-area-inset-bottom))!important;gap:4px!important}
+nav button,nav button.on{border:0!important;border-image:none!important;background:none!important;height:58px!important;position:relative}
+nav button img{width:40px!important;height:36px!important;opacity:.6;filter:saturate(.7)}
+nav button.on img{opacity:1;filter:none}
+nav button.on{background:#5c3530!important;box-shadow:inset 0 3px 0 #6e4239,inset 0 -3px 0 #4a2a27!important;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.cscene .cbar{border-bottom:0}
 </style>
 </head>
 <body>
