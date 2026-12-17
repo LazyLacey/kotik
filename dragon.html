@@ -680,6 +680,8 @@ button.big.p small{color:#ffe3d8}
 .whrow .fbasket span{font-size:13px}
 .door2 .wboard{border-width:52px 24px 44px 24px;padding:0 8px}
 .door2 .wboard .wmark{bottom:-28px}
+.wput{all:unset;cursor:pointer;align-self:flex-end;margin:10px 2px 2px;font-family:Valera,PS,sans-serif;font-size:15px;color:#c0464a;border:2px solid #c0464a;border-radius:10px 14px 9px 12px;padding:4px 10px;transform:rotate(-1.5deg)}
+.wput:active{transform:rotate(-1.5deg) translateY(1px)}
 </style>
 </head>
 <body>
@@ -1099,7 +1101,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door2"><div class="fdoor fz">${seg}${add("shop","Купить: кефир 2 уп")}<button class="fnote" data-a="fbuy"><b>Что купить?</b><small>тренер составит список</small></button></div>
   <div class="fmain">
-  <div class="wboard"><i class="wmark"></i><div class="whrow"><h3 class="whead">Купить</h3><button class="fbasket ${done.length?"full":""}" data-a="${done.length?"fbought":"noop"}" aria-label="${done.length?"Разложить купленное":"Корзина пуста"}"><img src="fr-basket${done.length?1:0}.webp" alt="">${done.length?`<b>${done.length}</b>`:""}${done.length?`<span>разложить</span>`:""}</button></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
+  <div class="wboard"><i class="wmark"></i><div class="whrow"><h3 class="whead">Купить</h3></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>${done.length?`<button class="wput" data-a="fbought">→ разложить по полкам (${done.length})</button>`:""}`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
   </div></div>`}
  let first=true;const shelf=([nm,ts])=>{const it=F.filter(x=>DAIRY.test(x.n)?ts.includes("cheese"):ts.includes(x.t)||(ts.includes("other")&&!ZONES.some(z=>z[1].includes(x.t))));const dr=ts.includes("greens");
   const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}"><span class="fic">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></span></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
