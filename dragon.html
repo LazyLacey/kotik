@@ -250,6 +250,29 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 .fmag:not(.on){opacity:.75;filter:saturate(.6) drop-shadow(0 3px 0 rgba(60,40,40,.2))}
 .fnote{position:relative}
 .fnote::before{content:"";position:absolute;left:-22px;top:-20px;width:66px;height:57px;background:url(mag-cat.webp) center/contain no-repeat;transform:rotate(-8deg)}
+.cscene{display:flex;flex-direction:column;margin:-14px -14px -96px;height:calc(var(--H,100dvh) - 80px);background:#f1d6bb}
+.chead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark)}
+.chead img{width:40px;height:40px;object-fit:contain;background:#4d2b45;border-radius:50%}
+.chead span{flex:1;display:flex;flex-direction:column;gap:4px}
+.chead b{font-weight:400;font-size:11px}
+.chead small{font-size:7px;color:#8fd18a}
+.cclr{all:unset;cursor:pointer;font-size:7px;color:var(--mut);padding:8px 4px}
+.cmsgs{flex:1;overflow-y:auto;padding:12px 10px 6px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.bm{align-self:flex-start;max-width:84%;padding:9px 11px;background:#fff6e8;color:var(--dark);font-size:9px;line-height:1.7;white-space:pre-wrap;word-break:break-word;border-radius:4px 14px 14px 14px;box-shadow:0 2px 0 rgba(90,50,40,.2)}
+.bm.me{align-self:flex-end;background:#f6b6b0;color:var(--dark);border-radius:14px 4px 14px 14px}
+.bm.err{background:#f3c9c3;color:#8a2e2a}
+.cmsgs .cact,.cmsgs .crec{align-self:flex-start;max-width:84%;margin:0}
+.typing{display:inline-flex;gap:4px}.typing i{width:5px;height:5px;background:var(--dark);opacity:.4;animation:tdot 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{50%{opacity:1}}
+.cbar{padding:6px 8px 10px;background:var(--dark)}
+.cscene .chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding-bottom:2px;scrollbar-width:none}
+.cscene .chips::-webkit-scrollbar{display:none}
+.cscene .chips button{flex:none;width:auto;height:30px;padding:0 10px 2px;font-size:8px;white-space:nowrap}
+.cin{display:flex;gap:6px;align-items:center}
+.cin #q{flex:1;min-width:0;margin:0}
+.csend{width:46px;height:44px;min-width:0;padding:0 0 3px 3px;margin:0;font-size:18px;line-height:1}
+.cin .csend{flex:none;width:48px!important;max-width:48px;height:44px;display:flex;align-items:center;justify-content:center}
+.cin .csend::before{content:"";border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 </style>
 </head>
 <body>
@@ -590,6 +613,7 @@ function wizOk(){const p=wiz.p,n=k=>{const x=parseFloat(String(p[k]??"").replace
  if(wiz.st===0&&!String(p.name||"").trim())return "Напиши, как тебя зовут.";
  if(wiz.st===1){const a=n("a"),h=n("h"),w=n("w"),g=n("g");if(!(a>=12&&a<100))return "Возраст числом, от 12.";if(!(h>120&&h<230))return "Рост в сантиметрах.";if(!(w>30&&w<250))return "Вес в килограммах.";if(!(g>30&&g<250))return "Цель в килограммах.";["a","h","w","g"].forEach(k=>p[k]=n(k))}
  if(wiz.st===2&&!p.act)return "Выбери, как проходит твой день.";return ""}
+document.addEventListener("keydown",e=>{if(e.target.id==="q"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();talk()}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.p;if(k&&wiz){wiz.p[k]=e.target.value;if(wiz.err){wiz.err="";const x=document.querySelector(".werr");if(x)x.remove()}}});
 
 function diary(){const waist=S.body.filter(x=>x.w>0).map(x=>({d:x.d,v:x.w}));
@@ -671,9 +695,12 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
   <div class="iqty"><button data-a="fq" data-v="-1" aria-label="Меньше">−</button><b>${fq(sel)}</b><button data-a="fq" data-v="1" aria-label="Больше">+</button></div>
   <div class="iact"><button class="p" data-a="fout">Закончилось</button><button data-a="fdel">Убрать</button></div><p class="ihint">«Закончилось» добавит в список покупок</p></div></div>`})():""}`}
 function coach(){if(!sample)return `<div class="card">Тренер доступен только когда приложение открыто внутри Claude.</div>`;
- return `<div class="card"><h2>Тренер</h2>${chat.map((m,i)=>`<p class="${m.role==="user"?"mut":""}" style="white-space:pre-wrap"><b>${m.role==="user"?"Ты":"Тренер"}:</b> ${esc(stripAct(m.content))}</p>${m.role==="assistant"&&!(busy&&i===chat.length-1)?cards(m,i):""}`).join("")||"<small>Спроси про технику, еду или напиши, что сил нет. Тренер видит твой вес, уровни, вылазки и еду. Ответы тратят лимит твоей подписки.</small>"}
- <div class="row chips">${CHIPS.map(([t],i)=>`<button data-a="chip" data-v="${i}" ${busy?"disabled":""}>${t}</button>`).join("")}</div>
- <p><input id="q" placeholder="Сообщение" value="${esc(draft)}"></p><button class="p" data-a="ask" ${busy?"disabled":""}>${busy?"Думаю…":"Отправить"}</button>${chat.length&&!busy?`<button class="link" data-a="clear">Очистить чат</button>`:""}</div>`}
+ const intro="Спроси про технику, еду или напиши, что сил нет. Я вижу твой вес, уровни, вылазки и еду.";
+ const msgs=chat.length?chat.map((m,i)=>m.role==="user"?`<div class="bm me">${esc(m.content)}</div>`:`<div class="bm ${m.err?"err":""}">${m.content==="…"?'<span class="typing"><i></i><i></i><i></i></span>':esc(stripAct(m.content))}</div>${!(busy&&i===chat.length-1)?cards(m,i):""}`).join(""):`<div class="bm">${intro}</div>`;
+ return `<div class="cscene"><div class="chead"><img src="cat-coach.webp" alt=""><span><b>Тренер</b><small>${busy?"печатает…":"на связи"}</small></span>${chat.length&&!busy?`<button class="cclr" data-a="clear">Очистить</button>`:""}</div>
+ <div class="cmsgs" id="cmsgs">${msgs}</div>
+ <div class="cbar"><div class="chips">${CHIPS.map(([t],i)=>`<button data-a="chip" data-v="${i}" ${busy?"disabled":""}>${t}</button>`).join("")}</div>
+ <div class="cin"><input id="q" placeholder="Сообщение" value="${esc(draft)}" enterkeyhint="send"><button class="csend p" data-a="ask" ${busy?"disabled":""} aria-label="Отправить"></button></div></div></div>`}
 async function talk(){const t=draft.trim();if(!t||busy)return;busy=true;draft="";chat.push({role:"user",content:t});const past=chat.filter(m=>!m.err).slice(-10);while(past.length&&past[0].role!=="user")past.shift();const reply={role:"assistant",content:"…"};chat.push(reply);render();
  try{const r=await sample([{role:"user",content:coachInfo()},{role:"assistant",content:"Поняла."},...past.map(m=>({role:m.role,content:m.role==="assistant"&&m!==past[past.length-1]&&m.content.length>700?m.content.slice(0,700)+"…":m.content}))],{cache:false,onText:({text})=>{reply.content=text;if(tab==="coach")render()}});reply.content=r.text}
  catch(e){draft=t;reply.err=true;reply.content=e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":"Не получилось ответить, попробуй ещё раз."}
@@ -916,14 +943,14 @@ async function count(){const m=meal;if(m.busy)return;m.busy=true;m.err="";render
  m.busy=false;if(meal===m)render()}
 document.addEventListener("change",e=>{if(e.target.id==="pic"&&e.target.files[0]&&meal){photo(e.target.files);e.target.value=""}});
 document.addEventListener("input",e=>{if(e.target.id==="note"&&meal){meal.note=e.target.value;const b=document.querySelector('[data-a="count"]');if(b)b.disabled=!canCount(meal)}});
-function render(){
+let _qf=false;function render(){_qf=document.activeElement&&document.activeElement.id==="q";
  document.getElementById("nav").hidden=!!meal&&tab==="home";
  $.className=tab==="home"&&!quest&&!meal&&!pick?"h":"";
  if(!S.prof&&!wiz)wiz={st:0,p:{sex:"f"}};
  if(wiz){document.getElementById("nav").hidden=true;$.className="";$.innerHTML=onb();return}
  const _m=document.getElementById("tmap"),_sl=_m&&_m.scrollLeft,_st=_m&&_m.scrollTop;
  $.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
- document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}" aria-label="${n}"><img src="n-${i}.webp" alt="" onerror="this.onerror=null;this.src='m-pantry.webp'"></button>`).join("");if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
+ document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}" aria-label="${n}"><img src="n-${i}.webp" alt="" onerror="this.onerror=null;this.src='m-pantry.webp'"></button>`).join("");if(tab==="coach"){const c=document.getElementById("cmsgs");if(c)c.scrollTop=c.scrollHeight;if(_qf){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
 function reward(xp,r){S.xp+=xp;S.coins+=Math.round(xp*(1+.05*perks()));S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(!["up","buy","buyt","use","delbody","delmeal","tdo"].includes(a))ask=null;
