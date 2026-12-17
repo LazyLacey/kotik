@@ -375,6 +375,15 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 .cing span.have::after{width:16px;height:16px;top:-3px;right:4px;background:url(bt-check.webp) center/contain no-repeat}
 .cmsgs .cact .cst{border-width:9px 12px 10px;border-image:url(bt-gold.png) 18 28 21 36 fill/9px 14px 10.5px 18px stretch;padding-top:1px}
 .cmsgs .cact .cst{padding-top:5px;padding-bottom:0}
+.cscene .chead{background:#fbeedd;border-bottom:3px solid #e2b98f;padding:8px 12px 8px 8px;gap:8px}
+.chead .cav{width:46px;height:46px;object-fit:contain;flex:none}
+.cscene .chead b{color:var(--dark);font-size:11px}
+.cscene .chead small{color:#5a9a3c;display:flex;align-items:center;gap:5px}
+.cscene .chead small::before{content:"";width:6px;height:6px;background:#6dbb5e}
+.cscene .cclr{color:#9a6e5c}
+.chead .cav{background:none;border-radius:0;width:48px;height:44px;object-fit:cover;object-position:50% 0}
+.chead .cav{width:56px;height:auto;object-fit:contain;margin:-2px 0 -6px}
+.chead .cav{align-self:flex-end;margin:0 0 -8px}
 </style>
 </head>
 <body>
@@ -804,7 +813,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
 function coach(){if(!sample)return `<div class="card">Тренер доступен только когда приложение открыто внутри Claude.</div>`;
  const intro="Спроси про технику, еду или напиши, что сил нет. Я вижу твой вес, уровни, вылазки и еду.";
  const msgs=chat.length?chat.map((m,i)=>m.role==="user"?`<div class="bm me">${esc(m.content)}</div>`:`<div class="bm ${m.err?"err":""}">${m.content==="…"?'<span class="typing"><i></i><i></i><i></i></span>':esc(stripAct(m.content))}</div>${!(busy&&i===chat.length-1)?cards(m,i):""}`).join(""):`<div class="bm">${intro}</div>`;
- return `<div class="cscene"><div class="chead"><span class="cava"><img src="cat-coach.webp" alt=""></span><span><b>Тренер</b><small>${busy?"печатает…":"на связи"}</small></span>${chat.length&&!busy?`<button class="cclr" data-a="clear">Очистить</button>`:""}</div>
+ return `<div class="cscene"><div class="chead"><img class="cav" src="cat-coach-head.webp" alt=""><span><b>Тренер</b><small>${busy?"печатает…":"на связи"}</small></span>${chat.length&&!busy?`<button class="cclr" data-a="clear">Очистить</button>`:""}</div>
  <div class="cmsgs" id="cmsgs">${msgs}</div>
  <div class="cbar"><div class="chips">${CHIPS.map(([t],i)=>`<button data-a="chip" data-v="${i}" ${busy?"disabled":""}>${t}</button>`).join("")}</div>
  <div class="cin"><input id="q" placeholder="Сообщение" value="${esc(draft)}" enterkeyhint="send"><button class="csend p" data-a="ask" ${busy?"disabled":""} aria-label="Отправить"></button></div></div></div>`}
