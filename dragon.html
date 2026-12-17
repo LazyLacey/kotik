@@ -399,6 +399,13 @@ nav button img{width:40px!important;height:36px!important;opacity:.6;filter:satu
 nav button.on img{opacity:1;filter:none}
 nav button.on{background:#5c3530!important;box-shadow:inset 0 3px 0 #6e4239,inset 0 -3px 0 #4a2a27!important;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
 .cscene .cbar{border-bottom:0}
+.fscene .fmag.hw,.fscene .fmag.hw.on{background:url(mag-home.webp) center/contain no-repeat!important;width:93px;height:111px;aspect-ratio:auto;padding:0;position:relative}
+.fscene .fmag.hw.pink{background-image:url(mag-shop.webp)!important;width:96px;height:110px}
+.fmag.hw small{position:absolute;right:-4px;top:16px;min-width:20px;height:20px;box-sizing:border-box;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff6e8;background:#dc544c;box-shadow:0 0 0 2px #fff6e8,0 2px 0 3px rgba(60,40,40,.2)}
+.fmag.hw.pink small{background:#5a8fc8}
+.fscene .fmag.hw:not(.on){opacity:.7;filter:drop-shadow(0 3px 0 rgba(60,40,40,.2))}
+.fscene .fmags{margin:0 0 6px}
+.fscene{padding-bottom:calc(var(--N,80px) + 6px)}
 </style>
 </head>
 <body>
@@ -811,7 +818,7 @@ const fid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const fq=x=>x.q==null?"":(x.u==="г"?x.q+" г":x.u==="уп"?x.q+" уп":x.q+" шт");
 function fridgeAdd(list,n,q,u){n=String(n||"").trim().slice(0,60);if(!n)return;const L=[...(S[list]||[])],o=L.find(x=>x.n.toLowerCase()===n.toLowerCase()&&x.u===u);if(o&&list==="fridge"){o.q=(Number(o.q)||0)+(Number(q)||0)}else L.push({id:fid(),n,q:Number(q)||(u==="г"?100:1),u,t:fType(n),d:day()});if(list==="fridge")fr.fresh=n.toLowerCase();S[list]=L;save()}
 function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.sel);
- const seg=`<div class="fmags"><button class="fmag ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home">Дома<small>${F.length||""}</small></button><button class="fmag pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop">Купить<small>${B.filter(x=>!x.done).length||""}</small></button></div>`;
+ const seg=`<div class="fmags"><button class="fmag hw ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home" aria-label="Дома">${F.length?`<small>${F.length}</small>`:""}</button><button class="fmag hw pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop" aria-label="Купить">${B.filter(x=>!x.done).length?`<small>${B.filter(x=>!x.done).length}</small>`:""}</button></div>`;
  const add=(l,ph)=>`<div class="fadd"><input id="fn" list="fnl" placeholder="${ph}" enterkeyhint="done" autocomplete="off"><datalist id="fnl">${F100.map(x=>`<option value="${esc(x[0])}">`).join("")}${PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])).map(x=>`<option value="${esc(x[1])}">`).join("")}</datalist><button class="p" data-a="fadd" data-v="${l}" aria-label="Добавить">+</button></div>`;
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door">${seg}${add("shop","Купить: кефир 2 уп")}${B.length?`<div class="sgrid">${[...open,...done].map(x=>`<div class="scell"><button class="sslot ${x.done?"gold":""}" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.n)}"><img src="${fIcon(x.t,x.n)}" alt="">${x.q&&!(x.u==="шт"&&x.q===1)?`<i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i>`:""}${x.done?`<em>✓</em>`:""}</button><b>${esc(x.n)}</b><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></div>`).join("")}</div><p class="snote">Нажми на то, что уже в корзине.</p>`:`<p class="snote">Список пуст. Сюда попадает всё, что закончилось.</p>`}${done.length?`<button class="p wide sbtn" data-a="fbought">Разложить купленное (${done.length})</button>`:""}</div>`}
@@ -987,8 +994,11 @@ const F100=[
 ["борщ",50,2.5,2,5,1.2,"soup"],["куриный суп с лапшой",45,3,1.5,5,0.3,"soup"],["суп-пюре",60,2,3,7,1,"soup"],["щи",35,1.5,1.5,3.5,1,"soup"]];
 const XTRA={масло:["Масло",10,90,0,10,0],майонез:["Майонез",15,94,0.1,10,0.5],сметана:["Сметана",15,24,0.4,2.3,0.4],соус:["Соус",15,25,0.2,1,4],сахар:["Сахар",5,20,0,0,5]};
 const fromPer=(name,g,p,type)=>{const k=x=>Math.round(x*g/10)/10;return {name,grams:Math.round(g),kcal:Math.round(p[0]*g/100),protein:k(p[1]),fat:k(p[2]),carbs:k(p[3]),fiber:k(p[4]),type,per:p}};
+const FALIAS=[[/куриное филе|филе кур|^курица$|куриц[аы] (варен|отварн)/,"куриная грудка"],[/^гречк|^гречнев/,"гречка варёная"],[/^рис$|^рис (варен|отварн)/,"рис варёный"],[/^яйц|^яйко/,"яйцо"]];
+function f100Guess(n){n=String(n||"").toLowerCase().trim();if(!n)return null;const al=FALIAS.find(([re])=>re.test(n));if(al){const f=F100.find(a=>a[0]===al[1]||a[0].startsWith(al[1]));if(f)return f}
+ return F100.find(a=>a[0]===n)||F100.find(a=>a[0].startsWith(n))||F100.find(a=>n.startsWith(a[0]))||(n.length>=5&&F100.find(a=>a[0].split(/\s/)[0].slice(0,5)===n.split(/\s/)[0].slice(0,5)))||null}
 function resolveItem(x){if(x.product){const q=Number(x.units)||1,P=PRODUCTS.find(a=>a[1].toLowerCase().startsWith(String(x.product).toLowerCase().slice(0,18)));if(P)return {name:P[1].split(",")[0]+(q!==1?" ×"+q:""),grams:0,kcal:Math.round(P[2]*q),protein:Math.round(P[3]*q*10)/10,fat:P[9]==null?null:Math.round(P[9]*q*10)/10,carbs:P[10]==null?null:Math.round(P[10]*q*10)/10,fiber:P[11]==null?null:Math.round(P[11]*q*10)/10,type:P[4]}}
- const g=Number(x.grams)||0,f=x.ref&&F100.find(a=>a[0]===String(x.ref).toLowerCase());if(f&&g)return fromPer(x.name||f[0],g,f.slice(1,6),x.type&&TYPES.includes(x.type)?x.type:f[6]);
+ const g=Number(x.grams)||0,f=(x.ref&&F100.find(a=>a[0]===String(x.ref).toLowerCase()))||(!x.per100&&!(Number(x.kcal)>=0)?f100Guess(x.name):null);if(f&&g)return fromPer(x.name||f[0],g,f.slice(1,6),x.type&&TYPES.includes(x.type)?x.type:f[6]);
  const p=x.per100;if(p&&g)return fromPer(x.name,g,[+p.kcal||0,+p.protein||0,+p.fat||0,+p.carbs||0,+p.fiber||0],x.type);return x}
 const xItem=(k,n)=>{const X=XTRA[k];return {name:X[0]+(n>1?" ×"+n:""),grams:X[1]*n,kcal:X[2]*n,protein:X[3]*n,fat:X[4]*n,carbs:X[5]*n,fiber:0,type:"other",xtra:1}};
 function setRes(items){const r=meal.res||{};meal.res=items.length?{...recalc(items),tip:r.tip||"",extra:r.extra||null}:null}
