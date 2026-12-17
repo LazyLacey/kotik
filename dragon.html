@@ -77,6 +77,7 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .lslot{cursor:pointer}.lslot.on{transform:translateY(-4px);filter:brightness(1.2) drop-shadow(0 4px 0 #f5b52e88)}.lhint{margin-top:-4px;text-align:center}
 .wadd{width:34px;height:34px;padding:0;font-size:14px;border-width:8px;flex:none}
 .ledit{margin-top:10px}.ledit small{display:block;font-size:8px;color:#7a4a45;margin:8px 0 6px;line-height:1.6}.ledit input{width:100%;margin:0}.lnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.lnum label span{display:block;font-size:7px;color:#7a4a45;margin-bottom:4px}.lnum input{padding:6px 4px;text-align:center;font-size:12px}
+.stage img.rdec{position:absolute;height:auto;pointer-events:none}
 .rchest{position:absolute;left:73%;bottom:31%;width:17%;height:auto;min-height:0;padding:0;margin:0;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;cursor:pointer;filter:drop-shadow(0 4px 3px rgba(40,15,10,.5))}
 .rchest img{display:block;width:100%;height:auto}
 .rchest span{position:absolute;left:50%;top:-34%;transform:translateX(-50%);background:var(--ink);color:var(--dark);font-size:9px;padding:4px 6px;white-space:nowrap;box-shadow:0 0 0 2px var(--dark)}
@@ -225,8 +226,12 @@ let flash=null;
 function mood(){const t=S.log.filter(x=>x.d===day()),f=S.food[day()]?.length,h=new Date().getHours(),n=new Date().getDate()%3;
  if(flash)return flash;if(t.some(x=>!x.r))return ["joy","dance","skate"][n];if(t.length)return "blanket";
  if(!f)return h<12?"wave":"hungry";return ["lazy","sew","box"][n]}
+// Комната: обставленный фон + мелочи поверх (x, y, ширина — в % картинки). cs — масштаб кота, cb — его низ, chest — сундук.
+const ROOMS={home:{bg:"room-home-a",cs:.8,cb:42,chest:[66,40,15],decor:[["garland",0,8.44,100],["rings",35.3,13.2,7.8],["sill",16.25,23.8,12.5],["pictures",73.4,14.9,21.9]]}};
+const room=()=>ROOMS[(S.room&&S.room.id)||"home"]||ROOMS.home;
+const roomDecor=()=>room().decor.filter(d=>!(S.room&&S.room.off||[]).includes(d[0])).map(([n,x,y,w])=>`<img class="rdec" src="r-${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%">`).join("");
 function dragon(){const m=mood(),w={lazy:42,coach:46,joy:43,sleep:45,tired:49,hungry:40,eat:42,crown:41,stretch:45,sew:44,skate:44,dance:45,blanket:44,box:43,wave:45}[m];
-return `<img class="cat" src="cat-${m}.webp" alt="Котик" style="width:${w}%;left:${50-w/2}%">`}
+const r=room(),cw=Math.round(w*r.cs*10)/10;return `<img class="cat" src="cat-${m}.webp" alt="Котик" style="width:${cw}%;left:${50-cw/2}%;bottom:${r.cb}%">`}
 // Серия: дни подряд с вылазкой, привалом или отгулом. Перк «Пледик» прощает один пропуск в неделю.
 const actDay=d=>S.log.some(x=>x.d===d);
 function streak(){let n=0,d=day(),skips=0,last=-99,i=0;const plaid=!!tdone().hP;if(!actDay(d))d=addD(d,-1);
@@ -242,7 +247,7 @@ function quests(d=day()){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;c
 function chestGift(){let h=7;for(const c of day())h=(h*33+c.charCodeAt(0))>>>0;return 15+h%16}
 let qs=false;
 function roomChest(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],ready=n===3&&!open;
- return `<button class="rchest ${ready?"ready":""} ${open?"done":""}" data-a="qs" aria-label="Сундук с заданиями дня, выполнено ${n} из 3"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="">${open?"":`<span>${ready?"!":n+"/3"}</span>`}</button>`}
+ const c=room().chest;return `<button class="rchest ${ready?"ready":""} ${open?"done":""}" style="left:${c[0]}%;bottom:${c[1]}%;width:${c[2]}%" data-a="qs" aria-label="Сундук с заданиями дня, выполнено ${n} из 3"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="">${open?"":`<span>${ready?"!":n+"/3"}</span>`}</button>`}
 function streakPill(){const st=streak().n;return `<div class="pill spill" role="button" tabindex="0" data-a="qs" aria-label="Серия ${st} дней подряд"><img src="m-fire.webp" alt="Серия">${st}</div>`}
 function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],sk=streak();
  return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня <span>${n} / 3</span></h2>${q.map(x=>`<div class="qi ${x.ok?"ok":""}"><img src="${x.ic}.webp" alt=""><span><b>${esc(x.t)}</b>${x.pg&&!x.ok?`<i class="track"><i style="width:${Math.min(100,x.pg[0]/x.pg[1]*100)}%"></i></i><small>${x.pg[0]} из ${x.pg[1]}${x.pg[2]}</small>`:""}</span>${x.ok?`<img class="qok" src="i-paw.webp" alt="готово">`:""}</div>`).join("")}
@@ -256,7 +261,7 @@ function home(){
  ${q.steps.map((s,i)=>`<p class="${s.done>=s.sets?"qdone":""}"><button data-a="set" data-v="${i}" class="step" aria-label="Подходов ${s.done} из ${s.sets}">${s.done>=s.sets?'<img src="i-paw.webp" alt="">':s.done+"/"+s.sets}</button> <b>${esc(s.t)}</b><br><small>${esc(s.d)}</small></p>`).join("")}
  <small>Нажимай на квадратик после каждого подхода, дальше включится отдых. ${S.prof&&S.prof.smoke?"Если куришь перед вылазкой, лучше отложи. ":""}Одышка или головокружение: остановись и отдохни.</small></div>
  <button class="p" data-a="finish" ${q.steps.some(s=>s.done>0)?"":"disabled"}>Вернуться с добычей</button><p><button data-a="cancel">Отмена</button></p>`}
- return `<div class="home"><div class="stage"><img class="bg" src="fon2.webp" alt="Уютная пиксельная комната котика">${dragon()}${roomChest()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div>${streakPill()}</div>
+ return `<div class="home"><div class="stage"><img class="bg" src="${room().bg}.webp" alt="Уютная пиксельная комната котика">${roomDecor()}${dragon()}${roomChest()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div>${streakPill()}</div>
  <div class="panel">
  <button class="p big" data-a="start"><img src="i-dumb.webp" alt=""><span>Вылазка<small>${done?"сегодня уже была":"выбери режим"}</small></span></button>
  <button class="big" style="width:calc(100% - 8px)" data-a="rest"><img src="i-cal.webp" alt=""><span>Привал<small>нет сил, один подход</small></span></button>

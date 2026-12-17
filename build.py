@@ -31,7 +31,7 @@ html = html.replace('m.err=e&&e.code==="rate_limited"?"Лимит сообщен
 html = html.replace('</body>', '<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>\n</body>', 1)
 open("www/index.html", "w", encoding="utf-8").write(html)
 # файлы
-pat = ["food2-*.webp", "b-*.webp", "w-*.webp", "a-*.webp", "g-*.webp", "cat-*.webp", "f-*.png", "fon2.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "zxing.min.js"]
+pat = ["food2-*.webp", "b-*.webp", "w-*.webp", "a-*.webp", "g-*.webp", "cat-*.webp", "f-*.png", "fon2.webp", "room-*.webp", "r-*.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "zxing.min.js"]
 skip = {"m-peek.webp", "m-peek.bak.webp"}
 n = 0
 for p in pat:
