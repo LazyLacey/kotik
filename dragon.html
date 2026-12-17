@@ -77,15 +77,21 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .lslot{cursor:pointer}.lslot.on{transform:translateY(-4px);filter:brightness(1.2) drop-shadow(0 4px 0 #f5b52e88)}.lhint{margin-top:-4px;text-align:center}
 .wadd{width:34px;height:34px;padding:0;font-size:14px;border-width:8px;flex:none}
 .ledit{margin-top:10px}.ledit small{display:block;font-size:8px;color:#7a4a45;margin:8px 0 6px;line-height:1.6}.ledit input{width:100%;margin:0}.lnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.lnum label span{display:block;font-size:7px;color:#7a4a45;margin-bottom:4px}.lnum input{padding:6px 4px;text-align:center;font-size:12px}
-.qstrip{display:flex;align-items:center;gap:10px;background:var(--dark);box-shadow:0 0 0 3px #6b3450;margin:0 4px 14px;padding:6px 10px;cursor:pointer}
-.qstrip>img{width:38px;height:38px}.qstrip>span:first-of-type{flex:1;display:flex;flex-direction:column;gap:6px}.qstrip b{font-weight:400;font-size:9px}.qstrip i{display:flex;gap:5px}.qstrip em{width:22px;height:6px;background:#4d2b45;box-shadow:0 0 0 2px #6b3450}.qstrip em.ok{background:var(--gold)}
-.qstrip.ready{box-shadow:0 0 0 3px var(--gold),0 0 14px #f5b52e88}.qstrip.ready>img{animation:qbob 1s ease-in-out infinite}
-.streak{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gold)}.streak img{width:22px;height:22px}
-@keyframes qbob{50%{transform:translateY(-4px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.qstrip.ready>img{animation:none}}
+.qstrip{position:relative;display:flex;align-items:center;gap:8px;margin:10px 4px 14px;padding:4px 4px 4px 64px;min-height:66px;cursor:pointer;border:12px solid transparent;border-image:url(f-dark.png) 32 fill/12px stretch}
+.qstrip.ready{border-image-source:url(f-gold.png);filter:drop-shadow(0 0 8px #f5b52e88)}.qstrip.done{opacity:.85}
+.qbox{position:absolute;left:-14px;top:50%;width:76px;height:76px;transform:translateY(-58%);filter:drop-shadow(0 3px 0 #2a1425)}
+.qstrip.ready .qbox{animation:qbob 1s ease-in-out infinite}
+.qmid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.qmid small{font-size:7px;color:var(--gold)}.qmid b{font-weight:400;font-size:9px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qmid i{display:flex;gap:6px}.qmid i img{width:16px;height:16px;filter:grayscale(1) brightness(.6);opacity:.5}.qmid i img.ok{filter:none;opacity:1}
+.streak{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;padding:2px 0;color:var(--gold)}.streak img{width:28px;height:28px;margin-bottom:-2px}.streak b{font-weight:400;font-size:14px;line-height:1.2}.streak small{font-size:6px;color:var(--mut)}
+@keyframes qbob{0%,100%{transform:translateY(-58%)}50%{transform:translateY(-68%) rotate(-5deg)}}@media (prefers-reduced-motion:reduce){.qstrip.ready .qbox{animation:none}}
 .qov{position:fixed;inset:0;z-index:50;background:rgba(20,10,20,.7);display:flex;align-items:flex-end;justify-content:center}
 .qsh{width:min(100%,480px);background:var(--bg);box-shadow:0 -4px 0 var(--line);padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90%;overflow:auto}
-.qsh h2{margin:0 0 14px}.qi{display:flex;align-items:center;gap:10px;font-size:10px;line-height:1.6;margin:10px 0}.qi img{width:24px;height:24px;opacity:.45}.qi.ok{color:var(--gold)}.qi.ok img{opacity:1}
-.qchest{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 10px;text-align:center}.qchest img{width:110px;height:110px}.qchest p{font-size:9px;line-height:1.7;margin:0;color:var(--mut)}.qchest .p{width:100%}
+.qsh>button{width:100%;max-width:none;margin:8px 0 0}.qsh h2{margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline}.qsh h2 span{font-size:11px;color:var(--gold)}
+.qi{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:6px 4px;border:12px solid transparent;border-image:url(f-dark.png) 32 fill/12px stretch}.qi.ok{border-image-source:url(f-gold.png)}
+.qi>img{width:34px;height:34px;flex:none}.qi span{flex:1;min-width:0}.qi b{display:block;font-weight:400;font-size:9px;line-height:1.6}.qi.ok b{color:var(--gold)}.qi .track{display:block;margin:6px 0 4px;height:6px}.qi small{font-size:7px;color:var(--mut)}.qi .qok{width:22px;height:22px}
+.qchest{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 10px;text-align:center}.qchest img{width:110px;height:110px}.qchest.ready img{animation:qbob2 1s ease-in-out infinite;filter:drop-shadow(0 0 12px #f5b52eaa)}.qchest p{font-size:9px;line-height:1.8;margin:0;color:var(--mut)}
+@keyframes qbob2{50%{transform:translateY(-6px) rotate(-4deg)}}
 .pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 4px}.pk2{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 2px;text-align:center}.pk2 img{width:40px;height:40px}.pk2 b{font-weight:400;font-size:10px}.pk2 small{font-size:7px;color:var(--mut);line-height:1.5}.pk2.rnd{grid-column:1/-1;min-height:84px;border-image-source:url(f-gold.png)}
 .qhead{display:flex;align-items:center;gap:12px}.qhead img{width:84px;height:auto}.qhead>div{flex:1}.qhead h2{margin:0 0 6px}.qhead small{display:block;margin-bottom:6px;color:var(--mut)}.qdone{opacity:.55}
 .tsum{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}.tsum h2{margin:0}.tsum span{font-size:10px;color:var(--gold)}
@@ -230,18 +236,19 @@ function streak(){let n=0,d=day(),skips=0,last=-99,i=0;const plaid=!!tdone().hP;
 // Ежедневные задания: три на день, набор зависит от даты.
 function quests(d=day()){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;const pick=a=>a[(h=(h*1103515245+12345)>>>0)%a.length];
  const M=S.meals?.[d]||{},has=n=>(M[n]?.it||[]).length>0||(d===day()&&(S.food[d]||[]).includes(n)),t=sm(M),pr=Math.round(PROT*.8/5)*5;
- const food=pick([["Запиши завтрак",()=>has("Завтрак")],["Запиши обед",()=>has("Обед")],["Запиши ужин",()=>has("Ужин")],["Запиши три приёма пищи",()=>["Завтрак","Обед","Ужин"].filter(has).length>=3]]);
- const nut=pick([["Белок от "+pr+" г",()=>t.p>=pr],["Клетчатка от 20 г",()=>t.fi>=20],["Овощи или фрукты в миске",()=>Object.values(M).some(m=>(m.it||[]).some(i=>i.type==="greens"||i.type==="fruit"))]]);
- const mv=["Вылазка или привал",()=>S.log.some(x=>x.d===d&&!x.u)];
- return [mv,food,nut].map(([t,f])=>({t,ok:!!f()}))}
+ const n3=["Завтрак","Обед","Ужин"].filter(has).length;
+ const food=pick([["Запиши завтрак",()=>has("Завтрак"),"i-apple"],["Запиши обед",()=>has("Обед"),"i-bowl"],["Запиши ужин",()=>has("Ужин"),"i-bottle"],["Запиши три приёма пищи",()=>n3>=3,"i-bowl",[n3,3,""]]]);
+ const nut=pick([["Белок от "+pr+" г",()=>t.p>=pr,"m-muscle",[Math.round(t.p),pr," г"]],["Клетчатка от 20 г",()=>t.fi>=20,"m-fiber",[Math.round(t.fi),20," г"]],["Овощи или фрукты в миске",()=>Object.values(M).some(m=>(m.it||[]).some(i=>i.type==="greens"||i.type==="fruit")),"food2-greens"]]);
+ const mv=["Вылазка или привал",()=>S.log.some(x=>x.d===d&&!x.u),"i-dumb"];
+ return [mv,food,nut].map(([t,f,ic,pg])=>({t,ok:!!f(),ic,pg}))}
 function chestGift(){let h=7;for(const c of day())h=(h*33+c.charCodeAt(0))>>>0;return 15+h%16}
 let qs=false;
-function questStrip(){const q=quests(),n=q.filter(x=>x.ok).length,st=streak().n,open=(S.chest||{})[day()],ready=n===3&&!open;
- return `<div class="qstrip ${ready?"ready":""}" role="button" tabindex="0" data-a="qs" aria-label="Задания на сегодня"><img src="${open?"m-chest-open":"m-chest"}.webp" alt=""><span><b>${ready?"Сундук готов!":open?"Сундук открыт":"Задания дня"}</b><i>${q.map(x=>`<em class="${x.ok?"ok":""}"></em>`).join("")}</i></span><span class="streak" aria-label="Серия ${st} дней"><img src="m-fire.webp" alt="">${st}</span></div>`}
+function questStrip(){const q=quests(),n=q.filter(x=>x.ok).length,st=streak().n,open=(S.chest||{})[day()],ready=n===3&&!open,nx=q.find(x=>!x.ok);
+ return `<div class="qstrip ${ready?"ready":""} ${open?"done":""}" role="button" tabindex="0" data-a="qs" aria-label="Задания на сегодня, выполнено ${n} из 3"><img class="qbox" src="${open?"m-chest-open":"m-chest"}.webp" alt=""><span class="qmid"><small>${ready?"Сундук готов!":open?"На сегодня всё":"Задания дня"}</small><b>${ready?"Открой и забери монеты":open?"Завтра новые задания":esc(nx.t)}</b><i>${q.map(x=>`<img class="${x.ok?"ok":""}" src="i-paw.webp" alt="">`).join("")}</i></span><span class="streak" aria-label="Серия ${st} дней"><img src="m-fire.webp" alt=""><b>${st}</b><small>${st%10===1&&st%100!==11?"день":[2,3,4].includes(st%10)&&![12,13,14].includes(st%100)?"дня":"дней"}</small></span></div>`}
 function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],sk=streak();
- return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня</h2>${q.map(x=>`<p class="qi ${x.ok?"ok":""}"><img src="${x.ok?"i-paw":"a-check"}.webp" alt="">${esc(x.t)}</p>`).join("")}
- <div class="qchest"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="Сундук">${open?`<p>Сегодня из сундука: +${open} монет. Завтра новые задания.</p>`:n===3?`<button class="p" data-a="chest">Открыть сундук</button>`:`<p>Выполни все три, и откроется сундук.</p>`}</div>
- <p class="mnote">Серия: ${sk.n} ${sk.n%10===1&&sk.n%100!==11?"день":[2,3,4].includes(sk.n%10)&&![12,13,14].includes(sk.n%100)?"дня":"дней"} подряд с вылазкой или привалом.${tdone().hP?" Пледик прощает один пропуск в неделю"+(sk.skips?", уже спас серию "+sk.skips+" раз":"")+".":" Перк «Пледик» в ветке привычек спасёт серию при пропуске."}</p>
+ return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня <span>${n} / 3</span></h2>${q.map(x=>`<div class="qi ${x.ok?"ok":""}"><img src="${x.ic}.webp" alt=""><span><b>${esc(x.t)}</b>${x.pg&&!x.ok?`<i class="track"><i style="width:${Math.min(100,x.pg[0]/x.pg[1]*100)}%"></i></i><small>${x.pg[0]} из ${x.pg[1]}${x.pg[2]}</small>`:""}</span>${x.ok?`<img class="qok" src="i-paw.webp" alt="готово">`:""}</div>`).join("")}
+ <div class="qchest ${n===3&&!open?"ready":""}"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="Сундук">${open?`<p>Сегодня из сундука: +${open} монет. Завтра новые задания.</p>`:n===3?`<button class="p wide" data-a="chest">Открыть сундук</button>`:`<p>Выполни все три, и сундук откроется.<br>Внутри 15–30 монет.</p>`}</div>
+ <p class="mnote">Серия: ${sk.n} подряд с вылазкой или привалом.${tdone().hP?" Пледик прощает один пропуск в неделю"+(sk.skips?", уже спас серию "+sk.skips+" раз":"")+".":" Перк «Пледик» в ветке привычек спасёт серию при пропуске."}</p>
  <button class="wide" data-a="qsx">Закрыть</button></div></div>`}
 function home(){
  const f=S.food[day()]||[],done=S.log.filter(x=>x.d===day()).length;
