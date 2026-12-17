@@ -91,7 +91,11 @@ nav button{flex:1;max-width:100px;height:52px;padding:6px}nav button.on{backgrou
 .qi{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:6px 4px;border:12px solid transparent;border-image:url(f-dark.png) 32 fill/12px stretch}.qi.ok{border-image-source:url(f-gold.png)}
 .qi>img{width:34px;height:34px;flex:none}.qi span{flex:1;min-width:0}.qi b{display:block;font-weight:400;font-size:9px;line-height:1.6}.qi.ok b{color:var(--gold)}.qi .track{display:block;margin:6px 0 4px;height:6px}.qi small{font-size:7px;color:var(--mut)}.qi .qok{width:22px;height:22px}
 .qchest{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 10px;text-align:center}.qchest img{width:110px;height:110px}.qchest.ready img{animation:qbob2 1s ease-in-out infinite;filter:drop-shadow(0 0 12px #f5b52eaa)}.qchest p{font-size:9px;line-height:1.8;margin:0;color:var(--mut)}
-.pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 4px}.pk2{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 2px;text-align:center}.pk2 img{width:40px;height:40px}.pk2 b{font-weight:400;font-size:10px}.pk2 small{font-size:7px;color:var(--mut);line-height:1.5}.pk2.rnd{grid-column:1/-1;min-height:84px;border-image-source:url(f-gold.png)}
+.qed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.qed button{width:auto;min-width:36px;height:34px;min-height:0;padding:0 8px;margin:0;font-size:8px;border-width:8px;flex:none;max-width:none}.qed i{font-style:normal;font-size:8px;color:var(--mut)}
+.qadd{margin:12px 0 4px}.qadd small{display:block;margin-bottom:6px}.qadd>div{display:flex;flex-wrap:wrap;gap:6px}.qadd button{width:auto;max-width:none;flex:none;height:36px;min-height:0;padding:0 10px;margin:0;font-size:8px;border-width:8px}
+.cls{margin-top:16px}.cls>div{display:flex;flex-direction:column;gap:8px}.cls button{width:100%;max-width:none;height:auto;min-height:52px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 8px;text-align:left}.cls button b{font-weight:400;font-size:10px}.cls button small{font-size:7px;color:var(--mut)}
+.ktoast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--dark);color:var(--ink);font-size:9px;line-height:1.6;padding:10px 14px;box-shadow:0 0 0 3px var(--gold);max-width:86%;text-align:center;animation:kt 3.2s forwards}@keyframes kt{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
+.pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 4px}.pk2{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 2px;text-align:center}.pk2 img{width:40px;height:40px}.pk2 b{font-weight:400;font-size:10px}.pk2 small{font-size:7px;color:var(--mut);line-height:1.5}.pk2.rnd{border-image-source:url(f-gold.png)}
 .qhead{display:flex;align-items:center;gap:12px}.qhead img{width:84px;height:auto}.qhead>div{flex:1}.qhead h2{margin:0 0 6px}.qhead small{display:block;margin-bottom:6px;color:var(--mut)}.qdone{opacity:.55}
 .tsum{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}.tsum h2{margin:0}.tsum span{font-size:10px;color:var(--gold)}
 .wtiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 12px}.wt{background:var(--dark);box-shadow:0 0 0 3px #6b3450;padding:10px 8px;position:relative}.wt b{display:block;font-size:15px;font-weight:400;margin-bottom:6px}.wt small{font-size:7px;color:var(--mut)}.wt i{position:absolute;right:6px;top:8px;font-style:normal;font-size:8px;color:var(--gold)}
@@ -190,27 +194,36 @@ legs:{n:"Пистолетик",l:[["Присед до стула","Колени 
 split:{n:"Шпагат",l:[["Растяжка в выпаде","30–60 секунд на сторону."],["Полушпагат","Носок на себя, спина длинная."],["Шпагат на высоких подушках","Таз опирается, без боли."],["Подушки ниже","Убираешь по одной."],["Шпагат","Без рывков."]]}};
 const SHOP=[["beanie","Вязаная шапочка",30],["glasses","Круглые очки",30],["crown","Золотая корона",150],["scarf","Полосатый шарф",40],["plant","Горшок с цветком",50],["lamp","Настольная лампа",60],["skates","Ролики",80],["sewing","Швейная машинка",100],["books","Стопка книг",60],["fish","Плюшевая рыбка",40],["trophy","Кубок",200],["gift","Подарок",120],["glove","Боксёрская перчатка",null],["medal","Медаль",null],["headband","Повязка",null],["pillow","Подушка-звезда",null],["bandana","Бандана",null],["backpack","Рюкзачок",null]];
 const TIX=[["rest","Вечер без дел","Никаких вылазок и угрызений.",80],["sweet","Сладкое без вины","Любая вкусняшка, не считается.",50],["fabric","Ткань или выкройка","Покупаешь себе для шитья.",150],["skate","Покатушки","Час на роликах только для себя.",100]];
-const MODES=[["full","Полная","20 минут, всё тело"],["quick","Быстрая","10 минут, два упражнения"],["dance","Под музыку","Танцы и силовые вперемешку"],["stretch","Растяжка","Для ленивых дней"],["upper","Верх и пресс","Руки, спина, живот"],["lower","Ноги и попа","Приседы и мостики"],["random","Сюрприз","Выбери за меня"]];
+const MODES=[["full","Полная","20 минут, всё тело"],["cardio","Выносливость","Кардио, кор, баланс"],["quick","Быстрая","10 минут, два упражнения"],["dance","Под музыку","Танцы и силовые вперемешку"],["stretch","Растяжка","Для ленивых дней"],["upper","Верх и пресс","Руки, спина, живот"],["lower","Ноги и попа","Приседы и мостики"],["random","Сюрприз","Выбери за меня"]];
 const POOL={warm:[["Разминка-танец","Один трек, танцуй как угодно."],["Суставная разминка","Плечи, таз, колени, по 10 кругов."],["Звёздочки","3 раза по 20 секунд."],["Колени вверх на месте","2 минуты, руки помогают."]],
 core:[["Планка","20–40 секунд, живот втянут."],["Скручивания","10–12 раз, поясница прижата."],["Мёртвый жук","8 раз на сторону."],["Птица-собака","8 раз на сторону."],["Боковая планка с колен","20 секунд на сторону."]],
 glute:[["Ягодичный мостик с гантелью","10–15 раз, вверху пауза."],["Мостик на одной ноге","8 раз на ногу."],["Отведение ноги на четвереньках","12 раз на ногу."],["Румынская тяга с гантелями","10 раз, спина ровная."],["Мостик с резинкой","15 раз, колени наружу."]],
 fun:[["Танцевальный раунд","Один трек без остановки."],["Бой с тенью","30 секунд, бей в воздух."],["Воображаемая скакалка","30 секунд."],["Шаги в стороны с приседом","30 секунд, музыка громче."]],
 stretch:[["Скрутка лёжа","Колени в сторону, 60 секунд на сторону."],["Голубь","60 секунд на сторону."],["Складка сидя","60 секунд, тянись грудью."],["Бабочка","60 секунд, без боли."],["Кошка-корова","10 медленных повторов."]]};
 const pk1=a=>a[Math.floor(Math.random()*a.length)],smp=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
-const stp=(t,d,sets,rest)=>({t,d,sets,rest,done:0});
-const fromPool=(k,n,sets,rest)=>smp(POOL[k],n).map(x=>stp(x[0],x[1],sets,rest));
-const tr=k=>{const n=curEx(k);return stp(n.n,n.desc+" 3 подхода, в запасе 1–2 повтора.",3,45)};
-const splitStep=()=>{const n=curEx("flex");return stp(n.n,n.desc+" По разу на сторону.",2,15)};
-function build(m){if(m==="random")m=pk1(MODES.slice(0,6))[0];
+const stp=(t,d,sets,rest,src)=>({t,d,sets,rest,done:0,src});
+const fromPool=(k,n,sets,rest)=>smp(POOL[k],n).map(x=>stp(x[0],x[1],sets,rest,"p:"+k));
+const tr=k=>{const n=curEx(k);return stp(n.n,n.desc+" 3 подхода, в запасе 1–2 повтора.",3,45,"t:"+k)};
+const tb=(k,sets=3,rs=30)=>{const n=curEx(k);return stp(n.n,n.desc,sets,rs,"t:"+k)};
+const splitStep=()=>{const n=curEx("flex");return stp(n.n,n.desc+" По разу на сторону.",2,15,"t:flex")};
+function altStep(x){const [kind,k]=String(x.src||"").split(":");
+ if(kind==="t"){const L=NODES.filter(r=>r[1]===k&&r[4]==="ex").map(r=>ND[r[0]]).filter(n=>n.n!==x.t&&nstate(n)!=="lock");const n=pk1(L.length?L:NODES.filter(r=>r[1]===k&&r[4]==="ex").map(r=>ND[r[0]]).filter(n=>n.n!==x.t));return n?stp(n.n,n.desc,x.sets,x.rest,x.src):x}
+ if(kind==="p"){const L=POOL[k].filter(p=>p[0]!==x.t);const p=pk1(L);return p?stp(p[0],p[1],x.sets,x.rest,x.src):x}return x}
+const ADDS=[["push","Руки","t"],["pull","Спина","t"],["legs","Ноги","t"],["core","Кор","t"],["bal","Баланс","t"],["end","Выносливость","t"],["glute","Попа","p"],["stretch","Растяжка","p"]];
+function addStep(k){const a=ADDS.find(x=>x[0]===k);if(!a)return null;return a[2]==="t"?(k==="push"||k==="pull"||k==="legs"?tr(k):tb(k)):fromPool(k,1,k==="stretch"?1:3,k==="stretch"?0:45)[0]}
+// Занятия вне дома: час K-pop с тремя уровнями старания (MET по таблицам нагрузок).
+const CLASSES={kpop:{t:"K-pop, 1 час",lv:[["Не оч стараюсь",4,15],["Стандартно",5.5,25],["Оч стараюсь",7.3,35]]}};
+function build(m){if(m==="random")m=pk1(MODES.filter(x=>x[0]!=="random"))[0];
  const W=()=>fromPool("warm",1,1,0),St=n=>fromPool("stretch",n,1,0);
- const o={full:()=>[...W(),tr("push"),tr("pull"),tr("legs"),...fromPool("glute",1,3,45),splitStep()],
- quick:()=>[...W(),...smp(["push","pull","legs"],2).map(tr),...St(1)],
- dance:()=>[...fromPool("fun",2,3,20),tr("push"),...fromPool("glute",1,3,45),...St(1)],
- stretch:()=>[...St(4),splitStep()],
- upper:()=>[...W(),tr("push"),tr("pull"),...fromPool("core",2,2,30)],
- lower:()=>[...W(),tr("legs"),...fromPool("glute",2,3,45),splitStep()]};
+ const o={full:()=>[...W(),tr("push"),tr("pull"),tr("legs"),tb("core"),...fromPool("glute",1,3,45),splitStep()],
+ quick:()=>[...W(),...smp(["push","pull","legs","core"],2).map(k=>k==="core"?tb(k):tr(k)),...St(1)],
+ dance:()=>[...fromPool("fun",2,3,20),tb("end",2,30),tr("push"),...fromPool("glute",1,3,45),...St(1)],
+ stretch:()=>[...St(3),tb("bal",2,15),splitStep()],
+ upper:()=>[...W(),tr("push"),tr("pull"),tb("core"),...fromPool("core",1,2,30)],
+ lower:()=>[...W(),tr("legs"),tb("bal",2,20),...fromPool("glute",2,3,45),splitStep()],
+ cardio:()=>[...W(),tb("end",3,40),tb("core"),tb("bal",2,20),...fromPool("fun",1,2,20),...St(1)]};
  return {name:MODES.find(x=>x[0]===m)[1],steps:o[m]()}}
-let pick=false,rest=null;
+let pick=false,rest=null,qedit=false;
 setInterval(()=>{if(!rest)return;const l=Math.ceil((rest-Date.now())/1000),e=document.getElementById("rt");if(l<=0){rest=null;try{navigator.vibrate&&navigator.vibrate(250)}catch(x){}render()}else if(e)e.textContent=l},400);
 function saveQ(){try{quest?localStorage.setItem("dragon_q",JSON.stringify({d:day(),quest})):localStorage.removeItem("dragon_q")}catch(e){}}
 const DICE=["Опускайся медленно","Паузы внизу по 2 секунды","Уложись в свой плейлист","Начни с любимого упражнения","Сними один подход на видео","Сама выбери себе награду"];
@@ -256,9 +269,11 @@ function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest|
  <button class="wide" data-a="qsx">Закрыть</button></div></div>`}
 function home(){
  const f=S.food[day()]||[],done=S.log.filter(x=>x.d===day()).length;
- if(pick){const MI={full:"i-dumb",quick:"m-fire",dance:"b-end",stretch:"b-flex",upper:"b-push",lower:"b-legs",random:"i-dice"};return `<div class="mtop"><button class="back" data-a="cancel" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Какая вылазка?</h2></div><p class="mnote" style="text-align:left">Упражнения берутся из твоих веток дерева.</p><div class="pkg">${MODES.map(([id,t,d])=>`<button class="pk2 ${id==="random"?"rnd":""}" data-a="go" data-v="${id}"><img src="${MI[id]}.webp" alt=""><b>${t}</b><small>${d}</small></button>`).join("")}</div>`}
+ if(pick){const MI={cardio:"b-end",full:"i-dumb",quick:"m-fire",dance:"b-bal",stretch:"b-flex",upper:"b-push",lower:"b-legs",random:"i-dice"};return `<div class="mtop"><button class="back" data-a="cancel" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Какая вылазка?</h2></div><p class="mnote" style="text-align:left">Упражнения берутся из твоих веток дерева.</p><div class="pkg">${MODES.map(([id,t,d])=>`<button class="pk2 ${id==="random"?"rnd":""}" data-a="go" data-v="${id}"><img src="${MI[id]}.webp" alt=""><b>${t}</b><small>${d}</small></button>`).join("")}</div>${Object.entries(CLASSES).map(([k,c])=>`<div class="card cls"><h2>${c.t}</h2><p class="mnote" style="text-align:left">Отметь после занятия. Засчитается как вылазка.</p><div>${c.lv.map(([l,m,x],i)=>`<button data-a="cls" data-v="${k}:${i}"><b>${l}</b><small>≈${Math.round(m*(S.prof&&S.prof.w||60))} ккал · +${x} опыта</small></button>`).join("")}</div></div>`).join("")}`}
  if(quest){const q=quest,left=rest?Math.max(0,Math.ceil((rest-Date.now())/1000)):0;const dn=q.steps.filter(s=>s.done>=s.sets).length;return `<div class="card qhead"><img src="cat-coach.webp" alt="Котик-тренер"><div><h2>${esc(q.name||"Вылазка")}</h2><small>${dn} из ${q.steps.length} упражнений</small><div class="track"><i style="width:${dn/q.steps.length*100}%"></i></div></div></div>${rest?`<div class="card rest"><span>Отдых <b id="rt">${left}</b> с</span><button data-a="skip">Дальше</button></div>`:""}<div class="card"><p><img class="ic" src="i-dice.webp" alt="Кубик">${q.die}: ${DICE[q.die-1]}</p>
- ${q.steps.map((s,i)=>`<p class="${s.done>=s.sets?"qdone":""}"><button data-a="set" data-v="${i}" class="step" aria-label="Подходов ${s.done} из ${s.sets}">${s.done>=s.sets?'<img src="i-paw.webp" alt="">':s.done+"/"+s.sets}</button> <b>${esc(s.t)}</b><br><small>${esc(s.d)}</small></p>`).join("")}
+ ${q.steps.map((s,i)=>`<p class="${s.done>=s.sets?"qdone":""}"><button data-a="set" data-v="${i}" class="step" aria-label="Подходов ${s.done} из ${s.sets}">${s.done>=s.sets?'<img src="i-paw.webp" alt="">':s.done+"/"+s.sets}</button> <b>${esc(s.t)}</b><br><small>${esc(s.d)}</small>${qedit?`<span class="qed"><button data-a="qsets" data-v="${i}:-1" aria-label="Меньше подходов">−</button><i>${s.sets} подх.</i><button data-a="qsets" data-v="${i}:1" aria-label="Больше подходов">+</button>${s.src?`<button data-a="qswap" data-v="${i}">Другое</button>`:""}<button data-a="qdel" data-v="${i}" aria-label="Убрать">Убрать</button></span>`:""}</p>`).join("")}
+ ${qedit?`<div class="qadd"><small>Добавить упражнение</small><div>${ADDS.map(([k,l])=>`<button data-a="qadd" data-v="${k}">${l}</button>`).join("")}</div></div>`:""}
+ <button class="link" data-a="qedit">${qedit?"Готово":"Изменить вылазку"}</button>
  <small>Нажимай на квадратик после каждого подхода, дальше включится отдых. ${S.prof&&S.prof.smoke?"Если куришь перед вылазкой, лучше отложи. ":""}Одышка или головокружение: остановись и отдохни.</small></div>
  <button class="p" data-a="finish" ${q.steps.some(s=>s.done>0)?"":"disabled"}>Вернуться с добычей</button><p><button data-a="cancel">Отмена</button></p>`}
  return `<div class="home"><div class="stage"><img class="bg" src="${room().bg}.webp" alt="Уютная пиксельная комната котика">${roomDecor()}${dragon()}${roomChest()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div>${streakPill()}</div>
@@ -745,6 +760,7 @@ function mealView(){const m=meal,t=sm(S.meals?.[m.d||day()]),r=m.res,old=m.app?n
  <button class="p wide" data-a="count" ${canCount(m)?"":"disabled"}><img src="m-check.webp" alt="">${m.busy?"Смотрю…":"Посчитать"}</button>${err}
  ${old&&!m.base?`<p class="mnote">Уже записано: ${esc(old.t)}, ${Number(old.k)} ккал. Новая запись заменит эту.</p>`:""}
  ${m.base?`<button class="link" data-a="cancelmore">Не добавлять, назад к списку</button>`:`<button class="link" data-a="plain">Отметить без подсчёта</button>`}`}
+function toast(t){const e=document.createElement("div");e.className="ktoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 function pop(n){const e=document.createElement("div");e.className="cpop";e.innerHTML=`<b>+${n}<img src="i-coin.webp" alt="монеты"></b>`;document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}
 function mark(v){const f=S.food[day()]||[];if(!f.includes(v)){S.food={[day()]:[...f,v]};S.xp+=3;S.coins+=3}flash="eat"}
 async function decode(file){try{return await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);try{return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}}
@@ -795,8 +811,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="go"){const q=build(v);quest={die:1+Math.floor(Math.random()*6),name:q.name,steps:q.steps};pick=false;rest=null;saveQ();render();scrollTo(0,0)}
  else if(a==="set"){const x=quest.steps[v];if(x.done>=x.sets){x.done=0;rest=null}else{x.done++;rest=x.done<x.sets&&x.rest?Date.now()+x.rest*1000:null}saveQ();render()}
  else if(a==="skip"){rest=null;render()}
- else if(a==="cancel"){quest=null;pick=false;rest=null;saveQ();render()}
- else if(a==="finish"){reward(quest.steps.filter(s=>s.done>=s.sets).length*5,false);flash=quest.steps.every(s=>s.done>=s.sets)?"tired":null;quest=null;pick=false;rest=null;saveQ();save();scrollTo(0,0)}
+ else if(a==="qedit"){qedit=!qedit;render()}
+ else if(a==="qsets"){const [i,d]=v.split(":").map(Number),x=quest.steps[i];x.sets=Math.max(1,Math.min(6,x.sets+d));x.done=Math.min(x.done,x.sets);saveQ();render()}
+ else if(a==="qswap"){const i=Number(v);quest.steps[i]=altStep(quest.steps[i]);saveQ();render()}
+ else if(a==="qdel"){if(quest.steps.length<=1)return;quest.steps.splice(Number(v),1);saveQ();render()}
+ else if(a==="qadd"){const x=addStep(v);if(x){quest.steps.push(x);saveQ();render()}}
+ else if(a==="cls"){const [k,l]=v.split(":"),C=CLASSES[k],L=C.lv[Number(l)],kc=Math.round(L[1]*(S.prof&&S.prof.w||60));const c0=S.coins;reward(L[2],false);S.log[S.log.length-1].k=k;S.log[S.log.length-1].kc=kc;S.log[S.log.length-1].lv=Number(l);flash="joy";pick=false;save();render();scrollTo(0,0);toast(C.t+": "+L[0].toLowerCase()+", ≈"+kc+" ккал");if(S.coins>c0)setTimeout(()=>pop(S.coins-c0),60)}
+ else if(a==="cancel"){quest=null;pick=false;rest=null;qedit=false;saveQ();render()}
+ else if(a==="finish"){reward(quest.steps.filter(s=>s.done>=s.sets).length*5,false);flash=quest.steps.every(s=>s.done>=s.sets)?"tired":null;quest=null;pick=false;rest=null;qedit=false;saveQ();save();scrollTo(0,0)}
  else if(a==="rest"){if(!S.log.some(x=>x.r&&x.d===day())){reward(10,true);save()}}
  else if(a==="eat"){tab="home";meal={name:v,note:"",photo:"",photos:[],blobs:[],basket:{},scan:null,pick:false,max:1,res:preload(v),base:null,busy:false,err:"",canSee:false};const m=meal;render();scrollTo(0,0);sample?.limits().then(l=>{m.canSee=!!l.images;const im=l.images;m.max=Math.max(1,Math.min(4,Number(im&&(im.maxCount||im.max))||(im===true?4:1)));if(meal===m)render()},()=>{})}
  else if(a==="bcfind"){onCode(document.getElementById("bcnum")?.value)}
