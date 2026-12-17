@@ -355,6 +355,8 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 .cmsgs .cing b{font-size:7px}
 .cing span.have::after{content:"";background:#5a9a3c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M4 1h1v1H4zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2zM1 4h1v1H1z'/%3E%3C/svg%3E") center/8px no-repeat}
 .cst u{display:inline-block;width:10px;height:10px;margin-right:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23301e39' d='M4 1h1v1H4zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2zM1 4h1v1H1z'/%3E%3C/svg%3E") center/10px no-repeat}
+.cmsgs .cact .cst{background:none;box-shadow:none;transform:none;min-width:0;height:auto;padding:0 6px;color:#5a7a3c;font-size:8px;gap:6px}
+.cmsgs .cact .cst img{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -737,7 +739,7 @@ const mealNow=()=>{const h=new Date().getHours();return h<11?"Завтрак":h<
 function recOf(j){const f=foodOf({meal:mealNow(),items:j.items});return f?{...f,name:String(j.name||"Блюдо").slice(0,50),min:Math.max(5,Math.min(180,Number(j.min)||20)),steps:(Array.isArray(j.steps)?j.steps:[]).slice(0,8).map(x=>String(x).slice(0,200))}:null}
 let recOpen=null;
 const isDone=(m,k)=>m.lg===1?k==="АКТ":!!(m.lg&&m.lg[k]);
-function cards(m,i){return marks(m.content).map(([k,j])=>{const dn=k==="РЕЦЕПТ"?isDone(m,"РЕЦЕПТ:"+String(j.name||"Блюдо").slice(0,50)):isDone(m,k),c=(ic,t,sub,btn)=>`<div class="cact ${dn?"done":""}"><img src="${ic}.webp" alt=""><span><b>${t}</b><small>${sub}</small></span>${dn?`<i class="cst"><u></u>Готово</i>`:`<button class="p" data-a="cdo" data-v="${i}:${k}">${btn}</button>`}</div>`;
+function cards(m,i){return marks(m.content).map(([k,j])=>{const dn=k==="РЕЦЕПТ"?isDone(m,"РЕЦЕПТ:"+String(j.name||"Блюдо").slice(0,50)):isDone(m,k),c=(ic,t,sub,btn)=>`<div class="cact ${dn?"done":""}"><img src="${ic}.webp" alt=""><span><b>${t}</b><small>${sub}</small></span>${dn?`<i class="cst"><img src="i-check.webp" alt="">Готово</i>`:`<button class="p" data-a="cdo" data-v="${i}:${k}">${btn}</button>`}</div>`;
  if(k==="АКТ"){const a=actOf(j);return c("i-dumb",esc(a.t)+", "+a.min+" мин","≈"+a.kc+" ккал <em class=\"xp\">+"+a.xp+" XP</em>","Засчитать")}
  if(k==="ЕДА"){const f=foodOf(j);return f?c("i-bowl",esc(f.meal)+": "+esc(f.items.map(x=>x.name).join(", ")),r0(f.k)+" ккал · "+r0(f.p)+" г белка","Добавить"):""}
  if(k==="ВЫЛАЗКА"){const w=wOf(j);return w?c("i-dumb","«"+esc(w.name)+"»",w.steps.length+" упражнений: "+esc(w.steps.map(x=>x.t).slice(0,3).join(", "))+(w.steps.length>3?"…":""),"Начать"):""}
@@ -745,7 +747,7 @@ function cards(m,i){return marks(m.content).map(([k,j])=>{const dn=k==="РЕЦЕ
   return `<div class="cact crec ${dn?"done":""}"><button class="crh" data-a="crec" data-v="${esc(key)}" aria-expanded="${op}"><img src="${r.items.length?fIcon([...r.items].sort((a,b)=>(b.grams||0)-(a.grams||0))[0].type,[...r.items].sort((a,b)=>(b.grams||0)-(a.grams||0))[0].name):"i-bowl.webp"}" alt=""><span><b>${esc(r.name)}</b><small>${r.min} мин · ${r0(r.k)} ккал · ${r0(r.p)} г белка</small></span><em>${op?"▴":"▾"}</em></button>
   <div class="cing">${r.items.map(x=>`<span class="${fz.length?(has(x.name)?"have":"miss"):""}"><img src="${fIcon(x.type,x.name)}" alt=""><b>${esc(x.name)}</b>${Number(x.grams)?`<i>${Math.round(x.grams)} г</i>`:""}</span>`).join("")}</div>
   ${op&&r.steps.length?`<ol class="csteps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
-  <div class="crf">${!op&&r.steps.length?`<button class="cmore" data-a="crec" data-v="${esc(key)}">Как готовить</button>`:"<span></span>"}${dn?`<i class="cst"><u></u>Записано</i>`:`<button class="p" data-a="cdo" data-v="${i}:${k}:${encodeURIComponent(r.name)}">Съела порцию</button>`}</div></div>`}
+  <div class="crf">${!op&&r.steps.length?`<button class="cmore" data-a="crec" data-v="${esc(key)}">Как готовить</button>`:"<span></span>"}${dn?`<i class="cst"><img src="i-check.webp" alt="">Записано</i>`:`<button class="p" data-a="cdo" data-v="${i}:${k}:${encodeURIComponent(r.name)}">Съела порцию</button>`}</div></div>`}
  if(k==="ВЕС"){const b=bOf(j);return b?c("m-muscle",[b.w&&"Вес "+String(b.w).replace(".",",")+" кг",b.wa&&"талия "+b.wa+" см"].filter(Boolean).join(", "),"запишу в дневник","Записать"):""}return ""}).join("")}
 // Холодильник: что есть дома (S.fridge) и список покупок (S.shop).
 const ZONES=[["Мясо, рыба, яйца",["meat","fish","egg"]],["Молочное",["cheese"]],["Готовое, крупы, хлеб",["grain","pasta","soup","dumpl","pizza","burger","sushi","bread"]],["Перекусы и напитки",["sweet","icecream","chips","nuts","coffee","drink","other"]],["Ящик: овощи и фрукты",["greens","fruit"]]];
