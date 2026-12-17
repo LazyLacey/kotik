@@ -6,7 +6,9 @@
 //   MODEL_COACH      модель для чата тренера
 //   MODEL_VISION     модель для фото и этикеток (должна уметь читать картинки)
 //   ALLOWED_ORIGINS  через запятую: https://ТВОЙ_НИК.github.io,https://localhost
-//   DAILY_LIMIT      необязательно: максимум запросов в сутки (нужен KV с именем KV)
+//   FRIEND_TOKEN     секрет: код доступа подруги
+//   FRIEND_LIMIT     необязательно: её максимум запросов в сутки (по умолчанию 40)
+//   DAILY_LIMIT      необязательно: твой максимум запросов в сутки (0 — без лимита)
 const DEFAULT_MODELS = {
   anthropic: { coach: "claude-sonnet-5-5", vision: "claude-haiku-5-5" },
 };
@@ -37,10 +39,13 @@ export default {
     }
     if (req.method !== "POST" || (url.pathname !== "/ai" && url.pathname !== "/log")) return json({ error: "not_found" }, 404);
     if (!okOrigin) { console.log(JSON.stringify({ kind: "deny", origin, where })); return json({ error: "origin" }, 403); }
-    if (!env.APP_TOKEN || req.headers.get("x-app-token") !== env.APP_TOKEN) { console.log(JSON.stringify({ kind: "bad_token", where })); return json({ error: "bad_token" }, 401); }
+    // Кто пришёл: APP_TOKEN — Аника, FRIEND_TOKEN — подруга (у неё свой дневной лимит).
+    const tk = req.headers.get("x-app-token") || "";
+    const who = env.APP_TOKEN && tk === env.APP_TOKEN ? "anika" : env.FRIEND_TOKEN && tk === env.FRIEND_TOKEN ? "friend" : "";
+    if (!who) { console.log(JSON.stringify({ kind: "bad_token", where })); return json({ error: "bad_token" }, 401); }
     if (url.pathname === "/log") {
       let b = {}; try { b = await req.json(); } catch (e) {}
-      (Array.isArray(b.logs) ? b.logs.slice(-40) : []).forEach(x => console.log(JSON.stringify({ kind: "phone", ...x, where })));
+      (Array.isArray(b.logs) ? b.logs.slice(-40) : []).forEach(x => console.log(JSON.stringify({ kind: "phone", who, ...x, where })));
       return json({ ok: true });
     }
     const t0 = Date.now();
@@ -53,10 +58,11 @@ export default {
     const messages = Array.isArray(body.messages) ? body.messages.slice(-40) : [];
     if (!messages.length) return json({ error: "empty" }, 400);
 
-    if (env.KV && env.DAILY_LIMIT) {
-      const key = "d:" + new Date().toISOString().slice(0, 10);
+    const limit = who === "friend" ? Number(env.FRIEND_LIMIT || 40) : Number(env.DAILY_LIMIT || 0);
+    if (env.KV && limit > 0) {
+      const key = "d:" + who + ":" + new Date().toISOString().slice(0, 10);
       const n = Number(await env.KV.get(key)) || 0;
-      if (n >= Number(env.DAILY_LIMIT)) return json({ error: "rate_limited" }, 429);
+      if (n >= limit) { console.log(JSON.stringify({ kind: "limit", who, n, where })); return json({ error: "rate_limited" }, 429); }
       await env.KV.put(key, String(n + 1), { expirationTtl: 172800 });
     }
 
@@ -70,12 +76,12 @@ export default {
     try {
       const out = await run(provider, env, model, system, messages, maxTokens, task === "coach");
       const text = typeof out === "string" ? out : out.text;
-      console.log(JSON.stringify({ kind: "ai", task, kb: Math.round(len / 1024), ms: Date.now() - t0, ok: !!text, info: typeof out === "string" ? "" : out.info, where }));
+      console.log(JSON.stringify({ kind: "ai", who, task, kb: Math.round(len / 1024), ms: Date.now() - t0, ok: !!text, info: typeof out === "string" ? "" : out.info, where }));
       if (!text) return json({ error: "empty", detail: typeof out === "string" ? "" : out.info }, 502);
       return json({ text });
     } catch (e) {
       const st = e && e.status === 429 ? 429 : 502;
-      console.log(JSON.stringify({ kind: "ai_error", task, kb: Math.round(len / 1024), ms: Date.now() - t0, err: String(e && e.message || e).slice(0, 300), where }));
+      console.log(JSON.stringify({ kind: "ai_error", who, task, kb: Math.round(len / 1024), ms: Date.now() - t0, err: String(e && e.message || e).slice(0, 300), where }));
       return json({ error: st === 429 ? "rate_limited" : "upstream", detail: String(e && e.message || e).slice(0, 300) }, st);
     }
   },

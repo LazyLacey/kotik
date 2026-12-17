@@ -58,12 +58,13 @@
     var l = logs().slice(-8).reverse();
     var row = function (x) { return '<p class="mnote" style="margin:4px 0">' + x.t + " · " + x.task + " · " + x.kb + " КБ · " + (x.ms != null ? (x.ms / 1000).toFixed(1) + " с · " : "") + (x.ok ? "ок" : "<b style=\"color:#dc544c;font-weight:400\">" + String(x.err || x.st).replace(/</g, "&lt;") + "</b>") + " · " + (x.net || "?") + (x.sent ? "" : " · не отправлено") + "</p>"; };
     return '<div class="card"><h2>Журнал связи</h2>' + (l.length ? l.map(row).join("") : '<p class="mnote">Пока пусто.</p>') +
-      '<p id="lgmsg" class="mnote"></p><div class="row" style="gap:6px"><button data-lg="ping">Проверить связь</button><button data-lg="send">Отправить</button><button data-lg="copy">Скопировать</button></div></div>';
+      '<p id="lgmsg" class="mnote"></p><div class="row" style="gap:6px"><button data-lg="ping">Проверить связь</button><button data-lg="send">Отправить</button><button data-lg="copy">Скопировать</button></div><button class="link" data-lg="tok">Сменить код доступа</button></div>';
   };
   document.addEventListener("click", async function (e) {
     var b = e.target.closest && e.target.closest("[data-lg]"); if (!b) return;
     var m = document.getElementById("lgmsg"), say = function (t) { if (m) m.textContent = t; };
     var k = b.getAttribute("data-lg");
+    if (k === "tok") { window.kotikToken.set(""); try { tab = "coach"; } catch (x) {} if (window.render) window.render(); return; }
     if (k === "copy") { var t = JSON.stringify(logs(), null, 1); try { await navigator.clipboard.writeText(t); say("Скопировано, вставь в чат с Claude."); } catch (x) { say(t); } }
     if (k === "send") { say("Отправляю…"); await flush(); say(logs().some(function (x) { return !x.sent; }) ? "Не дошло: сервер недоступен из этой сети." : "Отправлено."); if (window.render) window.render(); }
     if (k === "ping") {
