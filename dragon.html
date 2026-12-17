@@ -604,9 +604,14 @@ function tree(){const d=tdone(),tot=NODES.length,dn=Object.keys(d).filter(k=>ND[
  const labels=Object.entries(BR).map(([k,[nm,,a]])=>{const md=Math.max(...NODES.filter(r=>r[1]===k&&r[4]!=="combo").map(r=>r[2])),r=a*Math.PI/180,R=40+(md+.75)*96;return `<span class="tbl" style="left:calc(${Math.round(640+R*Math.cos(r))}px*var(--z));top:calc(${Math.round(640+R*Math.sin(r))}px*var(--z))">${nm}</span>`}).join("");
  return (flash==="crown"?`<div class="card" style="text-align:center"><img src="cat-crown.webp" alt="Котик в короне" style="width:170px"><h2>Новый трюк!</h2></div>`:"")+
  `<div class="tscene"><div class="tsum"><h2>Дерево трюков</h2><span>${dn} / ${tot}</span></div>
- <div class="tmap" id="tmap"><div class="tcan" style="--z:${tz}"><svg width="1280" height="1280" aria-hidden="true">${lines}</svg><img class="tcat" style="left:calc(640px*var(--z));top:calc(640px*var(--z))" src="cat-joy.webp" alt="Котик в центре дерева">${labels}${nodes}</div></div>
- <div class="tzoom"><button data-a="tz" data-v="1" aria-label="Приблизить">+</button><button data-a="tz" data-v="0" aria-label="К котику"><img src="cat-joy.webp" alt=""></button><button data-a="tz" data-v="-1" aria-label="Отдалить">-</button></div>${tsel?tcard(ND[tsel]):""}</div>`}
-let tz=1;
+ <div class="tmap" id="tmap"><div class="tcan" style="--z:${tz}"><svg width="1280" height="1280" aria-hidden="true">${lines}</svg><img class="tcat" data-a="tz" data-v="0" style="left:calc(640px*var(--z));top:calc(640px*var(--z))" src="cat-joy.webp" alt="Котик в центре дерева, нажми чтобы вернуться к нему">${labels}${nodes}</div></div>
+ ${tsel?tcard(ND[tsel]):""}</div>`}
+let tz=1,pz=null;
+const zset=(m,z,cx,cy,wx,wy)=>{tz=Math.max(.5,Math.min(1.6,z));const c=m.querySelector(".tcan");if(c)c.style.setProperty("--z",tz);m.scrollLeft=wx*tz-cx;m.scrollTop=wy*tz-cy};
+document.addEventListener("touchstart",e=>{const m=e.target.closest&&e.target.closest("#tmap");if(!m||e.touches.length!==2)return;const[a,b]=e.touches,r=m.getBoundingClientRect(),cx=(a.clientX+b.clientX)/2-r.left,cy=(a.clientY+b.clientY)/2-r.top;pz={m,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z:tz,cx,cy,wx:(m.scrollLeft+cx)/tz,wy:(m.scrollTop+cy)/tz}},{passive:true});
+document.addEventListener("touchmove",e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const[a,b]=e.touches;zset(pz.m,pz.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pz.d,pz.cx,pz.cy,pz.wx,pz.wy)},{passive:false});
+document.addEventListener("touchend",e=>{if(pz&&e.touches.length<2)pz=null});
+document.addEventListener("wheel",e=>{const m=e.target.closest&&e.target.closest("#tmap");if(!m||!e.ctrlKey)return;e.preventDefault();const r=m.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;zset(m,tz*Math.exp(-e.deltaY*.01),cx,cy,(m.scrollLeft+cx)/tz,(m.scrollTop+cy)/tz)},{passive:false});
 function tcard(n){const st=nstate(n),tn={ex:"Упражнение",perk:"Перк",boss:"Испытание",combo:"Комбо",hab:"Привычка"}[n.t],need=n.req?n.req.split(",").map(g=>g.split("|").map(x=>ND[x]?ND[x].n:x).join(" или ")).join(", "):"";
  const cur=n.t==="ex"&&curEx(n.b).id===n.id;
  return `<div class="card tcard" id="tcard"><button class="tx" data-a="tsel" data-v="${n.id}" aria-label="Закрыть">✕</button><p class="row" style="gap:10px;flex-wrap:nowrap"><img src="${BR[n.b][1]}.webp" alt="" style="width:44px;height:44px"><span><small>${BR[n.b][0]} · ${tn}</small><br><b>${esc(n.n)}</b></span></p><p>${esc(n.desc)}</p>
