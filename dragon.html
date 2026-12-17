@@ -6,6 +6,7 @@
 <title>Котик: дерево трюков</title>
 <meta name="claude:search" content="Игровой трекер домашних тренировок с питомцем-котиком. Проходишь короткие вылазки, открываешь уровни трюков, кормишь котика белком и ведёшь дневник.">
 <style>
+@font-face{font-family:Valera;src:url(ValeraSans-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:PS;src:url(press-start-2p-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF;font-display:swap}
 @font-face{font-family:PS;src:url(press-start-2p-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
 :root{color-scheme:dark;--bg:#301e39;--card:#4d2b45;--ink:#fbe3b8;--mut:#c79fa9;--line:#a5605c;--acc:#dc544c;--tile:#f7d49a;--dark:#2a1425;--gold:#f5b52e}
@@ -666,6 +667,18 @@ button.big.p small{color:#ffe3d8}
 .whrow .fbasket img{width:44px;height:41px;filter:none}
 .whrow .fbasket b{left:auto;right:-6px;top:-6px;width:20px;height:20px;background-size:20px;font-size:7px}
 .whrow .fbasket span{font-size:8px;text-underline-offset:4px}
+.credits{font-size:7px;color:var(--mut);text-align:center;margin:20px 0 8px}.credits a{color:var(--mut)}
+.door2 .wboard{background:none;box-shadow:none;border-style:solid;border-color:transparent;border-width:40px 26px 36px 26px;border-image:url(fr-board.png) 110 110 64 110 fill/55px 55px 32px 55px stretch;padding:0 6px;margin:0 0 12px;min-height:0;position:relative}
+.door2 .wboard::after{display:none}
+.door2 .wboard .wmark{position:absolute;left:-7px;bottom:-20px;width:93px;height:21px;background:url(fr-marker.webp) center/contain no-repeat;z-index:2}
+.wlist,.whead,.wempty,.whrow span,.wrow,.wrow em{font-family:Valera,PS,sans-serif}
+.wrow{font-size:15px}
+.wrow em{font-size:13px}
+.whead{font-size:18px}
+.wempty{font-size:14px;line-height:1.35}
+.whrow .fbasket span{font-size:13px}
+.door2 .wboard{border-width:52px 24px 44px 24px;padding:0 8px}
+.door2 .wboard .wmark{bottom:-28px}
 </style>
 </head>
 <body>
@@ -1023,6 +1036,7 @@ function diary(){const waist=S.body.filter(x=>x.w>0).map(x=>({d:x.d,v:x.w}));
  ${weekCard()}${foodCard()}
  <div class="card"><h2>Вылазки</h2>${S.log.slice(-15).reverse().map(x=>`<div>${esc(dt(x.d))}: ${x.u?"награда":x.r?"привал":"вылазка"}${x.u?"":", +"+Number(x.xp)}</div>`).join("")||"<small>Пока пусто. Первая дверь ждёт.</small>"}</div>`+profCard()+xferCard()+(window.logCard?window.logCard():"")}
 let sample=null,chat=[],busy=false,draft="";
+diary=(f=>()=>f()+`<p class="credits">Шрифт списка покупок: <a href="https://valerasketch.ru" target="_blank" rel="noopener">Valera Sans — Валерий Исаченков</a></p>`)(diary);
 const CHIPS=[["Разбор недели","Сделай разбор моей недели: что получилось, что улучшить, один шаг на завтра."],["Что сегодня?","Что мне сделать сегодня, учитывая мои уровни и то, что я ела?"],["Нет сил","У меня нет сил. Что самое маленькое можно сделать сегодня?"],["Что приготовить?",""]];
 function profText(){const p=S.prof||{},g=[p.db&&"гантели",p.band&&"резинки"].filter(Boolean).join(" и ")||"без инвентаря";
  return "Пользователь: "+(p.name?p.name+", ":"")+(p.sex==="m"?"мужчина":"женщина")+(p.a?" "+p.a+" лет":"")+(p.h?", рост "+p.h+" см":"")+(p.smoke?", курит":"")+(ACT[p.act]?", образ жизни: "+ACT[p.act][0].toLowerCase():"")+", дома: "+g+"."+(p.note?" О себе: "+p.note+".":"")+" Цель: первый этап "+G1+" кг, потом "+G2+" кг. Скорость похудения 0,25–0,5 кг в неделю, ориентир "+KCAL+" ккал, "+PROT+" г белка, жиры до ~"+FAT+" г, углеводы около "+CARB+" г, клетчатка от "+FIB+" г, это не жёсткие рамки."}
@@ -1085,7 +1099,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door2"><div class="fdoor fz">${seg}${add("shop","Купить: кефир 2 уп")}<button class="fnote" data-a="fbuy"><b>Что купить?</b><small>тренер составит список</small></button></div>
   <div class="fmain">
-  <div class="wboard"><div class="whrow"><h3 class="whead">Купить</h3><button class="fbasket ${done.length?"full":""}" data-a="${done.length?"fbought":"noop"}" aria-label="${done.length?"Разложить купленное":"Корзина пуста"}"><img src="fr-basket${done.length?1:0}.webp" alt="">${done.length?`<b>${done.length}</b>`:""}${done.length?`<span>разложить</span>`:""}</button></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
+  <div class="wboard"><i class="wmark"></i><div class="whrow"><h3 class="whead">Купить</h3><button class="fbasket ${done.length?"full":""}" data-a="${done.length?"fbought":"noop"}" aria-label="${done.length?"Разложить купленное":"Корзина пуста"}"><img src="fr-basket${done.length?1:0}.webp" alt="">${done.length?`<b>${done.length}</b>`:""}${done.length?`<span>разложить</span>`:""}</button></div>${B.length?`<ul class="wlist">${[...open,...done].map(x=>`<li class="${x.done?"done":""}"><button class="wrow" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}"><i class="wbox"></i><img src="${fIcon(x.t,x.n)}" alt=""><span>${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}</span>${x.q&&!(x.u==="шт"&&x.q===1)?`<em>${x.u==="шт"?"×"+x.q:fq(x)}</em>`:""}</button><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></li>`).join("")}</ul>`:`<p class="wempty">Пусто. Нажми «Закончилось» на продукте в «Дома» — и он появится тут.</p>`}</div>
   </div></div>`}
  let first=true;const shelf=([nm,ts])=>{const it=F.filter(x=>DAIRY.test(x.n)?ts.includes("cheese"):ts.includes(x.t)||(ts.includes("other")&&!ZONES.some(z=>z[1].includes(x.t))));const dr=ts.includes("greens");
   const cells0=[...it.map(x=>`<button class="fit ${x.id===fr.sel?"on":""} ${fOld(x)?"old":""} " data-a="fsel" data-v="${x.id}" aria-label="${esc(x.n)}, ${fq(x)}${fOld(x)?", лежит давно":""}"><span class="fic">${fOld(x)?`<s>!</s>`:""}<img src="${fIcon(x.t,x.n)}" alt=""><i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i></span></button>`),`<button class="fslot" data-a="fslot" aria-label="Положить на полку">+</button>`],cells=it.length&&it.length%4===0&&!dr?cells0.slice(0,-1):cells0;
