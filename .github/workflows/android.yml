@@ -33,6 +33,13 @@ jobs:
           PY
           done
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+          python3 - <<'PY'
+          import re
+          p="android/app/src/main/res/values/styles.xml"
+          s=open(p).read()
+          s=re.sub(r'(<style name="AppTheme\.NoActionBar"[^>]*>)',r'\1\n        <item name="android:navigationBarColor">#3a1f26</item>\n        <item name="android:statusBarColor">#301e39</item>',s)
+          open(p,"w").write(s)
+          PY
       - run: npx cap sync android
       - name: Сборка
         working-directory: android

@@ -479,6 +479,22 @@ nav button.on{background:#5c3530!important;box-shadow:inset 0 3px 0 #6e4239,inse
 .fdoor .fmags,.fscene.door .fmags{margin:0 0 16px}
 .fscene .fadd{gap:12px}
 .fdoor .fadd{margin:0 0 4px}
+.fdoor{padding-bottom:36px}
+.fscene .fdoor .fnote{width:290px;height:160px;box-sizing:border-box;padding:44px 24px 20px 40px!important;background:url(fr-card.webp) center/290px 160px no-repeat!important;box-shadow:none!important;transform:rotate(-1.5deg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;margin:26px auto 10px}
+.fscene .fdoor .fnote::before{left:-26px;top:-24px}
+.fscene .fdoor .fnote b{margin:0}
+.fscene .fdoor .fnote .fsoon{margin:0 0 4px}
+.fscene .fadd>button{width:46px!important;height:46px;border:0!important;border-image:none!important;background:url(fr-plus.webp) center/46px 46px no-repeat!important;font-size:0!important;color:transparent}
+.fscene .fadd{grid-template-columns:1fr 46px}
+.card.cls{margin-top:18px}
+.tscene .tcard{right:10px;background:none;color:var(--dark);border-style:solid;border-width:14px 14px 12px;border-image:url(b-input.png) 21 22 20 22 fill/10.5px 11px 10px 11px stretch;padding:4px 30px 4px 6px;box-shadow:0 6px 0 rgba(20,10,30,.35)}
+.tscene .tcard small,.tscene .tcard p{color:#7a4a45}
+.tscene .tcard b,.tscene .tcard h2{color:var(--dark)}
+.tscene .tcard>p:not(.row){color:var(--dark)}
+.tscene .tcard button.p{border-width:9px 10px;border-image:url(bt-red.png) 18 22 20 52 fill/9px 11px 10px 26px stretch;color:#fff6e8;height:44px}
+.tscene .tx{color:#9a6e5c;top:0;right:0}
+.fscene .fdoor .fnote{width:310px;height:120px;padding:30px 20px 10px 44px!important;background-image:url(fr-paper.webp)!important;background-size:310px 120px!important;gap:5px}
+.fscene .fdoor .fnote::before{left:-24px;top:-14px}
 </style>
 </head>
 <body>
@@ -901,7 +917,7 @@ function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.
   const rows=[];for(let i=0;i<cells.length;i+=4)rows.push(cells.slice(i,i+4));
   return rows.map((r,i)=>{const top=first;first=false;return `<div class="fshelf ${top?"ftop":""}" aria-label="${nm}"><div class="fitems">${r.join("")}</div></div>`}).join("")};
  const olds=F.filter(fOld);
- return `<div class="fscene"><div class="fdoor">${seg}${add("fridge","Положить: курица 600 г")}${F.length?`<button class="fnote" data-a="fcook">${olds.length?`<b class="fsoon">Пора съесть: ${olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</b>`:""}<b>Что приготовить?</b><small>спросить тренера</small></button>`:""}<i class="fhandle"></i></div><div class="fridge">${ZONES.map(shelf).join("")}</div></div>
+ return `<div class="fscene"><div class="fdoor">${seg}${add("fridge","Положить: курица 600 г")}${F.length?`<button class="fnote" data-a="fcook">${olds.length?`<b class="fsoon">Пора съесть: ${olds.map(x=>esc(x.n)).slice(0,3).join(", ")}</b>`:""}<b>Что приготовить?</b><small>спросить тренера</small></button>`:""}</div><div class="fridge">${ZONES.map(shelf).join("")}</div></div>
  ${sel?(()=>{const z=ZONES.find(([,ts])=>DAIRY.test(sel.n)?ts.includes("cheese"):ts.includes(sel.t))||ZONES[3],f=F100.find(x=>x[0]===sel.n.toLowerCase()),P=PRODUCTS.find(x=>x[1]===sel.n),per=PERISH.includes(sel.t)||DAIRY.test(sel.n),age=fAge(sel),life=per?Math.max(0,1-age/7):1,col=life>.55?"#8bbf5a":life>.25?"#f5b52e":"#dc544c";
   return `<div class="qov fov" data-a="fsel" data-v=""><div class="itip" data-a="noop"><button class="ix" data-a="fsel" data-v="" aria-label="Закрыть">×</button>
   <div class="ihead"><div class="islot"><img src="${fIcon(sel.t,sel.n)}" alt=""></div><div><h2>${esc(sel.n)}</h2><em>${esc(z[0].replace("Ящик: ",""))}</em></div></div>
