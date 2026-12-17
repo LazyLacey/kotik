@@ -59,3 +59,7 @@ GitHub → **Actions → Android APK → Run workflow**. Через 5–10 ми�
 ## Как обновлять
 
 Изменила `dragon.html` или картинки, загрузила в репозиторий, сайт обновится сам. Для APK снова запусти Android APK.
+
+## Шрифты
+
+Valera Sans — Валерий Исаченков / Valery Isachenkov, https://valerasketch.ru (лицензия: assets/ValeraSans-LICENSE.txt)
