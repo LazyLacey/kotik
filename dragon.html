@@ -117,7 +117,7 @@ img{object-fit:contain}
 .fmag{all:unset;position:relative;cursor:pointer;padding:12px 14px 10px;background:#fbe3b8;color:var(--dark);font-size:9px;box-shadow:0 4px 0 rgba(60,40,40,.25),inset 0 -3px 0 #e5c48f;transform:rotate(-2deg)}
 .fmag.pink{background:#f6b6b0;box-shadow:0 4px 0 rgba(60,40,40,.25),inset 0 -3px 0 #e08f88;transform:rotate(2deg)}
 .fmag i{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;background:#dc544c;box-shadow:inset -3px -3px 0 #a93a35,inset 2px 2px 0 #f08a80,0 2px 0 rgba(0,0,0,.25)}.fmag.pink i{background:#5a8fc8;box-shadow:inset -3px -3px 0 #3c6a9c,inset 2px 2px 0 #8cb6e2,0 2px 0 rgba(0,0,0,.25)}
-.fscene .fmag,.fscene .fmag.on{border:0!important;border-image:none!important;min-height:0;height:auto;width:auto;margin:0}.fscene .fmag{background:#fbe3b8!important}.fscene .fmag.pink{background:#f6b6b0!important}.fmag.on{transform:rotate(0) scale(1.12);z-index:1}.fmag:not(.on){opacity:.6;filter:saturate(.6)}
+.fscene .fmag,.fscene .fmag.on{border:0!important;border-image:none!important;min-height:0;height:auto;width:auto;margin:0}.fmag.on{transform:rotate(0) scale(1.12);z-index:1}.fmag:not(.on){opacity:.6;filter:saturate(.6)}
 .fscene .fadd{margin:0 14px 12px}
 .fscene .fridge{margin:0;box-shadow:none}
 .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin:4px 14px 10px}
@@ -238,6 +238,18 @@ button.pk{width:100%;display:flex;align-items:center;height:64px;margin-bottom:8
 .tscene .tzoom img{width:30px;height:30px}
 .tscene .tx{position:absolute;top:6px;right:6px;width:32px;height:32px;min-width:0;padding:0;background:none;border:0;border-image:none;box-shadow:none;color:var(--mut);font-size:14px}
 .tscene .tcard{padding-right:34px;position:absolute;z-index:3;left:10px;right:66px;bottom:12px;margin:0;max-height:58%;overflow:auto}
+.tn .fr{left:-18px;top:-18px;width:100px;height:100px}
+.tn .ti{left:18px;top:20px;width:28px;height:28px}
+.tn.t-boss .ti{left:16px;top:20px;width:32px;height:32px}
+.tn.lock .ti{display:none}
+.tn .tck{right:-4px;bottom:-2px;width:22px;height:22px}
+.fmags{gap:22px;margin:2px 0 10px}
+.fscene .fmag,.fscene .fmag.on{background:url(mag-y.webp) center/contain no-repeat!important;box-shadow:none;width:92px;height:auto;aspect-ratio:445/485;box-sizing:border-box;padding:38px 10px 0 6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;filter:drop-shadow(0 3px 0 rgba(60,40,40,.25))}
+.fscene .fmag.pink{background-image:url(mag-p.webp)!important}
+.fmag small{font-size:12px;color:#7a4a45}
+.fmag:not(.on){opacity:.75;filter:saturate(.6) drop-shadow(0 3px 0 rgba(60,40,40,.2))}
+.fnote{position:relative}
+.fnote::before{content:"";position:absolute;left:-22px;top:-20px;width:66px;height:57px;background:url(mag-cat.webp) center/contain no-repeat;transform:rotate(-8deg)}
 </style>
 </head>
 <body>
@@ -438,8 +450,8 @@ let tsel=null;
 function tree(){const d=tdone(),tot=NODES.length,dn=Object.keys(d).filter(k=>ND[k]).length;
  const lines=NODES.flatMap(r=>{const n=ND[r[0]],[x2,y2]=npos(n);if(!n.req)return [`<line x1="640" y1="640" x2="${x2}" y2="${y2}" class="tl ${d[n.id]?"on":""}"/>`];
   return n.req.split(/[,|]/).filter(x=>ND[x]).map(x=>{const[x1,y1]=npos(ND[x]);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="tl ${d[n.id]&&d[x]?"on":""} ${n.t==="combo"?"cb":""}"/>`})}).join("");
- const nodes=NODES.map(r=>{const n=ND[r[0]],[x,y]=npos(n),st=nstate(n),fr=n.t==="boss"?(st==="done"?"done":st==="open"?"boss":"lock"):st,ic=n.t==="perk"?"i-star":n.t==="combo"?"i-paw":n.t==="boss"&&n.rw?"item-"+n.rw:BR[n.b][1];
-  return `<button class="tn ${st} t-${n.t} ${tsel===n.id?"sel":""}" style="left:calc(${x}px*var(--z));top:calc(${y}px*var(--z))" data-a="tsel" data-v="${n.id}" aria-label="${esc(n.n)}"><img class="fr" src="n-${fr==="done"?"open":fr}.webp" alt=""><img class="ti" src="${ic}.webp" alt="">${st==="done"?'<img class="tck" src="i-check.webp" alt="пройдено">':""}</button>`}).join("");
+ const nodes=NODES.map(r=>{const n=ND[r[0]],[x,y]=npos(n),st=nstate(n),fr=n.t==="boss"?(st==="lock"?"lock":"boss"):st,ic=n.t==="perk"?"i-star":n.t==="combo"?"i-paw":n.t==="boss"&&n.rw?"item-"+n.rw:BR[n.b][1];
+  return `<button class="tn ${st} t-${n.t} ${tsel===n.id?"sel":""}" style="left:calc(${x}px*var(--z));top:calc(${y}px*var(--z))" data-a="tsel" data-v="${n.id}" aria-label="${esc(n.n)}"><img class="fr" src="tstar-${fr}.webp" alt=""><img class="ti" src="${ic}.webp" alt="">${st==="done"?'<img class="tck" src="i-check.webp" alt="пройдено">':""}</button>`}).join("");
  const labels=Object.entries(BR).map(([k,[nm,,a]])=>{const md=Math.max(...NODES.filter(r=>r[1]===k&&r[4]!=="combo").map(r=>r[2])),r=a*Math.PI/180,R=40+(md+.75)*96;return `<span class="tbl" style="left:calc(${Math.round(640+R*Math.cos(r))}px*var(--z));top:calc(${Math.round(640+R*Math.sin(r))}px*var(--z))">${nm}</span>`}).join("");
  return (flash==="crown"?`<div class="card" style="text-align:center"><img src="cat-crown.webp" alt="Котик в короне" style="width:170px"><h2>Новый трюк!</h2></div>`:"")+
  `<div class="tscene"><div class="tsum"><h2>Дерево трюков</h2><span>${dn} / ${tot}</span></div>
@@ -639,7 +651,7 @@ const fid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const fq=x=>x.q==null?"":(x.u==="г"?x.q+" г":x.u==="уп"?x.q+" уп":x.q+" шт");
 function fridgeAdd(list,n,q,u){n=String(n||"").trim().slice(0,60);if(!n)return;const L=[...(S[list]||[])],o=L.find(x=>x.n.toLowerCase()===n.toLowerCase()&&x.u===u);if(o&&list==="fridge"){o.q=(Number(o.q)||0)+(Number(q)||0)}else L.push({id:fid(),n,q:Number(q)||(u==="г"?100:1),u,t:fType(n),d:day()});if(list==="fridge")fr.fresh=n.toLowerCase();S[list]=L;save()}
 function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.sel);
- const seg=`<div class="fmags"><button class="fmag ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home"><i></i>Дома${F.length?" · "+F.length:""}</button><button class="fmag pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop"><i></i>Купить${B.filter(x=>!x.done).length?" · "+B.filter(x=>!x.done).length:""}</button></div>`;
+ const seg=`<div class="fmags"><button class="fmag ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home">Дома<small>${F.length||""}</small></button><button class="fmag pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop">Купить<small>${B.filter(x=>!x.done).length||""}</small></button></div>`;
  const add=(l,ph)=>`<div class="fadd"><input id="fn" list="fnl" placeholder="${ph}" enterkeyhint="done" autocomplete="off"><datalist id="fnl">${F100.map(x=>`<option value="${esc(x[0])}">`).join("")}${PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])).map(x=>`<option value="${esc(x[1])}">`).join("")}</datalist><button class="p" data-a="fadd" data-v="${l}" aria-label="Добавить">+</button></div>`;
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door">${seg}${add("shop","Купить: кефир 2 уп")}${B.length?`<div class="sgrid">${[...open,...done].map(x=>`<div class="scell"><button class="sslot ${x.done?"gold":""}" data-a="ftick" data-v="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.n)}"><img src="${fIcon(x.t,x.n)}" alt="">${x.q&&!(x.u==="шт"&&x.q===1)?`<i>${x.u==="шт"?"×"+x.q:fq(x).replace(" ","")}</i>`:""}${x.done?`<em>✓</em>`:""}</button><b>${esc(x.n)}</b><button class="sx" data-a="fsdel" data-v="${x.id}" aria-label="Убрать ${esc(x.n)}">×</button></div>`).join("")}</div><p class="snote">Нажми на то, что уже в корзине.</p>`:`<p class="snote">Список пуст. Сюда попадает всё, что закончилось.</p>`}${done.length?`<button class="p wide sbtn" data-a="fbought">Разложить купленное (${done.length})</button>`:""}</div>`}
