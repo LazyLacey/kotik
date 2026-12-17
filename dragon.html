@@ -784,7 +784,7 @@ function tcard(n){const st=nstate(n),tn={ex:"Упражнение",perk:"Пер�
  const cur=n.t==="ex"&&curEx(n.b).id===n.id,rar=n.t==="boss"?"legend":n.t==="ex"?"common":"rare",ic=n.t==="perk"?"i-star":n.t==="combo"?"i-paw":n.t==="boss"&&n.rw?"item-"+n.rw:BR[n.b][1];
  return `<div class="tov" data-a="tsel" data-v="${n.id}"><div class="tcard2 ${rar} ${st}" id="tcard" data-a="noop">
  <b class="tc-name"><span>${esc(n.n)}</span></b>
- <div class="tc-art ${n.t==="ex"||n.t==="hab"?"sc":""}"><img src="${n.t==="ex"||n.t==="hab"?"sc-"+n.b:ic}.webp" alt="">${st==="done"?'<img class="tc-ck" src="i-check.webp" alt="пройдено">':st==="lock"?'<img class="tc-ck" src="i-lock.webp" alt="закрыто">':""}</div>
+ <div class="tc-art sc"><img src="sc-${n.t==="ex"||n.t==="hab"?n.b:n.t}.webp" alt="">${st==="done"?'<img class="tc-ck" src="i-check.webp" alt="пройдено">':st==="lock"?'<img class="tc-ck" src="i-lock.webp" alt="закрыто">':""}</div>
  <span class="tc-type"><img src="${BR[n.b][1]}.webp" alt="">${BR[n.b][0]}</span>
  <div class="tc-text"><p>${esc(n.desc)}</p>${n.rw?`<p class="tc-rw"><img src="item-${n.rw}.webp" alt="">награда для котика</p>`:""}${cur?`<small>Сейчас попадает в вылазки</small>`:""}${st==="lock"?`<small>Сначала: ${esc(need)}</small>`:""}</div>
  <span class="tc-foot">${tn}</span></div>
