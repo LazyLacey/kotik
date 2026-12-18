@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Собирает папку www/ (сайт/PWA) из dragon.html + src/*. Запуск: python3 build.py"""
+"""Собирает папку www/ (сайт/PWA) из kotik.html + src/*. Запуск: python3 build.py"""
 import glob, json, os, re, shutil, sys, time
 from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__))
 os.chdir(here)
-SRC = os.environ.get("DRAGON_HTML", os.path.join(here, "..", "dragon.html"))
-if not os.path.exists(SRC): SRC = os.path.join(here, "dragon.html")
+SRC = os.environ.get("KOTIK_HTML", os.path.join(here, "..", "kotik.html"))
+if not os.path.exists(SRC): SRC = os.path.join(here, "kotik.html")
 ASSETS = os.path.join(here, "assets")
 shutil.rmtree("www", ignore_errors=True); os.makedirs("www")
 html = open(SRC, encoding="utf-8").read()
@@ -28,7 +28,7 @@ html = html.replace('reply.content=e&&e.code==="rate_limited"?"Лимит соо
 html = html.replace('m.err=e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":e&&e.code==="not_granted"',
                     'm.err=window.aiErr&&e&&e.code?aiErr(e):e&&e.code==="rate_limited"?"Лимит сообщений, попробуй позже.":e&&e.code==="not_granted"', 1)
 # регистрация service worker
-html = html.replace('</body>', '<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>\n</body>', 1)
+html = html.replace('</body>', '<script src="update.js"></script>\n</body>', 1)
 open("www/index.html", "w", encoding="utf-8").write(html)
 # файлы
 pat = ["food2-*.webp", "b-*.webp", "b-*.png", "dish-*.webp", "card-*.webp", "sc-*.webp", "plate-*.png", "bt-*.png", "bt-*.webp", "w-*.webp", "a-*.webp", "g-*.webp", "cat-*.webp", "f-*.png", "fon2.webp", "d-*.png", "di-*.webp", "nav-*.png", "nav-*.webp", "por-*.webp", "boss-*.webp", "room-*.webp","sky-*.webp","mag-*.webp","tstar-*.webp", "fr-*.webp", "fr-*.png", "r-*.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "ValeraSans-LICENSE.txt", "zxing.min.js"]
@@ -38,7 +38,7 @@ for p in pat:
     for f in glob.glob(os.path.join(ASSETS, p)):
         if os.path.basename(f) in skip: continue
         shutil.copy(f, "www"); n += 1
-for f in ["ai.js", "config.js", "manifest.webmanifest"]:
+for f in ["ai.js", "config.js", "manifest.webmanifest", "update.js"]:
     shutil.copy(os.path.join("src", f), "www")
 # иконки из кота
 cat = Image.open(os.path.join(ASSETS, "cat-joy.webp")).convert("RGBA")
@@ -49,7 +49,15 @@ def icon(size, pad):
     bg.alpha_composite(c, ((size - c.width) // 2, (size - c.height) // 2)); return bg.convert("RGB")
 icon(192, .08).save("www/icon-192.png"); icon(512, .08).save("www/icon-512.png")
 icon(512, .2).save("www/icon-maskable-512.png"); icon(180, .08).save("www/apple-touch-icon.png")
-files = sorted(os.listdir("www"))
-sw = open("src/sw.js", encoding="utf-8").read().replace("__VERSION__", "kotik-" + str(int(time.time()))).replace("__FILES__", json.dumps(["./"] + [f for f in files if f != "sw.js"], ensure_ascii=False))
+import hashlib
+files = sorted(f for f in os.listdir("www") if f not in ("sw.js", "version.json"))
+H = {f: hashlib.sha1(open(os.path.join("www", f), "rb").read()).hexdigest()[:10] for f in files}
+ver = hashlib.sha1(json.dumps(H, sort_keys=True).encode()).hexdigest()[:10]
+# версия видна странице: update.js сравнивает её с version.json на сервере
+idx = open("www/index.html", encoding="utf-8").read().replace("<head>", '<head><script>window.KOTIK_V="%s"</script>' % ver, 1)
+open("www/index.html", "w", encoding="utf-8").write(idx)
+H["index.html"] = hashlib.sha1(idx.encode()).hexdigest()[:10]
+sw = open("src/sw.js", encoding="utf-8").read().replace("__VERSION__", ver).replace("__FILES__", json.dumps(H, ensure_ascii=False))
 open("www/sw.js", "w", encoding="utf-8").write(sw)
-print("ok", len(os.listdir("www")), "files")
+json.dump({"v": ver, "t": int(time.time())}, open("www/version.json", "w"))
+print("ok", len(os.listdir("www")), "files, version", ver)

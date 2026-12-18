@@ -1161,7 +1161,7 @@ function build(m){if(m==="random")m=pk1(MODES.filter(x=>x[0]!=="random"))[0];
  return {name:MODES.find(x=>x[0]===m)[1],steps:o[m]()}}
 let pick=false,rest=null,qedit=false;
 setInterval(()=>{if(!rest)return;const l=Math.ceil((rest-Date.now())/1000),e=document.getElementById("rt");if(l<=0){rest=null;try{navigator.vibrate&&navigator.vibrate(250)}catch(x){}render()}else if(e)e.textContent=l},400);
-function saveQ(){try{quest?localStorage.setItem("dragon_q",JSON.stringify({d:day(),quest})):localStorage.removeItem("dragon_q")}catch(e){}}
+function saveQ(){try{quest?localStorage.setItem("kotik_q",JSON.stringify({d:day(),quest})):localStorage.removeItem("kotik_q")}catch(e){}}
 const DICE=["Опускайся медленно","Паузы внизу по 2 секунды","Уложись в свой плейлист","Начни с любимого упражнения","Сними один подход на видео","Сама выбери себе награду"];
 let S={lv:{push:2,pull:0,legs:0,split:0},xp:0,coins:0,own:[],wear:[],tix:{},chat:[],log:[],food:{},body:[]};
 let tab="home",quest=null,ref=null,saving="",ask=null;
@@ -1169,7 +1169,7 @@ const $=document.getElementById("app");
 const day=()=>new Date().toLocaleDateString("sv");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let queue=Promise.resolve();
-function save(){try{localStorage.setItem("dragon",JSON.stringify(S))}catch(e){}
+function save(){try{localStorage.setItem("kotik",JSON.stringify(S))}catch(e){}
  if(ref){const copy=JSON.parse(JSON.stringify(S));queue=queue.then(()=>ref.set(copy)).then(()=>{saving=""},()=>{saving="Не удалось сохранить в облако, записано только в этом браузере.";render()})}render()}
 let flash=null;
 function mood(){const t=S.log.filter(x=>x.d===day()),f=S.food[day()]?.length,h=new Date().getHours(),n=new Date().getDate()%3;
@@ -1179,7 +1179,7 @@ function mood(){const t=S.log.filter(x=>x.d===day()),f=S.food[day()]?.length,h=n
 const ROOMS={home:{bg:"room-calm",cs:1,cb:31,chest:[77,24,17],decor:[]},homeA:{bg:"room-home-a",cs:.8,cb:42,chest:[66,40,15],decor:[["garland",0,8.44,100],["rings",35.3,13.2,7.8],["sill",16.25,23.8,12.5],["pictures",73.4,14.9,21.9]]}};
 const room=()=>ROOMS[(S.room&&S.room.id)||"home"]||ROOMS.home;
 const roomDecor=()=>room().decor.filter(d=>!(S.room&&S.room.off||[]).includes(d[0])).map(([n,x,y,w])=>`<img class="rdec" src="r-${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%">`).join("");
-function dragon(){const m=mood(),w={lazy:42,coach:46,joy:43,sleep:45,tired:49,hungry:40,eat:42,crown:41,stretch:45,sew:44,skate:44,dance:45,blanket:44,box:43,wave:45}[m];
+function catSprite(){const m=mood(),w={lazy:42,coach:46,joy:43,sleep:45,tired:49,hungry:40,eat:42,crown:41,stretch:45,sew:44,skate:44,dance:45,blanket:44,box:43,wave:45}[m];
 const r=room(),cw=Math.round(w*r.cs*10)/10;return `<img class="cat" src="cat-${m}.webp" alt="Котик" style="width:${cw}%;left:${50-cw/2}%;bottom:${r.cb}%">`}
 // Серия: дни подряд с вылазкой, привалом или отгулом. Перк «Пледик» прощает один пропуск в неделю.
 const actDay=d=>S.log.some(x=>x.d===d);
@@ -1212,7 +1212,7 @@ function home(){
  <button class="link" data-a="qedit">${qedit?"Готово":"Изменить вылазку"}</button>
  <small>Нажимай на квадратик после каждого подхода, дальше включится отдых. ${S.prof&&S.prof.smoke?"Если куришь перед вылазкой, лучше отложи. ":""}Одышка или головокружение: остановись и отдохни.</small></div>
  <button class="p" data-a="finish" ${q.steps.some(s=>s.done>0)?"":"disabled"}>Вернуться с добычей</button><p><button data-a="cancel">Отмена</button></p>`}
- return `<div class="home"><div class="stage"><img class="bg" src="${room().bg}.webp" alt="Уютная пиксельная комната котика">${roomDecor()}${dragon()}${roomChest()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div>${streakPill()}</div>
+ return `<div class="home"><div class="stage"><img class="bg" src="${room().bg}.webp" alt="Уютная пиксельная комната котика">${roomDecor()}${catSprite()}${roomChest()}</div><div class="top"><div class="pill" role="button" tabindex="0" data-a="shop" aria-label="Открыть лавку"><img src="i-coin.webp" alt="Монеты">${Number(S.coins)}</div><div class="pill"><img src="i-star.webp" alt="Опыт">${Math.floor(S.xp/100)+1}<div class="bar" role="img" aria-label="Опыт ${Number(S.xp)}"><i style="width:${S.xp%100}%"></i></div></div>${streakPill()}</div>
  <div class="panel">
  <button class="p big" data-a="start"><img src="i-dumb.webp" alt=""><span>Вылазка<small>${done?"сегодня уже была":"выбери режим"}</small></span></button>
  <button class="big" data-a="rest"><img src="i-rest-mug.webp" alt=""><span>Привал<small>нет сил, один подход</small></span></button>
@@ -2060,9 +2060,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="week"){tab="coach";draft=CHIPS[0][1];talk()}
  else if(a==="clear"){chat=[];S.chat=[];save()}
  else if(a==="body"){dform=false;const w=Number(document.getElementById("w").value),k=Number(document.getElementById("k").value);if(w||k){const i=S.body.findIndex(x=>x.d===day());if(i>=0){S.body[i]={d:day(),w:w||S.body[i].w,k:k||S.body[i].k}}else S.body.push({d:day(),w,k});save()}}});
-(async()=>{let cached=null;try{cached=JSON.parse(localStorage.getItem("dragon"))}catch(e){}
+(async()=>{let cached=null;try{cached=JSON.parse(localStorage.getItem("kotik")||localStorage.getItem("dragon"))}catch(e){}
  if(cached)S={...S,...cached};
- try{const q=JSON.parse(localStorage.getItem("dragon_q"));if(q&&q.d===day()&&q.quest&&Array.isArray(q.quest.steps))quest=q.quest}catch(e){}
+ try{const q=JSON.parse(localStorage.getItem("kotik_q")||localStorage.getItem("dragon_q"));if(q&&q.d===day()&&q.quest&&Array.isArray(q.quest.steps))quest=q.quest}catch(e){}
  try{const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user");
   if(db&&user){const r=db.doc("data/users/"+await user.id()+"/game");const snap=await r.get();if(snap.exists)S={...S,...JSON.parse(JSON.stringify(snap.data()))};ref=r}}
  catch(e){saving="Облако недоступно, прогресс хранится только в этом браузере."}
@@ -2078,7 +2078,7 @@ try{history.replaceState({r:1},"");history.pushState({r:2},"");addEventListener(
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=xexp],[data-a=ximp]");const t=document.getElementById("xfer");if(!b||!t)return;
  if(b.dataset.a==="xexp"){const j=JSON.stringify(S),bad=()=>{t.value=j;t.focus();t.select();toast("Выделил текст в поле ниже, скопируй его")};try{navigator.clipboard.writeText(j).then(()=>toast("Прогресс скопирован. Вставь его на новом телефоне"),bad)}catch(_){bad()}}
- else{try{const o=JSON.parse(t.value);if(!o||typeof o!=="object"||!o.lv)throw 0;localStorage.setItem("dragon",JSON.stringify(o));location.reload()}catch(_){t.value="";t.placeholder="Не похоже на данные. Скопируй заново."}}});
+ else{try{const o=JSON.parse(t.value);if(!o||typeof o!=="object"||!o.lv)throw 0;localStorage.setItem("kotik",JSON.stringify(o));location.reload()}catch(_){t.value="";t.placeholder="Не похоже на данные. Скопируй заново."}}});
 </script>
 </body>
 </html>
