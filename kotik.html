@@ -1369,7 +1369,7 @@ const TO=240;function centerMap(){const m=document.getElementById("tmap");if(!m)
  let x=(640+TO)*s-m.clientWidth/2,y=(640+TO)*s-m.clientHeight/2;if(tsel&&ND[tsel]){const p=npos(ND[tsel]);x=(p[0]+TO)*s-m.clientWidth/2;y=(p[1]+TO)*s-m.clientHeight/2}m.scrollLeft=x;m.scrollTop=y}
 
 function md(t){return esc(t).replace(/^#{1,6}\s*(.+)$/gm,"<b>$1</b>").replace(/\*\*(.+?)\*\*|__(.+?)__/g,(_,a,b)=>"<b>"+(a||b)+"</b>").replace(/^(\s*)[-*•]\s+/gm,"$1• ").replace(/(^|[^\w*])\*(?!\s)([^*\n]+?)\*(?!\w)/g,"$1$2").replace(/`([^`\n]+)`/g,"$1").replace(/^-{3,}$/gm,"")}
-const SHL=false,SHC=[118,100,122];function placeStage(){const st=document.querySelector(".home .stage"),p=document.querySelector(".home .panel");if(!st||!p)return;const h=st.offsetWidth*1672/941;st.style.top=Math.round(p.offsetTop-h*.69)+"px"}
+const SHL=false,SHC=[118,100,122];function placeStage(){const st=document.querySelector(".home .stage"),p=document.querySelector(".home .panel");if(!st||!p)return;const h=st.offsetWidth*1672/941;st.style.top=Math.round(p.offsetTop-h*.725)+"px"}
 addEventListener("resize",()=>{if(tab==="home"){placeStage();catShadow()}});
 function catShadow(){const st=document.querySelector(".stage"),cat=st&&st.querySelector("img.cat");if(!st||!cat)return;
  const go=()=>{const old=st.querySelector("canvas.csh");if(old)old.remove();
