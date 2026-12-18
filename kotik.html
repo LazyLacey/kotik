@@ -1204,6 +1204,47 @@ nav button,nav button.on{height:42px!important}
 .q1e{right:-26px!important;bottom:1px!important;width:22px!important}
 .q1l span:first-child{transform:translateX(-50%)}.q1l .end{right:-26px!important}
 .q1c{bottom:9px!important}
+
+.w4b .wch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}.w4b .wch.one{grid-template-columns:repeat(4,1fr)}
+.w4b .wch button{height:36px;min-height:0;background:#f3cf9c!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:inset 0 0 0 2px #d39a5e!important;color:#3b2116!important;font:8px PS,monospace!important;padding:0 4px!important}
+.w4b .wch button.on{background:#fde39a!important;box-shadow:inset 0 0 0 3px #e0a020,inset 0 0 0 5px #fff3c0!important}
+.w4b .w4t{margin-top:8px}
+.w4b .w4o{display:block;margin:2px 0 6px}.w4b .w4o small{display:block;font-size:8px;color:#5a3a2a!important;text-shadow:none!important;margin:0 0 4px}
+.wdots{gap:3px!important}.wdots i{width:12px!important;height:12px!important}
+
+.w4b .wq .row.two{display:grid;grid-template-columns:1fr 1fr}
+
+.wiz{min-height:var(--H,100dvh)!important;padding-bottom:0!important;overflow:hidden}
+.w4{min-height:calc(var(--H,100dvh) - 18px)!important}
+.w4b{min-height:430px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:0!important}
+.w4b .w4q{font-size:10px!important;color:#3b2116;margin:16px 0 6px!important;line-height:1.6}
+.w4b>.w4q:first-of-type{margin-top:4px!important}
+.w4b .wopt{height:36px!important;font-size:8px!important}.w4b .wopt img{width:20px!important;height:20px!important}
+.w4b .wch button.ex{grid-column:1/-1;box-shadow:inset 0 0 0 2px #d39a5e!important;outline:2px dashed #b8865a;outline-offset:-5px}
+.w4b .wch button.ex.on{outline-color:#e0a020}
+.w4b .wq small{font-size:9px!important;margin:12px 0 6px!important}
+.wskp{text-align:center;margin:10px 0 6px}
+.w4b .gr.wgold b,.w4b .gr.wgold span{color:#a06a00}.w4b .gr.wgold{background:#fde39a;box-shadow:inset 0 0 0 2px #e0a020;padding:6px;margin-top:4px}
+.wiz .wback{background:#5c3530!important;box-shadow:inset 0 0 0 2px #3a1a12!important;border:0!important;border-image:none!important;border-radius:0!important}
+.w4b .pgrid+.wsex{margin-top:10px}
+
+main:has(>.wiz){padding-bottom:0!important}
+.wiz{margin-bottom:0!important;min-height:var(--H,100dvh)!important;height:auto;box-sizing:border-box}
+.w4{min-height:calc(var(--H,100dvh) - 50px)!important;box-sizing:border-box}
+.w4b{margin-bottom:0!important}
+.w4b .wopt{height:auto!important;min-height:36px;padding:6px 8px!important;line-height:1.5}
+
+.w4b{min-height:0;justify-content:flex-start}
+
+.w4b .wch button,.w4b .wq .row button,.w4b .wsex button,.w4b .wopt{background:none!important;box-shadow:none!important;outline:0!important;border-style:solid!important;border-width:10.5px 11px 10px!important;border-image:url(b-input-dim.png) 21 22 20 22 fill/10.5px 11px 10px 11px stretch!important;padding:0 2px!important;min-height:40px!important;height:auto!important}
+.w4b .wch button.on,.w4b .wq .row button.on,.w4b .wsex button.on,.w4b .wopt.on{border-width:9px 14px 10.5px 18px!important;border-image:url(bt-gold.png) 18 28 21 36 fill/9px 14px 10.5px 18px stretch!important;color:#6a3410!important}
+.w4b .wch button.ex{border-image-source:url(b-input-dim.png)!important}.w4b .wch button.ex.on{border-image-source:url(bt-gold.png)!important}
+.w4b .wopt{padding:0 6px!important}
+.w4b .wch,.w4b .wq .row{gap:4px!important}
+
+.w4b .wch button:not(.on),.w4b .wq .row button:not(.on),.w4b .wsex button:not(.on),.w4b .wopt:not(.on){border-image-source:url(b-input.png)!important}
+
+.w4b .wch button.on,.w4b .wq .row button.on,.w4b .wsex button.on,.w4b .wopt.on,.w4b .wchk.on{background:none!important;box-shadow:none!important;outline:0!important}
 </style>
 </head>
 <body>
@@ -1548,11 +1589,14 @@ function applyProf(){const p=S.prof;if(!p)return;const n=norms(p),w=Number(p.w)|
  G2=Number(p.g)||w;G1=Number(p.g1)||Math.max(G2,Math.round(w-Math.max(2,(w-G2)/2)));
  TIX[2][1]=p.rw1||"Своя награда";TIX[2][2]=p.rw1?"Покупаешь себе.":"Впиши в профиле, что хочешь.";TIX[3][1]=p.rw2||"Ещё награда";TIX[3][2]=p.rw2?"Только для себя.":"Впиши в профиле, что хочешь."}
 let wiz=null;
-const TEST=[["push","Отжимания подряд",["0","1–5","6–15","15+"],[0,2,3,4]],["split","Шпагат",["нет","почти","да"],[0,2,4]],["bal","Стоишь на одной ноге 30 сек",["нет","да"],[0,1]],["legs","Присед на одной ноге до стула",["нет","да"],[0,4]]];
-function onb(){const st=wiz.st,p=wiz.p,dots=`<div class="wdots">${[0,1,2,3,4].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div>`,
+const TEST=[["push","Сколько раз отожмёшься подряд?",["0","1–5","6–15","15+"],[0,2,3,4]],["pull","Сколько провисишь на турнике?",["не пробую","до 10 с","10–30 с","подтягиваюсь"],[0,1,3,5]],["core","Сколько простоишь в планке?",["до 20 с","20–60 с","1 мин+"],[0,2,4]],["legs","Присядешь на одной ноге на стул?",["нет","с опорой","да"],[0,2,4]]];
+const TEST2=[["split","Как со шпагатом?",["нет","почти","да"],[0,2,4]],["bend","Достанешь руками до пола?",["не достаю","пальцами","ладонями"],[0,1,2]],["bal","Простоишь на одной ноге 30 секунд?",["нет","да"],[0,2]],["end","Третий этаж пешком, как?",["задыхаюсь","нормально","легко"],[0,1,3]]];
+const WGOAL=[["lose","Похудеть"],["str","Сила"],["flex","Гибкость"],["move","Просто двигаться"]],WLIKE=[["dance","Танцы"],["skate","Ролики"],["run","Бег"],["yoga","Йога"]],
+ WLIM=[["knee","Колени"],["back","Спина"],["wrist","Запястья"],["inj","Недавняя травма"]],WFOOD=[["meat","Мясо"],["fish","Рыба"],["milk","Молочное"],["gluten","Глютен"]];
+function onb(){if(wiz.p.wk==null)wiz.p.wk="3";if(wiz.p.min==null)wiz.p.min="20";const st=wiz.st,p=wiz.p,dots=`<div class="wdots">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div>`,
  back=st>0||wiz.edit?`<button class="wback" data-a="wback" aria-label="Назад"><img src="m-back.webp" alt=""></button>`:"",
  v=k=>p[k]==null?"":esc(String(p[k])),err=wiz.err?`<p class="werr">${esc(wiz.err)}</p>`:"",
- next=(t="Дальше")=>`${err}<button class="p" data-a="wnext">${t}</button>`;
+ next=(t="Дальше")=>`${err}<button class="p" data-a="wnext">${t}</button>`,arr=k=>Array.isArray(p[k])?p[k]:[],chips=(k,L)=>`<div class="wch">${L.map(([x,t])=>`<button class="${arr(k).includes(x)?"on":""} ${x==="ok"||x==="all"?"ex":""}" data-a="wtog" data-v="${k}:${x}" aria-pressed="${arr(k).includes(x)}">${t}</button>`).join("")}</div>`,one=(k,L)=>`<div class="wch one" style="grid-template-columns:repeat(${L.length},1fr)">${L.map(([x,t])=>`<button class="${String(p[k]??"")===x?"on":""}" data-a="wset" data-v="${k}:${x}">${t}</button>`).join("")}</div>`;
  let body="";
  if(st===0){const F=`<label class="pf"><small>Как тебя зовут</small><input data-p="name" value="${v("name")}" maxlength="30"></label><label class="pf"><small>Имя котика</small><input data-p="cat" value="${v("cat")}" maxlength="20" placeholder="Рыжик"></label>${next()}`,C=`<div class="wcat"><i class="wsh"></i><img src="cat-wave.webp" alt="Котик машет лапой"></div>`;
   if(WV===4)body=`<div class="w4"><div class="w4c"><i class="wsh"></i><img src="cat-wave.webp" alt="Котик машет лапой"></div><section class="dpage w4b"><span class="w4n">Котик</span><p class="w4t">Привет! Давай знакомиться. Как тебя зовут?</p><input class="w4i" data-p="name" value="${v("name")}" maxlength="30" aria-label="Как тебя зовут" placeholder="твоё имя"><p class="w4t">А меня как назовёшь?</p><input class="w4i" data-p="cat" value="${v("cat")}" maxlength="20" aria-label="Имя котика" placeholder="Рыжик">${next()}</section></div>`;else
@@ -1560,23 +1604,26 @@ function onb(){const st=wiz.st,p=wiz.p,dots=`<div class="wdots">${[0,1,2,3,4].ma
   :WV===2?`<div class="w0b"><p class="wbub">Привет! Давай знакомиться</p>${C}</div><div class="w0f">${F}</div>`
   :`<div class="w0c"><div class="w0s"><p class="wbub">Привет! Давай знакомиться</p>${C}</div><section class="dpage w0p">${F}</section></div>`}
  else if(st===1){const num=(k,t)=>`<div class="wnum"><small>${t}</small><div class="wnr"><button data-a="wstep" data-v="${k}:-1" aria-label="Меньше">-</button><input data-p="${k}" type="number" inputmode="decimal" value="${v(k)}" aria-label="${t}"><button data-a="wstep" data-v="${k}:1" aria-label="Больше">+</button></div></div>`;
-  body=wdlg("Расскажи немного о себе.",`<div class="pgrid">${num("a","Возраст")}${num("h","Рост, см")}${num("w","Вес, кг")}${num("g","Цель, кг")}</div>
+  body=wdlg("Расскажи немного о себе.",`<div class="pgrid">${num("a","Возраст")}${num("h","Рост, см")}${num("w","Вес, кг")}${num("g","Хочу весить")}</div>
   <p class="row wsex"><button data-a="wset" data-v="sex:f" class="${p.sex!=="m"?"on":""}">♀ Жен</button><button data-a="wset" data-v="sex:m" class="${p.sex==="m"?"on":""}">♂ Муж</button></p>${next()}`,"cat-sew")}
- else if(st===2)body=wdlg("Как проходит твой день?",`${Object.entries(ACT).map(([k,[t,i]])=>`<button class="wopt ${p.act===k?"on":""}" data-a="wset" data-v="act:${k}"><img src="${i}.webp" alt=""><span>${t}</span></button>`).join("")}
- <p class="w4t">А что есть дома?</p><div class="wgear">${[["db","Гантели","i-dumb"],["band","Резинки","g-band"],["none","Ничего","g-none"]].map(([k,t,i])=>`<button class="wchk ${(k==="none"?!p.db&&!p.band&&p.none:p[k])?"on":""}" data-a="wgear" data-v="${k}"><img src="${i}.webp" alt=""><span>${t}</span><b>${(k==="none"?!p.db&&!p.band&&p.none:p[k])?'<img src="m-check.webp" alt="да">':""}</b></button>`).join("")}</div>${next()}`,"cat-lazy");
- else if(st===3)body=wdlg("Быстрая проверка: что уже получается?",`${TEST.map(([k,t,o],qi)=>`<div class="wq"><small>${qi+1}. ${t}</small><div class="row">${o.map((x,i)=>`<button class="${(p.test||{})[k]===i?"on":""}" data-a="wtest" data-v="${k}:${i}">${x}</button>`).join("")}</div></div>`).join("")}
- ${next()}<p style="text-align:center;margin:4px 0 0"><button class="link" data-a="wskip">Пропустить</button></p>`,"cat-coach");
- else{const n=norms(p),lv=testLv(p),cnt=Object.values(lv).reduce((a,b)=>a+b,0);
-  body=wdlg("Готово! Вот что я посчитал.",`<div class="gr"><img src="m-fire.webp" alt=""><span>Калории в день</span><b>${n.kcal}</b></div><div class="gr"><img src="m-muscle.webp" alt=""><span>Белок в день</span><b>${n.prot} г</b></div><div class="gr"><img src="i-trophy.webp" alt=""><span>Открыто трюков</span><b>${cnt}</b></div><p class="xfp" style="margin-top:8px">Поменять можно в Дневнике, на вкладке с шестерёнкой.</p>${next(wiz.edit?"Сохранить":"Начать")}`,"cat-joy")}
+ else if(st===2)body=wdlg("Что для тебя главное? Можно выбрать несколько.",chips("goals",WGOAL)+`<p class="w4t w4q">Что нравится?</p>`+chips("likes",WLIKE)+`<p class="w4t w4q">Сколько вылазок в неделю?</p>`+one("wk",[["2","2"],["3","3"],["4","4"],["5","5"]])+next(),"cat-crown");
+ else if(st===3)body=wdlg("Как проходит твой день?",`${Object.entries(ACT).map(([k,[t,i]])=>`<button class="wopt ${p.act===k?"on":""}" data-a="wset" data-v="act:${k}"><img src="${i}.webp" alt=""><span>${t}</span></button>`).join("")}
+ <p class="w4t w4q">Сколько минут на одну вылазку?</p>${one("min",[["10","10"],["20","20"],["30","30+"]])}<p class="w4t w4q">А что есть дома?</p>${chips("gear",[["db","Гантели"],["band","Резинки"],["bar","Турник"],["mat","Коврик"]])}${next()}`,"cat-lazy");
+ else if(st===4)body=wdlg("Есть что-то, что нужно беречь?",chips("lim",[...WLIM,["ok","Всё ок"]])+`<p class="w4t w4q">Чего не ешь?</p>`+chips("noeat",[...WFOOD,["all","Ем всё"]])+`<label class="pf w4o"><small>Другое</small><input class="w4i" data-p="noeat2" value="${v("noeat2")}" maxlength="60" placeholder="например, грибы"></label>`+next(),"cat-eat");
+ else if(st===5||st===6){const T=st===5?TEST:TEST2;body=wdlg(st===5?"Давай проверим, что уже получается.":"Ещё чуть-чуть: гибкость и выносливость.",`${T.map(([k,t,o],qi)=>`<div class="wq"><small>${t}</small><div class="row ${o.some(x=>x.length>8)&&o.length>3?"two":""}">${o.map((x,i)=>`<button class="${(p.test||{})[k]===i?"on":""}" data-a="wtest" data-v="${k}:${i}">${x}</button>`).join("")}</div></div>`).join("")}
+ ${next()}<p class="wskp"><button class="link" data-a="wskip">Проверю потом</button></p>`,st===5?"cat-coach":"cat-stretch")}
+ else{const n=norms(p),cnt=Object.values(testLv(p)).reduce((a,b)=>a+b,0);
+  body=wdlg("Готово! Вот что я посчитал.",`<div class="gr"><img src="m-fire.webp" alt=""><span>Калории в день</span><b>${n.kcal}</b></div><div class="gr"><img src="m-muscle.webp" alt=""><span>Белок в день</span><b>${n.prot} г</b></div><div class="gr"><img src="di-dumb.webp" alt=""><span>Вылазок в неделю</span><b>${p.wk||3}</b></div><div class="gr wgold"><img src="i-trophy.webp" alt=""><span>Открыто трюков</span><b>${cnt}</b></div><p class="xfp" style="margin-top:8px">Поменять можно в Дневнике, на вкладке с шестерёнкой.</p>${next(wiz.edit?"Сохранить":"Пойдём!")}`,"cat-joy")}
  return `<div class="wiz">${back}${dots}${body}</div>`}
-function wdlg(line,content,cat){return `<div class="w4"><div class="w4c w4s"><i class="wsh"></i><img src="${cat}.webp" alt="Котик"></div><section class="dpage w4b"><span class="w4n">Котик</span><p class="w4t">${line}</p>${content}</section></div>`}
-function testLv(p){const t=p.test||{},o={push:S.lv.push,pull:S.lv.pull,legs:S.lv.legs,split:S.lv.split};if(!p.test)return o;
- TEST.forEach(([k,,, m])=>{if(o[k]!=null&&t[k]!=null)o[k]=Math.max(o[k],m[t[k]])});return o}
+function wdlg(line,content,cat){return `<div class="w4"><div class="w4c w4s"><i class="wsh"></i><img src="${cat}.webp" alt="Котик"></div><section class="dpage w4b"><span class="w4n">${esc((wiz&&wiz.p&&wiz.p.cat)||"Котик")}</span><p class="w4t w4q">${line}</p>${content}</section></div>`}
+function testLv(p){const t=p.test||{},o={push:S.lv.push,pull:S.lv.pull,legs:S.lv.legs,split:S.lv.split,core:0,bal:0,end:0};if(!p.test)return {push:o.push,pull:o.pull,legs:o.legs,split:o.split};
+ [...TEST,...TEST2].forEach(([k,,,m])=>{const g=k==="bend"?"split":k;if(t[k]!=null)o[g]=Math.max(o[g]||0,m[t[k]])});return o}
+function unlockBr(b,n){if(!n)return;const d=tdone();NODES.filter(r=>r[1]===b&&r[4]==="ex").sort((x,y)=>x[2]-y[2]||Math.abs(x[3])-Math.abs(y[3])).slice(0,n).forEach(r=>{d[r[0]]=d[r[0]]||1})}
 function profCard(){const p=S.prof||{};return `<div class="card"><h2>Профиль</h2><p>${esc(p.name||"")}${p.cat?" и котик "+esc(p.cat):""}</p><p><small>${p.a||"?"} лет, ${p.h||"?"} см, ${p.w||"?"} кг → ${p.g||"?"} кг · ${(ACT[p.act]||ACT.sit)[0].toLowerCase()}</small></p><p><small>Нормы: ${KCAL} ккал, ${PROT} г белка</small></p><button data-a="wedit">Изменить анкету</button></div>`}
 function wizOk(){const p=wiz.p,n=k=>{const x=parseFloat(String(p[k]??"").replace(",","."));return isFinite(x)?x:null};
  if(wiz.st===0&&!String(p.name||"").trim())return "Напиши, как тебя зовут.";
  if(wiz.st===1){const a=n("a"),h=n("h"),w=n("w"),g=n("g");if(!(a>=12&&a<100))return "Возраст числом, от 12.";if(!(h>120&&h<230))return "Рост в сантиметрах.";if(!(w>30&&w<250))return "Вес в килограммах.";if(!(g>30&&g<250))return "Цель в килограммах.";["a","h","w","g"].forEach(k=>p[k]=n(k))}
- if(wiz.st===2&&!p.act)return "Выбери, как проходит твой день.";return ""}
+ if(wiz.st===3&&!p.act)return "Выбери, как проходит твой день.";return ""}
 document.addEventListener("keydown",e=>{if(e.target.id==="q"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();talk()}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.p;if(k&&wiz){wiz.p[k]=e.target.value;if(wiz.err){wiz.err="";const x=document.querySelector(".werr");if(x)x.remove()}}});
 
@@ -1698,13 +1745,17 @@ function diary(){let top="",rest="";
  else if(dtab==="run"){top=dpage(jRunTop());rest=dsec("Все записи","di-dumb",jRunRows())}
  else if(dtab==="body"){top=dpage(`<h4 class="dpt">Замеры</h4>`+questTrack()+bodyForm());rest=dsec("История","di-chart",jBodyRows())}
  else{const p=S.prof||{},row=(ic,l,v)=>`<div class="gr"><img src="${ic}.webp" alt=""><span>${l}</span><b>${v}</b></div>`;
-  top=dpage(`<h4 class="dpt">${esc(p.name||"Я")}${p.cat?" и котик "+esc(p.cat):""}</h4>`+row("di-me","Возраст",(p.a||"?")+" лет")+row("di-chart","Рост",(p.h||"?")+" см")+row("di-scale","Вес и цель",`${p.w||"?"} / ${p.g||"?"} кг`)+row("di-dumb","День",(ACT[p.act]||ACT.sit)[0].toLowerCase())+row("m-fire","Норма",`${KCAL} ккал`)+row("m-muscle","Белок",`${PROT} г`)+`<button class="dbtn soft" data-a="wedit"><img src="di-me.webp" alt="">Изменить анкету</button>`);
+  top=dpage(`<h4 class="dpt">${esc(p.name||"Я")}${p.cat?" и котик "+esc(p.cat):""}</h4>`+row("di-me","Возраст",(p.a||"?")+" лет")+row("di-chart","Рост",(p.h||"?")+" см")+row("di-scale","Вес и цель",`${p.w||"?"} / ${p.g||"?"} кг`)+row("di-dumb","День",(ACT[p.act]||ACT.sit)[0].toLowerCase())+row("di-cal","Вылазок в неделю",`${p.wk||3} по ${p.min==="30"?"30+":p.min||20} мин`)+row("m-fire","Норма",`${KCAL} ккал`)+row("m-muscle","Белок",`${PROT} г`)+`<button class="dbtn soft" data-a="wedit"><img src="di-me.webp" alt="">Изменить анкету</button>`);
   rest=dsec("Перенос на другой телефон","di-book",`<div class="xst"><b>1</b><p>На старом телефоне нажми кнопку. Весь прогресс скопируется, как текст.</p></div><button class="dbtn soft" data-a="xexp">Скопировать прогресс</button><div class="xst"><b>2</b><p>На новом телефоне вставь этот текст сюда и нажми «Загрузить».</p></div><textarea id="xfer" class="xft" rows="3" placeholder="вставь скопированный текст"></textarea><button class="dbtn soft" data-a="ximp">Загрузить прогресс</button><p class="xfn">Загрузка заменит всё, что сейчас есть в приложении.</p>`)+(window.logCard?window.logCard():"")}
  return `<div class="dscene dk"><div class="dtabs">${DTABS.map(([k,ic,n])=>`<button class="dtb ${dtab===k?"on":""}" data-a="dtab" data-v="${k}" aria-label="${n}" aria-pressed="${dtab===k}"><img src="${ic}.webp" alt=""></button>`).join("")}</div>${top}${rest}</div>`}
 let sample=null,chat=[],busy=false,draft="";
 const CHIPS=[["Разбор недели","Сделай разбор моей недели: что получилось, что улучшить, один шаг на завтра."],["Что сегодня?","Что мне сделать сегодня, учитывая мои уровни и то, что я ела?"],["Нет сил","У меня нет сил. Что самое маленькое можно сделать сегодня?"],["Что приготовить?",""]];
-function profText(){const p=S.prof||{},g=[p.db&&"гантели",p.band&&"резинки"].filter(Boolean).join(" и ")||"без инвентаря";
- return "Пользователь: "+(p.name?p.name+", ":"")+(p.sex==="m"?"мужчина":"женщина")+(p.a?" "+p.a+" лет":"")+(p.h?", рост "+p.h+" см":"")+(p.smoke?", курит":"")+(ACT[p.act]?", образ жизни: "+ACT[p.act][0].toLowerCase():"")+", дома: "+g+"."+(p.note?" О себе: "+p.note+".":"")+" Цель: первый этап "+G1+" кг, потом "+G2+" кг. Скорость похудения 0,25–0,5 кг в неделю, ориентир "+KCAL+" ккал, "+PROT+" г белка, жиры до ~"+FAT+" г, углеводы около "+CARB+" г, клетчатка от "+FIB+" г, это не жёсткие рамки."}
+function profExtra(p){const lab=(L,a)=>(Array.isArray(a)?a:[]).map(x=>(L.find(y=>y[0]===x)||[])[1]).filter(Boolean).join(", ").toLowerCase(),out=[];
+ if(lab(WGOAL,p.goals))out.push("Главное: "+lab(WGOAL,p.goals));out.push("Вылазок в неделю: "+(p.wk||3)+", по "+(p.min==="30"?"30+":p.min||20)+" минут");
+ if(lab(WLIKE,p.likes))out.push("Нравится: "+lab(WLIKE,p.likes));if(lab(WLIM,p.lim))out.push("Беречь: "+lab(WLIM,p.lim)+", не давай упражнений, которые туда нагружают");
+ const ne=[lab(WFOOD,p.noeat),p.noeat2].filter(Boolean).join(", ");if(ne)out.push("Не ест: "+ne+", учитывай в рецептах и покупках");return " "+out.join(". ")+"."}
+function profText(){const p=S.prof||{},g=[p.db&&"гантели",p.band&&"резинки",p.bar&&"турник",p.mat&&"коврик"].filter(Boolean).join(" и ")||"без инвентаря";
+ return "Пользователь: "+(p.name?p.name+", ":"")+(p.sex==="m"?"мужчина":"женщина")+(p.a?" "+p.a+" лет":"")+(p.h?", рост "+p.h+" см":"")+(p.smoke?", курит":"")+(ACT[p.act]?", образ жизни: "+ACT[p.act][0].toLowerCase():"")+", дома: "+g+"."+(p.note?" О себе: "+p.note+".":"")+profExtra(p)+" Цель: первый этап "+G1+" кг, потом "+G2+" кг. Скорость похудения 0,25–0,5 кг в неделю, ориентир "+KCAL+" ккал, "+PROT+" г белка, жиры до ~"+FAT+" г, углеводы около "+CARB+" г, клетчатка от "+FIB+" г, это не жёсткие рамки."}
 function coachRules(){const nl=(chat.filter(m=>m.role==="user").slice(-2).map(m=>m.content).join(" ")).toLowerCase();
  const ex=Object.keys(BR).filter(k=>k!=="hab").map(k=>BR[k][0]+": "+NODES.filter(r=>r[1]===k&&r[4]==="ex").map(r=>ND[r[0]]).filter(n=>nstate(n)!=="lock").map(n=>n.n).join(", ")).join("; ")+"; разминка: "+POOL.warm.map(x=>x[0]).join(", ")+"; попа: "+POOL.glute.map(x=>x[0]).join(", ")+"; растяжка: "+POOL.stretch.map(x=>x[0]).join(", ");
  const prods=PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])||(/хлебник/.test(nl)&&x[0][0]==="h")||(/буханк/.test(nl)&&x[0][0]==="k")).map(x=>x[1]).join("; ");
@@ -2047,16 +2098,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  if(a!=="up"&&a!=="down")flash=null;
  if(a==="tab"){if(tab===v&&v==="diary"){dsub=null;dtab="me"}meal=null;tab=v;render()}
  else if(a==="wnext"){wiz.err=wizOk();if(wiz.err){render();return}
-  if(wiz.st<4){wiz.st++;render();scrollTo(0,0);return}
-  const p={...wiz.p};["db","band","none"].forEach(k=>p[k]=!!p[k]);const first=!S.prof;if(p.test){Object.assign(S.lv,testLv(p));syncLv()}
+  if(wiz.st<7){wiz.st++;render();scrollTo(0,0);return}
+  const p={...wiz.p};const gr=Array.isArray(p.gear)?p.gear:[];["db","band","bar","mat"].forEach(k=>p[k]=gr.includes(k));p.none=!gr.length;const first=!S.prof;if(p.test){const L=testLv(p);Object.assign(S.lv,{push:L.push,pull:L.pull,legs:L.legs,split:L.split});syncLv();["core","bal","end"].forEach(b=>unlockBr(b,L[b]||0))}
   delete p.err;S.prof=p;applyProf();if(first&&!S.body.some(x=>x.k>0))S.body.push({d:day(),k:p.w});wiz=null;tab="home";save();render();scrollTo(0,0)}
  else if(a==="wback"){if(wiz.st>0)wiz.st--;else if(wiz.edit){wiz=null;tab="diary"}wiz&&(wiz.err="");render()}
  else if(a==="wset"){const[k,x]=v.split(":");wiz.p[k]=x;wiz.err="";render()}
  else if(a==="wstep"){const[k,d]=v.split(":"),def={a:28,h:165,w:60,g:55},x=parseFloat(String(wiz.p[k]??"").replace(",","."));wiz.p[k]=Math.round(((isFinite(x)?x:def[k])+Number(d))*10)/10;render()}
+ else if(a==="wtog"){const[k,x]=v.split(":"),excl={lim:"ok",noeat:"all"}[k];let L=Array.isArray(wiz.p[k])?[...wiz.p[k]]:[];if(L.includes(x))L=L.filter(y=>y!==x);else{L.push(x);if(excl)L=x===excl?[excl]:L.filter(y=>y!==excl)}wiz.p[k]=L;wiz.err="";render()}
  else if(a==="wgear"){if(v==="none"){wiz.p.none=true;wiz.p.db=false;wiz.p.band=false}else{wiz.p[v]=!wiz.p[v];wiz.p.none=false}render()}
  else if(a==="wtest"){const[k,i]=v.split(":");wiz.p.test={...(wiz.p.test||{}),[k]:Number(i)};render()}
- else if(a==="wskip"){wiz.p.test=null;wiz.st=4;render();scrollTo(0,0)}
- else if(a==="wedit"){wiz={st:0,p:{...S.prof},edit:true};render();scrollTo(0,0)}
+ else if(a==="wskip"){wiz.p.test=null;wiz.st=7;render();scrollTo(0,0)}
+ else if(a==="wedit"){const q={...S.prof};if(!q.gear)q.gear=["db","band","bar","mat"].filter(k=>q[k]);if(q.wk==null)q.wk="3";if(q.min==null)q.min="20";wiz={st:0,p:q,edit:true};render();scrollTo(0,0)}
  else if(a==="start"){pick=true;render();scrollTo(0,0)}
  else if(a==="go"){const q=build(v);quest={die:1+Math.floor(Math.random()*6),name:q.name,steps:q.steps};pick=false;rest=null;saveQ();render();scrollTo(0,0)}
  else if(a==="set"){const x=quest.steps[v];if(x.done>=x.sets){x.done=0;rest=null}else{x.done++;rest=x.done<x.sets&&x.rest?Date.now()+x.rest*1000:null}saveQ();render()}
