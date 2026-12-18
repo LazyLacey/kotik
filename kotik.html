@@ -1115,6 +1115,34 @@ img.fwp{opacity:.3}
 .w4 .w4c,.w4 .w4s{width:38%!important;margin:0 0 -14px 56%!important}
 
 .w4 .w4s:has(img[src="cat-sew.webp"]){width:44%!important;margin-left:52%!important}
+
+nav button img,nav button.on img{height:32px!important;max-width:40px!important}
+nav button img[src="nav-tree.webp"]{height:36px!important;max-width:44px!important}
+
+:root{--bg:#2b1418}
+.home{background:#2b1418}
+.stage::before{content:"";position:absolute;left:0;right:0;top:-1px;height:90px;background:linear-gradient(#2b1418,rgba(43,20,24,0));z-index:1;pointer-events:none}
+
+.home .top{position:relative;z-index:3}
+
+nav{background:#3a1f26!important;border:0!important;border-image:none!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:4px!important}
+nav::before,nav .nsel{display:none!important}
+nav button,nav button.on{height:52px!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
+nav button.on{background:#5c3530!important;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))!important}
+nav button img{transform:none!important}
+nav button:not(.on) img{filter:grayscale(.35) brightness(.8)!important}
+:root{--bg:#3a1f26}.home{background:#3a1f26}
+.stage::before{background:linear-gradient(#3a1f26,rgba(58,31,38,0))!important}
+
+nav button img{width:auto!important;height:30px!important;max-width:38px!important;filter:none!important;opacity:1!important}
+nav button img[src^="navm-tree"],nav button img[src^="navc-tree"]{height:30px!important}
+nav button .nic{display:none}
+body.navB nav button:not(.on) .nim{display:none}body.navB nav button:not(.on) .nic{display:block;opacity:.55}
+body.navA nav button:not(.on) .nim{filter:brightness(.75) saturate(.8)!important}
+
+nav button:not(.on) .nim{display:none!important}nav button:not(.on) .nic{display:block!important;opacity:.55}
+nav{padding:3px 6px calc(3px + env(safe-area-inset-bottom))!important}
+nav button,nav button.on{height:42px!important}
 </style>
 </head>
 <body>
@@ -1341,7 +1369,9 @@ const TO=240;function centerMap(){const m=document.getElementById("tmap");if(!m)
  let x=(640+TO)*s-m.clientWidth/2,y=(640+TO)*s-m.clientHeight/2;if(tsel&&ND[tsel]){const p=npos(ND[tsel]);x=(p[0]+TO)*s-m.clientWidth/2;y=(p[1]+TO)*s-m.clientHeight/2}m.scrollLeft=x;m.scrollTop=y}
 
 function md(t){return esc(t).replace(/^#{1,6}\s*(.+)$/gm,"<b>$1</b>").replace(/\*\*(.+?)\*\*|__(.+?)__/g,(_,a,b)=>"<b>"+(a||b)+"</b>").replace(/^(\s*)[-*•]\s+/gm,"$1• ").replace(/(^|[^\w*])\*(?!\s)([^*\n]+?)\*(?!\w)/g,"$1$2").replace(/`([^`\n]+)`/g,"$1").replace(/^-{3,}$/gm,"")}
-const SHL=false,SHC=[118,100,122];function catShadow(){const st=document.querySelector(".stage"),cat=st&&st.querySelector("img.cat");if(!st||!cat)return;
+const SHL=false,SHC=[118,100,122];function placeStage(){const st=document.querySelector(".home .stage"),p=document.querySelector(".home .panel");if(!st||!p)return;const h=st.offsetWidth*1672/941;st.style.top=Math.round(p.offsetTop-h*.69)+"px"}
+addEventListener("resize",()=>{if(tab==="home"){placeStage();catShadow()}});
+function catShadow(){const st=document.querySelector(".stage"),cat=st&&st.querySelector("img.cat");if(!st||!cat)return;
  const go=()=>{const old=st.querySelector("canvas.csh");if(old)old.remove();
   const R=st.getBoundingClientRect(),C=cat.getBoundingClientRect(),bg=st.querySelector("img.bg");if(!R.width||!C.width)return;
   const G=Math.max(2,Math.round(R.width/bg.naturalWidth*6)),W=Math.ceil(R.width/G),H=Math.ceil(R.height/G);
@@ -1941,7 +1971,7 @@ let _qf=false;function render(){_qf=document.activeElement&&document.activeEleme
  if(wiz){document.getElementById("nav").hidden=true;$.className="";$.innerHTML=onb();return}
  const _m=document.getElementById("tmap"),_sl=_m&&_m.scrollLeft,_st=_m&&_m.scrollTop;
  $.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
- document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k||(k==="home"&&tab==="bowl")?"on":""}" aria-label="${n}"><img src="nav-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""></button>`).join("")+'<i class="nsel" aria-hidden="true"></i>';navSel();{const nv=document.getElementById("nav");if(nv&&nv.offsetHeight)document.documentElement.style.setProperty("--N",nv.offsetHeight+"px")}if(tab==="coach"){const c=document.getElementById("cmsgs");if(c)c.scrollTop=c.scrollHeight;if(_qf){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}if(tab==="home"&&!meal&&!quest&&!pick&&!wiz)catShadow();if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
+ document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k||(k==="home"&&tab==="bowl")?"on":""}" aria-label="${n}"><img class="nim" src="navm-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""><img class="nic" src="navc-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""></button>`).join("")+'<i class="nsel" aria-hidden="true"></i>';navSel();{const nv=document.getElementById("nav");if(nv&&nv.offsetHeight)document.documentElement.style.setProperty("--N",nv.offsetHeight+"px")}if(tab==="coach"){const c=document.getElementById("cmsgs");if(c)c.scrollTop=c.scrollHeight;if(_qf){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}if(tab==="home"&&!meal&&!quest&&!pick&&!wiz){placeStage();catShadow()}if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
 function reward(xp,r){S.xp+=xp;S.coins+=Math.round(xp*(1+.05*perks()));S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(!["up","buy","buyt","use","delbody","delmeal","tdo"].includes(a))ask=null;
