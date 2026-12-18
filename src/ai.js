@@ -56,9 +56,15 @@
   window.logCard = function () {
     if (!api()) return "";
     var l = logs().slice(-8).reverse();
-    var row = function (x) { return '<p class="mnote" style="margin:4px 0">' + x.t + " · " + x.task + " · " + x.kb + " КБ · " + (x.ms != null ? (x.ms / 1000).toFixed(1) + " с · " : "") + (x.ok ? "ок" : "<b style=\"color:#dc544c;font-weight:400\">" + String(x.err || x.st).replace(/</g, "&lt;") + "</b>") + " · " + (x.net || "?") + (x.sent ? "" : " · не отправлено") + "</p>"; };
-    return '<div class="card"><h2>Журнал связи</h2>' + (l.length ? l.map(row).join("") : '<p class="mnote">Пока пусто.</p>') +
-      '<p id="lgmsg" class="mnote"></p><div class="row" style="gap:6px"><button data-lg="ping">Проверить связь</button><button data-lg="send">Отправить</button><button data-lg="copy">Скопировать</button></div><button class="link" data-lg="tok">Сменить код доступа</button></div>';
+    var esc = function (x) { return String(x).replace(/</g, "&lt;"); };
+    var pl = function (n, a, b, c) { return n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].indexOf(n % 10) >= 0 && [12, 13, 14].indexOf(n % 100) < 0 ? b : c; };
+    var why = function (x) { var e = String(x.err || x.st || ""); return /403|forbidden|not allowed/i.test(e) ? "сервер отказал (403)" : /timeout/i.test(e) ? "долго не отвечал" : /rate/i.test(e) ? "лимит запросов" : /fetch|network|failed/i.test(e) ? "нет связи" : e.slice(0, 40); };
+    var TN = { text: "текст", coach: "тренер", vision: "фото еды" };
+    var row = function (x) { return '<div class="lgr' + (x.ok ? "" : " bad") + '"><span>' + x.t.slice(6, 11) + '</span><b>' + (TN[x.task] || x.task) + '</b><em>' + (x.ok ? (x.ms != null ? (x.ms / 1000).toFixed(1) + " с" : "ок") : "ошибка") + '</em>' + (x.ok ? "" : '<small>' + esc(why(x)) + '</small>') + '<small>' + x.kb + " КБ · " + esc(x.net || "?") + (x.sent ? "" : " · не отправлено") + '</small></div>'; };
+    var bad = l.filter(function (x) { return !x.ok; }).length;
+    return '<section class="dpn lgc"><h3><img src="di-chart.webp" alt=""><span>Журнал связи</span><small>' + (l.length ? (bad ? bad + " " + pl(bad, "ошибка", "ошибки", "ошибок") : "всё ок") : "") + '</small></h3>' +
+      (l.length ? '<details class="lgd"><summary>Последние ' + l.length + " " + pl(l.length, "запрос", "запроса", "запросов") + '</summary>' + l.map(row).join("") + '</details>' : '<p class="xfp">Пока пусто.</p>') +
+      '<p id="lgmsg" class="xfp"></p><div class="lgb"><button class="dbtn soft" data-lg="ping">Проверить связь</button><button class="dbtn soft" data-lg="send">Отправить</button><button class="dbtn soft" data-lg="copy">Копировать</button><button class="dbtn soft" data-lg="tok">Сменить код</button></div></section>';
   };
   document.addEventListener("click", async function (e) {
     var b = e.target.closest && e.target.closest("[data-lg]"); if (!b) return;
