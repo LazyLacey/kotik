@@ -130,3 +130,16 @@ Cozy pixel art kitchen background for a game food diary screen, portrait 9:16, n
 ```
 Pixel art sheet of 4 character class cards in the style of the attached trick card frame, transparent background, 2 rows of 2, no text. Each card shows the orange tabby cat as a class: strong cat lifting a dumbbell; flexible cat in a split on a yoga mat; enduring cat jogging with a headband; dancer cat on roller skates with music notes. Same frame for all, different accent color per class (red, green, blue, pink). Nothing else.
 ```
+
+## Доска квестов (в работе, спрятана флагом `QBON=false`)
+
+- Код доски готов: 3 квеста дня из `MODES` (детерминированно по дате), свиток «Котик выберет сам», штамп на выполненном (`S.qd`), кнопка «Свой маршрут» раскрывает режимы. Пока флаг выключен, показывается старая сетка «Какая вылазка?».
+- Арт: `assets/qb3-*` из полного разрешения, единый масштаб пикселя арта (лист 1 ×0.5, лист 2 ×0.386), браузер уменьшает сам. Уменьшение в 1x и ×4 nearest дало «мыло» — не делать.
+- Отказ: записки и свиток плоские с толстым чёрным контуром, а рамка многотоновая с тонким контуром — стиль не совпадает. Нужно перегенерить наполнение в стиле рамки (промпт в чате 19.12: thin 1px dark-brown outline, 4–5 tones, как у рамки).
+- После нового арта: вернуть паттерн `qb3-*` в `build.py`, включить `QBON`.
+
+## Удобство
+
+- «Крупный текст» в настройках: меняет viewport на `width=360` (вёрстка держит 360). CSS `zoom` ломает `vw`/`dvh` и сталкивался с классом `.big` — не использовать. Класс на html: `bigtx`.
+- Анкета: ошибки красным в рамке, в пустых полях бледные подсказки-значения по умолчанию, ответы теста с большой буквы.
+- Замеры: всё про вес (квест, запись, босс, история, трофеи) только во вкладке «Замеры»; на «Персонаже» плитка «Параметры» ведёт туда.
