@@ -1406,6 +1406,22 @@ html.bigtx .qxb{width:264px!important;column-gap:4px!important;border-width:32px
 .qxs{position:static!important;width:67px!important;height:66px!important;margin-top:2px}
 
 .rscene button.qx,.rscene button.qx2,.rscene button.qx3{padding-top:42px!important;gap:3px!important}
+/* quest board v5: sheet 2 notes, sheet 1 paws, small tiled cork */
+.rscene button.qx{width:142px!important;height:138px!important;background:url(qb3-note1.webp) 0 0/142px 138px no-repeat!important}
+.rscene button.qx2{width:142px!important;height:140px!important;background:url(qb3-note2.webp) 0 0/142px 140px no-repeat!important}
+.rscene button.qx3{width:142px!important;height:134px!important;background:url(qb3-note3.webp) 0 0/142px 134px no-repeat!important}
+.rscene button.qx3{padding:42px 16px 14px!important}
+.qxb,html.bigtx .qxb{grid-template-columns:142px 142px!important;width:292px!important}
+.rscene button.qx.qxr4{background:none!important;height:auto!important}
+.qxs{width:64px!important;height:62px!important}
+.qxb,html.bigtx .qxb{border-image:url(qb3-board.webp) 70/35px round!important;background:url(qb3-cork.webp) 0 0/198px 198px repeat!important;background-clip:padding-box!important}
+.qxp img{width:28px!important;height:24px!important}
+.qxsc{width:136px!important;height:59px!important;margin-left:0!important}
+.rscene button.qx,.rscene button.qx2,.rscene button.qx3{padding-top:32px!important}
+
+/* back button: plain icon at half scale, no cream box */
+.back,.rscene .back{background:none!important;box-shadow:none!important;width:48px!important;height:44px!important}
+.back img{width:48px!important;height:40px!important;filter:none!important;object-fit:contain;image-rendering:auto}
 </style>
 </head>
 <body>
@@ -1915,7 +1931,7 @@ function diary(){let top="",rest="";
   top=dpage(`<h4 class="dpt">${esc(p.name||"Я")}${p.cat?" и котик "+esc(p.cat):""}</h4>`+row("di-me","Возраст",(p.a||"?")+" лет")+row("di-chart","Рост",(p.h||"?")+" см")+row("di-scale","Вес и цель",`${p.w||"?"} / ${p.g||"?"} кг`)+row("di-dumb","День",(ACT[p.act]||ACT.sit)[0].toLowerCase())+row("di-cal","Вылазок в неделю",`${p.wk||3} по ${p.min==="30"?"30+":p.min||20} мин`)+row("m-fire","Норма",`${KCAL} ккал`)+row("m-muscle","Белок",`${PROT} г`)+`<button class="dbtn soft" data-a="wedit"><img src="di-me.webp" alt="">Изменить анкету</button>`)+dsec("Удобство","di-gear",`<button class="dbig ${S.big?"on":""}" data-a="big" role="switch" aria-checked="${!!S.big}"><span class="dbt"><b>Крупный текст</b><small>Всё станет крупнее. Можно и двумя пальцами.</small></span><i class="dsw"><i></i></i></button>`);
   rest=dsec("Перенос на другой телефон","di-book",`<div class="xst"><b>1</b><p>На старом телефоне нажми кнопку. Весь прогресс скопируется, как текст.</p></div><button class="dbtn soft" data-a="xexp">Скопировать прогресс</button><div class="xst"><b>2</b><p>На новом телефоне вставь этот текст сюда и нажми «Загрузить».</p></div><textarea id="xfer" class="xft" rows="3" placeholder="вставь скопированный текст"></textarea><button class="dbtn soft" data-a="ximp">Загрузить прогресс</button><p class="xfn">Загрузка заменит всё, что сейчас есть в приложении.</p>`)+(window.logCard?window.logCard():"")}
  return `<div class="dscene dk"><div class="dtabs">${DTABS.map(([k,ic,n])=>`<button class="dtb ${dtab===k?"on":""}" data-a="dtab" data-v="${k}" aria-label="${n}" aria-pressed="${dtab===k}"><img src="${ic}.webp" alt=""></button>`).join("")}</div>${top}${rest}</div>`}
-let QBON=false,rOwn=false,sample=null,chat=[],busy=false,draft="";
+let QBON=true,rOwn=false,sample=null,chat=[],busy=false,draft="";
 const CHIPS=[["Разбор недели","Сделай разбор моей недели: что получилось, что улучшить, один шаг на завтра."],["Что сегодня?","Что мне сделать сегодня, учитывая мои уровни и то, что я ела?"],["Нет сил","У меня нет сил. Что самое маленькое можно сделать сегодня?"],["Что приготовить?",""]];
 function profExtra(p){const lab=(L,a)=>(Array.isArray(a)?a:[]).map(x=>(L.find(y=>y[0]===x)||[])[1]).filter(Boolean).join(", ").toLowerCase(),out=[];
  if(lab(WGOAL,p.goals))out.push("Главное: "+lab(WGOAL,p.goals));out.push("Вылазок в неделю: "+(p.wk||3)+", по "+(p.min==="30"?"30+":p.min||20)+" минут");
