@@ -1,0 +1,16 @@
+name: Check D1 access
+on:
+  push:
+    branches: [check-d1]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Права токена Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx -y wrangler@4 whoami 2>&1 | grep -v -i 'email\|@' | tail -30 || true
+          echo "=== d1 list ==="
+          npx -y wrangler@4 d1 list --json 2>&1 | tail -20; echo "exit=$?"
