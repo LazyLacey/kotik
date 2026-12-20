@@ -46,6 +46,8 @@
       if (!r.ok) { var jj = {}; try { jj = await r.json(); } catch (e) {} var ee = err(jj.error || ("http_" + r.status)); ee.detail = String(jj.detail || "").slice(0, 160); throw ee; }
       var j = await r.json();
       rec.ok = 1; addLog(rec); flush();
+      if (j.foods && window.addDbFoods) { try { window.addDbFoods(j.foods); } catch (e) {} }
+      if (j.tools) rec.tools = j.tools;
       return j.text || "";
     } catch (e) {
       if (!rec.ok) { rec.ms = Date.now() - t0; rec.err = (e && e.name === "AbortError") ? "timeout 90s" : (e && (e.code || e.name)) + ": " + String(e && (e.detail || e.message) || "").slice(0, 120); addLog(rec); }
@@ -86,7 +88,8 @@
     return new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(String(f.result).split(",")[1]); }; f.onerror = no; f.readAsDataURL(blob); });
   }
   var sample = async function (messages, opts) {
-    var text = await call({ task: "coach", messages: messages });
+    var home = []; try { home = window.kotikHome ? window.kotikHome() : []; } catch (e) {}
+    var text = await call({ task: "coach", messages: messages, tools: true, home: home });
     if (opts && opts.onText) { try { opts.onText({ text: text }); } catch (e) {} }
     return { text: text };
   };

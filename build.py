@@ -31,7 +31,7 @@ html = html.replace('m.err=e&&e.code==="rate_limited"?"Лимит сообщен
 html = html.replace('</body>', '<script src="update.js"></script>\n</body>', 1)
 open("www/index.html", "w", encoding="utf-8").write(html)
 # файлы
-pat = ["food2-*.webp", "b-*.webp", "b-*.png", "dish-*.webp", "card-*.webp", "sc-*.webp", "plate-*.png", "bt-*.png", "bt-*.webp", "w-*.webp", "a-*.webp", "g-*.webp", "cat-*.webp", "f-*.png", "fon2.webp", "d-*.png", "di-*.webp", "nav-*.png", "nav-*.webp", "navm-*.webp", "navc-*.webp", "por-*.webp", "boss-*.webp", "qb3-*.png", "qb3-*.webp", "room-*.webp","sky-*.webp","mag-*.webp","tstar-*.webp", "fr-*.webp", "fr-*.png", "r-*.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "ValeraSans-LICENSE.txt", "zxing.min.js"]
+pat = ["food2-*.webp", "b-*.webp", "b-*.png", "dish-*.webp", "card-*.webp", "sc-*.webp", "plate-*.png", "bt-*.png", "bt-*.webp", "w-*.webp", "a-*.webp", "g-*.webp", "cat-*.webp", "f-*.png", "fon2.webp", "d-*.png", "di-*.webp", "nav-*.png", "nav-*.webp", "navm-*.webp", "navc-*.webp", "por-*.webp", "boss-*.webp", "qb3-*.png", "bn-*.png", "sq-*.png", "sqg-*.png", "qb3-*.webp", "room-*.webp","sky-*.webp","mag-*.webp","tstar-*.webp", "fr-*.webp", "fr-*.png", "r-*.webp", "food-*.webp", "i-*.webp", "item-*.webp", "m-*.webp", "n-*.webp", "*.woff2", "ValeraSans-LICENSE.txt", "zxing.min.js"]
 skip = {"m-peek.webp", "m-peek.bak.webp"}
 n = 0
 for p in pat:

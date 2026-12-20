@@ -21,6 +21,21 @@ jobs:
           echo "KV id: $ID"
           if [ -n "$ID" ]; then printf '\n[[kv_namespaces]]\nbinding = "KV"\nid = "%s"\n' "$ID" >> wrangler.toml; fi
           cat wrangler.toml
+      - name: D1 база продуктов
+        working-directory: worker
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          find() { npx -y wrangler@4 d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(n=>n.name==="kotik-food");process.stdout.write(x?x.uuid:"")}catch(e){}})'; }
+          ID=$(find)
+          if [ -z "$ID" ]; then npx -y wrangler@4 d1 create kotik-food || true; ID=$(find); fi
+          echo "D1 id: $ID"
+          if [ -z "$ID" ]; then echo "::warning::Нет доступа к D1: добавь токену право D1 Edit"; exit 1; fi
+          printf '\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "kotik-food"\ndatabase_id = "%s"\nmigrations_dir = "migrations"\n' "$ID" >> wrangler.toml
+          npx -y wrangler@4 d1 migrations apply kotik-food --remote
+          cat wrangler.toml
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
