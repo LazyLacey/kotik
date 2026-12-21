@@ -9,6 +9,17 @@
     has: function () { return !!tok() && !!api(); },
     set: function (v) { try { localStorage.setItem("kotik_token", String(v || "").trim()); } catch (e) {} },
   };
+  // База продуктов на сервере: GET/POST/DELETE /food
+  window.foodApi = async function (method, path, body) {
+    if (!api()) throw err("no_api"); if (!tok()) throw err("no_token");
+    var ctl = window.AbortController ? new AbortController() : null, tm = ctl && setTimeout(function () { ctl.abort(); }, 15000);
+    try {
+      var r = await fetch(api() + path, { method: method, headers: Object.assign({ "x-app-token": tok() }, body ? { "content-type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined, signal: ctl && ctl.signal });
+      var j = {}; try { j = await r.json(); } catch (e) {}
+      if (!r.ok) { var e = err(r.status === 401 || r.status === 403 ? "bad_token" : (j.error || ("http_" + r.status))); e.detail = j.detail; throw e; }
+      return j;
+    } catch (e) { if (e && e.name === "AbortError") throw err("timeout"); throw e; } finally { if (tm) clearTimeout(tm); }
+  };
   window.aiErr = function (e) {
     var c = e && e.code;
     if (c === "no_api") return "ИИ пока не подключён. Выбери продукты из списка или найди штрихкод.";

@@ -1483,6 +1483,200 @@ body .rscene button.back.back,body button.back.back,body button.wback.wback{back
 .meals button{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:0 2px 3px!important;line-height:1}
 .meals button.on{padding:3px 2px 0!important}
 .meals button img{margin:0!important}
+
+/* «Мои продукты» (полка) — пример */
+.fmag.hw.shelfm{background-image:url(mag-home.webp)!important;filter:hue-rotate(70deg) saturate(.8)}
+.fmag.hw.shelfm.on{filter:hue-rotate(70deg)}
+.shs input{width:100%}
+.shz{display:flex;gap:4px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.shz button{flex:none;height:32px;min-height:0;padding:0 6px!important;font-size:7px!important;border-style:solid;border-width:8.5px 10.5px 11.5px!important;border-image:url(bn-chip.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;background:none!important;color:#3b2116}
+.shz button.on{border-image-source:url(bn-chip-gold.png)!important}
+.shmain{padding:8px 10px 90px!important}
+.shlist{display:flex;flex-direction:column;background:#fbe3b8;box-shadow:0 0 0 3px #6e462e,0 5px 0 3px rgba(43,20,24,.35)}
+.shr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2px dashed #e0b987;cursor:pointer;position:relative;min-height:48px}
+.shr:last-child{border-bottom:0}.shr.on{background:#f5d79e}
+.shr img{width:28px;height:28px;flex:none}
+.shr span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.shr b{font:400 8px/11px PS,monospace;color:#3b2116;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shr span small{font:7px/9px PS,monospace;color:#8a6448;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shr em{font:normal 9px PS,monospace;color:#3b2116;text-align:right;flex:none}.shr em small{display:block;font-size:6px;color:#8a6448;margin-top:3px}
+.shhome{position:absolute;left:28px;top:5px;font:normal 6px PS,monospace;background:#6aa84f;color:#fff;padding:2px 3px}
+.shadd{display:block;width:100%;margin-top:12px;height:46px}
+/* этикетка */
+.nl{position:relative;background:#fffaf0;color:#1f120c;padding:12px 14px 14px;margin:0 0 14px;box-shadow:0 0 0 3px #3b2116,0 6px 0 3px rgba(43,20,24,.4);font-family:PS,monospace}
+.nl h3{font:400 15px/1 PS,monospace;margin:4px 0 8px;letter-spacing:-.5px}
+.nlserv{font-size:8px;margin:0 0 8px}
+.nlseg{display:flex;gap:6px;margin-bottom:8px}.nlseg button{flex:1;height:32px;min-height:0;font-size:7px!important;padding:0!important;border-style:solid;border-width:8.5px 10.5px 11.5px!important;border-image:url(bn-chip.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;background:none!important;color:#3b2116}
+.nlseg button.on{border-image-source:url(bn-chip-gold.png)!important}.nlseg button:disabled{opacity:.4}
+.nlbar{height:10px;background:#1f120c;margin:6px 0}.nlbar.m{height:5px}
+.nlk,.nlr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1f120c;padding:6px 0}
+.nlk b{font:400 13px PS,monospace}.nlr b{font:400 9px PS,monospace}.nlr:last-of-type{border-bottom:0}
+.nlv{all:unset;cursor:pointer;font:400 10px PS,monospace;padding:4px 6px;background:#f3e3c4;box-shadow:inset 0 -2px 0 #d8bf95}
+.nlv.big{font-size:18px}
+.nlnm{font-size:9px;line-height:13px;margin:8px 0 4px}.nlsrc{font-size:7px;color:#7a5a40;margin:0 0 10px}
+.nlbtns{display:flex;gap:8px}.nlbtns .p{flex:2;height:46px}.nlbtns .nldel{flex:1;height:46px;font-size:8px;border-style:solid;border-width:8.5px 10.5px 11.5px!important;border-image:url(bn-mute.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;background:none!important;color:#3b2116}
+.nlx{position:absolute;right:8px;top:8px;width:26px!important;height:27px!important;background:url(sq-close.png) center/100% 100% no-repeat!important;border:0!important;border-image:none!important;min-height:0}
+
+.shelfmode .fz{min-height:0!important;height:auto!important;flex:none!important;padding-bottom:22px!important}
+.shelfmode .fmain{flex:1}
+.nl button.nlv,.nl button.nlv.big{all:unset;cursor:pointer;font:400 10px PS,monospace;padding:4px 6px;background:#f3e3c4;box-shadow:inset 0 -2px 0 #d8bf95;color:#1f120c}
+.nl button.nlv.big{font-size:20px;padding:6px 8px}
+.fmag.hw.shelfm::after{content:"Полка";position:absolute;left:0;right:0;top:34px;text-align:center;font:9px PS,monospace;color:#2f5a22;background:#a9d48a;padding:6px 0}
+
+.nl button.nlv{border:0!important;border-image:none!important;background:#f3e3c4!important;min-height:0!important;height:auto!important;width:auto!important;margin:0!important;box-shadow:inset 0 -2px 0 #d8bf95!important}
+
+/* shelf v2 per designer */
+.shs{grid-template-columns:1fr!important}.shs input{width:100%!important;box-sizing:border-box}
+.shr span small{color:#7a5236!important}
+.shr em{display:flex;align-items:baseline;gap:3px;font-size:9px}.shr em small{display:inline!important;font-size:7px!important;margin:0!important;color:#7a5236!important}
+.nlwrap{position:fixed;inset:0;background:rgba(25,10,14,.45);z-index:40}
+.nl{position:fixed!important;left:8px;right:8px;bottom:calc(var(--N,64px) + 8px);z-index:41;margin:0!important;max-width:420px;margin-inline:auto!important;max-height:calc(100dvh - 120px);overflow:auto}
+.nl h3{font:400 10px/14px PS,monospace!important;margin:2px 36px 4px 0!important;letter-spacing:0!important}
+.nl .nlsrc{font-size:7px;color:#7a5236;margin:0 0 10px}
+.nlcap{font:400 8px PS,monospace;margin:0 0 4px;text-transform:none}
+.nl .nlbar{height:4px;margin:4px 0}.nl .nlbar.t{height:2px}.nl .nlbar.m{height:2px}
+.nl .nlserv{display:flex;justify-content:space-between;align-items:center;font-size:8px;margin:2px 0}
+.nl .nlseg{display:flex;gap:2px;margin:0}
+.nl .nlseg button{flex:none;width:auto;height:24px!important;padding:0 6px!important;font-size:7px!important;border-width:6px 7px 8px!important;border-image:url(bn-chip.png) 32 40 44 40 fill/6px 7px 8px 7px stretch!important}
+.nl .nlseg button.on{border-image-source:url(bn-chip-gold.png)!important}
+.nl .nlr{border-bottom:1px solid #1f120c!important;padding:5px 0}.nl .nlr:last-of-type{border-bottom:0!important}
+.nl .nlk{border-bottom:0!important}
+.nl button.nlv{border-style:solid!important;border-width:6px!important;border-image:url(bn-field.png) 34 fill/6px stretch!important;background:none!important;box-shadow:none!important;padding:2px 6px!important;min-width:44px;text-align:right;display:inline-flex;align-items:baseline;justify-content:flex-end;gap:3px}
+.nl button.nlv small{font-size:7px}
+.nl button.nlv.big{font-size:18px!important;min-width:90px;padding:4px 8px!important}
+.nl button.nlv.q{color:#a08470}
+.nl .nlbtns{display:flex;gap:6px;margin-top:12px}
+.nl .nlsave{flex:2;height:46px;font-size:9px;border-style:solid;border-width:8.5px 10.5px 11.5px!important;border-image:url(bn-gold.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;background:none!important;color:#3b2116}
+.nl .nlbuy{flex:1.4;height:46px;font-size:7px;border-style:solid;border-width:8.5px 10.5px 11.5px!important;border-image:url(bn-cream.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;background:none!important;color:#3b2116}
+.nl .nldel{flex:1;height:46px;font-size:7px!important;border-image-source:url(bn-red.png)!important;color:#fff4e6!important}
+
+/* hotspot: kitchen shelf in the room (mock) */
+.rshelf{position:absolute;left:63%;top:26.5%;width:14%;height:6.5%;min-height:0;padding:0;margin:0;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;z-index:3}
+.rshelf span{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:var(--ink);color:var(--dark);font-size:8px;padding:4px 6px;white-space:nowrap;box-shadow:0 0 0 2px var(--dark)}
+.rshelf span::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-4px;border:4px solid transparent;border-top-color:var(--ink)}
+
+.rshelf{left:7%!important;top:auto!important;bottom:31%!important;width:15%!important;height:auto!important}
+.rshelf img{display:block;width:100%;height:auto}
+.rshelf span{top:-26px!important}
+
+.rshelf{left:11%!important;bottom:29%!important;width:22%!important}
+
+/* Кухня: отдельный экран с домика */
+.rshelf img{filter:brightness(.88) saturate(.92)}
+.kscene{min-height:calc(var(--H,100dvh) - var(--N,64px));background:#2b1418;padding:10px 10px 90px;box-sizing:border-box}
+.ktop{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.kh{font:400 13px PS,monospace;color:#fbe3b8;margin:0;display:flex;flex-direction:column;gap:6px}
+.kh small{font-size:7px;color:#c9a27a}
+.kfilters{margin-bottom:10px}
+.kscene .shz{padding-top:8px}
+.kmain .shlist{margin-top:0}
+
+/* review fixes: book + kitchen */
+.rshelf{left:13%!important;bottom:28%!important;width:20%!important}
+.rshelf img{filter:brightness(.78) saturate(.85) sepia(.12)!important;position:relative;z-index:1}
+.rshelf::before{content:"";position:absolute;left:8%;right:8%;bottom:-2px;height:9px;background:rgba(20,8,10,.45);border-radius:50%;z-index:0}
+.rshelf span,.rchest span{font-size:8px!important}
+#shq,#shq::placeholder{font:400 9px PS,monospace!important}
+#shq::placeholder{color:#8a5a40!important}
+.kfilters{margin-bottom:6px!important}
+.kscene .shz{padding-top:2px!important;padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.kh{gap:4px!important}.kh small{font-size:8px!important}
+.shr{align-items:center!important}
+.nl{bottom:var(--N,64px)!important;left:0!important;right:0!important;padding-bottom:16px!important}
+.nl button.nlv small{color:#a07a6a}
+
+.rshelf{left:10%!important;bottom:22%!important;width:15%!important}
+
+.rshelf{bottom:24%!important}
+
+.rshelf{width:19%!important;bottom:24%!important;left:8%!important}
+.rshelf span{top:-34%!important}
+
+.rshelf span{left:calc(50% + 12px)!important}
+
+.rshelf::before{left:4%!important;right:4%!important;bottom:-3px!important;height:30%!important;border-radius:4px!important;background:rgba(20,8,10,.42)!important;clip-path:polygon(4% 0,96% 0,100% 18%,100% 82%,96% 100%,4% 100%,0 82%,0 18%)}
+
+.rshelf::before{left:-3%!important;right:-3%!important;bottom:-6px!important;height:38%!important}
+
+.rshelf::before{left:-1%!important;right:-1%!important;bottom:-4px!important;height:34%!important;background:rgba(20,8,10,.34)!important}
+
+.rshelf::before{left:1%!important;right:1%!important;bottom:-2px!important;height:28%!important;background:rgba(20,8,10,.32)!important}
+.rshelf{width:23%!important;left:6%!important;bottom:24%!important}
+
+.rshelf::before{inset:0!important;left:0!important;right:0!important;top:0!important;bottom:-4px!important;height:auto!important;border-radius:0!important;background:rgba(20,8,10,.34)!important;clip-path:polygon(1.8% 86.2%,25.2% 82.2%,95.3% 82.2%,95.3% 88.1%,74.1% 100.8%,58.3% 100.8%,20.1% 94.5%,1.8% 94.5%)!important}
+
+.rshelf span{left:calc(50% + 16px)!important}
+.rshelf::before{bottom:-1px!important}
+
+/* kitchen v3: paper-native controls */
+.kscene .fadd input#shq{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;border-style:solid!important;border-width:9px!important;border-image:url(bn-field.png) 34 fill/9px stretch!important;height:44px!important;color:#3b2116!important;padding:0 6px!important}
+.nl{background:#fbf0dc!important}
+.nl button.nlv,.nl button.nlv.big{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;border-bottom:2px dashed #8a6448!important;padding:2px 2px 3px!important;min-width:40px}
+.nl button.nlv.big{font-size:20px!important;min-width:70px}
+.nl .nlsave{display:block;width:100%;margin-top:12px;height:46px}
+.nllinks{display:flex;justify-content:space-between;margin-top:10px}
+.nl button.nllink{all:unset;cursor:pointer;font:400 8px PS,monospace;color:#6e462e;padding:6px 2px;border-bottom:2px solid #c9a27a}
+.nl button.nllink.del{color:#b3261e;border-bottom-color:#e8a49c}
+
+/* kitchen v4: ink & paper */
+.kscene .fadd input#shq{border:2px solid #4a2420!important;border-image:none!important;background:#efdcb8!important;box-shadow:inset 0 2px 0 #c9a878!important;height:40px!important;padding:0 10px!important}
+.kscene .shz button{border:2px solid #6b3a2a!important;border-image:none!important;background:#f3e3c3!important;height:28px!important;padding:0 8px!important;box-shadow:none!important;color:#3b2116!important;margin:0!important}
+.kscene .shz button.on{background:#3a1c1c!important;color:#f3e3c3!important;border-color:#3a1c1c!important}
+.kscene .shz{gap:6px!important}
+
+
+/* kitchen background */
+.kscene{background:#3d1a19 url(room-kitchen.webp) center top/100% auto no-repeat!important;padding-top:118px!important}
+.kscene .ktop{margin-top:0}
+.kscene .kh{text-shadow:0 2px 0 #1a0a0c}
+
+.kscene .kh small{color:#e9cfa2!important;text-shadow:0 2px 0 #1a0a0c}
+.kscene .ktop{padding-left:6px}
+.kscene .shz button.on{background:#e8a93a!important;color:#3b2116!important;border-color:#6b3a2a!important}
+
+.nl button.nllink{display:inline-flex;align-items:center;gap:6px}
+.nl button.nllink img{width:22px;height:auto}
+
+/* label secondary actions: two equal small tiles */
+.nl .nllinks{display:flex;gap:8px;margin-top:8px}
+.nl button.nllink{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;cursor:pointer;font:400 8px PS,monospace;color:#3b2116;border-style:solid;border-width:7px 9px 10px;border-image:url(bn-cream.png) 32 40 44 40 fill/7px 9px 10px 9px stretch}
+.nl button.nllink.del{color:#b3261e}
+.nl button.nllink img{width:20px;height:auto}
+
+.nl button.nllink.del{border-image-source:url(bn-red.png)!important;color:#fff4e6!important;text-shadow:0 1px 0 #8a2a24}
+
+.nl button.nllink.del{filter:saturate(.7) brightness(.93);text-shadow:0 1px 0 #6e2420!important}
+
+.nl .nlsave{padding:3px 0 0!important;line-height:1}
+
+.nl .nlr{align-items:flex-end!important;padding:7px 0 5px!important}
+.nl .nlr b{line-height:1;padding-bottom:5px}
+.nl button.nlv{line-height:1!important;align-items:flex-end!important;gap:2px!important;padding:2px 2px 4px!important}
+.nl button.nlv small{font-size:8px!important;line-height:1}
+
+.nl button.nlv.q,.nl button.nlv.q small{color:#bfa58e!important}
+
+/* kitchen: editing */
+.nl input.nlin{all:unset;box-sizing:border-box;width:70px;text-align:right;font:400 10px PS,monospace;color:#1f120c;background:#fff6e2;border-bottom:2px solid #1f120c;padding:2px 2px 4px}
+.nl input.nlin.big{font-size:20px;width:110px}
+.nl input.nlname{all:unset;box-sizing:border-box;width:calc(100% - 40px);font:400 10px/14px PS,monospace;color:#1f120c;border-bottom:2px dashed #8a6448;padding:4px 2px;margin:2px 0 4px}
+.nl input.nlname::placeholder{color:#bfa58e}
+.nl input.nlg{all:unset;width:44px;text-align:right;font:400 8px PS,monospace;border-bottom:2px dashed #8a6448}
+.nl .nlsave.off{filter:saturate(.4) brightness(1.05);opacity:.8}
+.nlerr{font:8px/12px PS,monospace;color:#b3261e;margin:8px 0 0}
+.kerr{font:7px/11px PS,monospace;color:#e9cfa2;margin:8px 4px 0}
+
+.nl input[type=number]::-webkit-inner-spin-button,.nl input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nl input[type=number]{-moz-appearance:textfield}
+
+.nl input.nlin{width:56px!important;height:24px;padding:0 6px!important;border:0!important;background:#fff6e2!important;box-shadow:inset 0 0 0 2px #e0a53a,0 2px 0 #c48a1a;margin-bottom:2px}
+.nl input.nlin.big{width:100px!important;height:34px}
+.nl input.nlin::selection{background:#f5c95e;color:#1f120c}
+.nl .nlu{font:8px PS,monospace;margin-left:3px;margin-bottom:6px;color:#a07a6a}
+.nl input.nlg{width:30px!important;text-align:center!important;padding:0 0 2px!important}
+.nl input.nlname{background:#fff6e2!important;border-bottom:2px solid #8a6448!important;padding:6px!important}
+
+.nl .nlinw{display:inline-flex;align-items:flex-end}
 </style>
 </head>
 <body>
@@ -1564,7 +1758,7 @@ function quests(d=day()){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;c
 function chestGift(){let h=7;for(const c of day())h=(h*33+c.charCodeAt(0))>>>0;return 15+h%16}
 let qs=false;
 function roomChest(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],ready=n===3&&!open;
- const c=room().chest;return `<button class="rchest ${ready?"ready":""} ${open?"done":""}" style="left:${c[0]}%;bottom:${c[1]}%;width:${c[2]}%" data-a="qs" aria-label="Сундук с заданиями дня, выполнено ${n} из 3"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="">${open?"":`<span>${ready?"!":n+"/3"}</span>`}</button>`}
+ const c=room().chest;return `<button class="rshelf" data-a="kitchen" aria-label="Кухня: мои продукты"><img src="m-book.webp" alt=""><span>Кухня</span></button><button class="rchest ${ready?"ready":""} ${open?"done":""}" style="left:${c[0]}%;bottom:${c[1]}%;width:${c[2]}%" data-a="qs" aria-label="Сундук с заданиями дня, выполнено ${n} из 3"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="">${open?"":`<span>${ready?"!":n+"/3"}</span>`}</button>`}
 function streakPill(){const st=streak().n;return `<div class="pill spill" role="button" tabindex="0" data-a="qs" aria-label="Серия ${st} дней подряд"><img src="m-fire.webp" alt="Серия">${st}</div>`}
 function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],sk=streak();
  return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня <span>${n} / 3</span></h2>${q.map(x=>`<div class="qi ${x.ok?"ok":""}"><img src="${x.ic}.webp" alt=""><span><b>${esc(x.t)}</b>${x.pg&&!x.ok?`<i class="track"><i style="width:${Math.min(100,x.pg[0]/x.pg[1]*100)}%"></i></i><small>${x.pg[0]} из ${x.pg[1]}${x.pg[2]}</small>`:""}</span>${x.ok?`<img class="qok" src="i-paw.webp" alt="готово">`:""}</div>`).join("")}
@@ -1996,12 +2190,15 @@ function diary(){let top="",rest="";
   top=dpage(`<h4 class="dpt">${esc(p.name||"Я")}${p.cat?" и котик "+esc(p.cat):""}</h4>`+row("di-me","Возраст",(p.a||"?")+" лет")+row("di-chart","Рост",(p.h||"?")+" см")+row("di-scale","Вес и цель",`${p.w||"?"} / ${p.g||"?"} кг`)+row("di-dumb","День",(ACT[p.act]||ACT.sit)[0].toLowerCase())+row("di-cal","Вылазок в неделю",`${p.wk||3} по ${p.min==="30"?"30+":p.min||20} мин`)+row("m-fire","Норма",`${KCAL} ккал`)+row("m-muscle","Белок",`${PROT} г`)+`<button class="dbtn soft" data-a="wedit"><img src="di-me.webp" alt="">Изменить анкету</button>`)+dsec("Удобство","di-gear",`<button class="dbig ${S.big?"on":""}" data-a="big" role="switch" aria-checked="${!!S.big}"><span class="dbt"><b>Крупный текст</b><small>Всё станет крупнее. Можно и двумя пальцами.</small></span><i class="dsw"><i></i></i></button>`);
   rest=dsec("Перенос на другой телефон","di-book",`<div class="xst"><b>1</b><p>На старом телефоне нажми кнопку. Весь прогресс скопируется, как текст.</p></div><button class="dbtn soft" data-a="xexp">Скопировать прогресс</button><div class="xst"><b>2</b><p>На новом телефоне вставь этот текст сюда и нажми «Загрузить».</p></div><textarea id="xfer" class="xft" rows="3" placeholder="вставь скопированный текст"></textarea><button class="dbtn soft" data-a="ximp">Загрузить прогресс</button><p class="xfn">Загрузка заменит всё, что сейчас есть в приложении.</p>`)+(window.logCard?window.logCard():"")}
  return `<div class="dscene dk"><div class="dtabs">${DTABS.map(([k,ic,n])=>`<button class="dtb ${dtab===k?"on":""}" data-a="dtab" data-v="${k}" aria-label="${n}" aria-pressed="${dtab===k}"><img src="${ic}.webp" alt=""></button>`).join("")}</div>${top}${rest}</div>`}
-let QBON=true,rOwn=false,sample=null,chat=[],busy=false,draft="";
+let QBON=true,confirmDel=null,kit=false,kitRes=null,kitKey="",kitErr="",kitT=0,rOwn=false,sample=null,chat=[],busy=false,draft="";
 const CHIPS=[["Разбор недели","Сделай разбор моей недели: что получилось, что улучшить, один шаг на завтра."],["Что сегодня?","Что мне сделать сегодня, учитывая мои уровни и то, что я ела?"],["Нет сил","У меня нет сил. Что самое маленькое можно сделать сегодня?"],["Что приготовить?",""]];
 function profExtra(p){const lab=(L,a)=>(Array.isArray(a)?a:[]).map(x=>(L.find(y=>y[0]===x)||[])[1]).filter(Boolean).join(", ").toLowerCase(),out=[];
  if(lab(WGOAL,p.goals))out.push("Главное: "+lab(WGOAL,p.goals));out.push("Вылазок в неделю: "+(p.wk||3)+", по "+(p.min==="30"?"30+":p.min||20)+" минут");
  if(lab(WLIKE,p.likes))out.push("Нравится: "+lab(WLIKE,p.likes));if(lab(WLIM,p.lim))out.push("Беречь: "+lab(WLIM,p.lim)+", не давай упражнений, которые туда нагружают");
  const ne=[lab(WFOOD,p.noeat),p.noeat2].filter(Boolean).join(", ");if(ne)out.push("Не ест: "+ne+", учитывай в рецептах и покупках");return " "+out.join(". ")+"."}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="nlin"){nlGrab();nlCommit();render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="nlin"){e.target.blur()}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="shq"){fr.q=e.target.value;render();const i=document.getElementById("shq");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}});
 window.kotikHome=()=>(S.fridge||[]).map(x=>String(x.n||"")).filter(Boolean).slice(0,60);
 window.addDbFoods=function(F){let ch=0;Object.values(F||{}).forEach(r=>{if(!r||!r.id||!(Number(r.kcal)>=0))return;const row=[String(r.id),(r.brand&&r.kind==="dish"?r.brand+": ":"")+r.name,Number(r.kcal),Number(r.p)||0,r.type||"other",1,Number(r.step)||1,r.unit||"",r.barcode||"",r.f==null?null:Number(r.f),r.c==null?null:Number(r.c),r.fi==null?null:Number(r.fi)];const i=PRODUCTS.findIndex(a=>a[0]===row[0]);if(i>=0)PRODUCTS[i]=row;else PRODUCTS.push(row);S.dbc=[...(S.dbc||[]).filter(a=>a[0]!==row[0]),row].slice(-300);ch=1});if(ch)save()};
 function profText(){const p=S.prof||{},g=[p.db&&"гантели",p.band&&"резинки",p.bar&&"турник",p.mat&&"коврик"].filter(Boolean).join(" и ")||"без инвентаря";
@@ -2059,9 +2256,29 @@ const fOld=x=>(PERISH.includes(x.t)||DAIRY.test(x.n))&&fAge(x)>=4;
 const fid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const fq=x=>x.q==null?"":(x.u==="г"?x.q+" г":x.u==="уп"?x.q+" уп":x.q+" шт");
 function fridgeAdd(list,n,q,u){n=String(n||"").trim().slice(0,60);if(!n)return;const L=[...(S[list]||[])],o=L.find(x=>x.n.toLowerCase()===n.toLowerCase()&&x.u===u);if(o&&list==="fridge"){o.q=(Number(o.q)||0)+(Number(q)||0)}else L.push({id:fid(),n,q:Number(q)||(u==="г"?100:1),u,t:fType(n),d:day()});if(list==="fridge")fr.fresh=n.toLowerCase();S[list]=L;save()}
+function shelfView(seg,F){const q=(fr.q||"").toLowerCase().replace(/ё/g,"е"),home=new Set(F.map(x=>x.n.toLowerCase()));
+ const z=fr.z??-1,ZT=z>=0?ZONES[z][1]:null;
+ kitFetch();
+ let L=kitRes?kitRes.map(id=>PRODUCTS.find(x=>x[0]===id)).filter(Boolean):PRODUCTS.filter(x=>!(S.hid||[]).includes(x[0])).filter(x=>!q||x[1].toLowerCase().replace(/ё/g,"е").includes(q)).filter(x=>!ZT||ZT.includes(x[4]));
+ L=L.slice(0,40);
+ const P=fr.pid==="__new"?["__new",(fr.ed&&fr.ed.name)||"",null,null,"other",1,1,(fr.ed&&fr.ed.g?fr.ed.g+" г":"100 г"),"",null,null,null]:fr.pid&&PRODUCTS.find(x=>x[0]===fr.pid);
+ const row=x=>{const m=x[1].match(/^([^:]{2,30}):\s*(.+)$/),nm=m?m[2]:x[1],br=m?m[1]:(/^g/.test(x[0])?"Глобус":/^o/.test(x[0])?"Озон":"");const at=home.has(nm.toLowerCase());
+  return `<button class="shr ${P&&P[0]===x[0]?"on":""}" data-a="shsel" data-v="${esc(x[0])}"><img src="${fIcon(x[4],nm)}" alt=""><span><b>${esc(nm)}</b><small>${esc(br)}${br?" · ":""}${esc((()=>{const u=String(x[7]||"").replace(/ · .*/,""),mm=u.match(/(\d+(?:[.,]\d+)?)\s*(г|мл)/);return mm&&/^(1 )?порция|^порция/.test(u)?mm[1]+" "+mm[2]:u})())}</small></span><em>${Math.round(x[2])} <small>ккал</small></em>${at?`<i class="shhome">дома</i>`:""}</button>`};
+ const label=P?(()=>{const D=fr.ed||{},isNew=P[0]==="__new",per=fr.per100,g=Number(D.g)||Number((String(P[7]).match(/(\d+(?:[.,]\d+)?)\s*(г|мл)/)||[])[1]?.replace(",","."))||0,k=per&&g?100/g:1,val=key=>key in D?D[key]:{k:P[2],p:P[3],f:P[9],c:P[10],fi:P[11]}[key],f=v=>v==null||v===""?"0":String(Math.round(v*k*10)/10).replace(".",","),m=String(P[1]).match(/^([^:]{2,30}):\s*(.+)$/),u=String(P[7]||"100 г").replace(/ · .*/,""),dirty=Object.keys(D).length>0;
+  const fld=(key,big)=>fr.edk===key?`<span class="nlinw"><input class="nlin ${big?"big":""}" id="nlin" data-k="${key}" type="number" inputmode="decimal" step="any" value="${val(key)==null?"":Math.round(val(key)*k*10)/10}" aria-label="Значение">${big?"":"<small class=nlu>г</small>"}</span>`:`<button class="nlv ${big?"big":""} ${val(key)==null?"q":""}" data-a="nled" data-v="${key}">${f(val(key))}${big?"":"<small>г</small>"}</button>`;
+  return `<div class="nlwrap" data-a="shsel" data-v=""></div><div class="nl" role="dialog" aria-label="Пищевая ценность"><button class="nlx" data-a="shsel" data-v="" aria-label="Закрыть"></button>${isNew?`<input class="nlname" id="nlname" placeholder="Название продукта" value="${esc(D.name||"")}" aria-label="Название"><p class="nlsrc">своя запись</p>`:`<h3>${esc(m?m[2]:P[1])}</h3><p class="nlsrc">${esc(m?m[1]+" · ":"")}${/^u/.test(P[0])?"своя запись":/оценка/.test(P[7])?"оценка":"из меню / с этикетки"}</p>`}<p class="nlcap">Пищевая ценность</p><div class="nlbar"></div><div class="nlserv"><span>Порция ${isNew?`<input class="nlg" id="nlg" type="number" inputmode="numeric" value="${D.g||""}" placeholder="100" aria-label="Граммов в порции"> г`:esc(g?g+" г":u)}</span><div class="nlseg"><button class="${per?"":"on"}" data-a="shper" data-v="0">порция</button><button class="${per?"on":""}" data-a="shper" data-v="1" ${g?"":"disabled"}>100 г</button></div></div><div class="nlbar t"></div><div class="nlk"><b>Калории</b>${fld("k",1)}</div><div class="nlbar m"></div>${[["Белки","p"],["Жиры","f"],["Углеводы","c"],["Клетчатка","fi"]].map(([n,key])=>`<div class="nlr"><b>${n}</b>${fld(key)}</div>`).join("")}${fr.nlerr?`<p class="nlerr">${esc(fr.nlerr)}</p>`:""}<button class="nlsave ${(isNew?(!D.name||D.k==null):!dirty)?"off":""}" data-a="nlsave" ${fr.busy?"disabled":""}>${fr.busy?"Сохраняю…":"Сохранить"}</button>${isNew?"":`<div class="nllinks"><button class="nllink" data-a="nlbuy">Купить</button><button class="nllink del" data-a="nldel">Удалить</button></div>`}</div>`})():"";
+ return `<div class="fscene door2 shelfmode"><div class="fdoor fz">${seg}<div class="fadd shs"><input id="shq" placeholder="Найти продукт или блюдо" value="${esc(fr.q||"")}" enterkeyhint="search" autocomplete="off"></div><div class="shz">${["Всё",...ZONES.map(z=>z[0].split(/[ ,:]/)[0])].map((t,i)=>`<button class="${i-1===z?"on":""}" data-a="shz" data-v="${i-1}">${t}</button>`).join("")}</div></div>
+ <div class="fmain shmain"><div class="shlist">${L.map(row).join("")||`<p class="wempty">Ничего не нашлось. Добавь продукт сам или спроси тренера.</p>`}</div><button class="shadd" data-a="nlnew">+ Новый продукт</button>${kitErr?`<p class="kerr">${esc(kitErr)}</p>`:""}</div></div>${label}`}
+function kitFetch(){if(!window.foodApi||!(window.kotikToken&&window.kotikToken.has()))return;const z=fr.z??-1,key=(fr.q||"")+"|"+z;if(key===kitKey)return;kitKey=key;clearTimeout(kitT);kitT=setTimeout(async()=>{try{const qs="?limit=40"+(fr.q?"&q="+encodeURIComponent(fr.q):"")+(z>=0?"&types="+ZONES[z][1].join(","):"");const j=await foodApi("GET","/food"+qs);if(kitKey!==key)return;const F={};(j.items||[]).forEach(r=>F[r.id]=r);window.addDbFoods(F);kitRes=(j.items||[]).map(r=>String(r.id));kitErr="";if(kit)render()}catch(e){kitRes=null;kitErr="Нет связи с базой, показываю то, что есть в приложении.";if(kit)render()}},fr.q?250:0)}
+function nlRow(){return fr.pid==="__new"?null:PRODUCTS.find(x=>x[0]===fr.pid)}
+function nlCommit(){const i=document.getElementById("nlin");if(!i||!fr.edk)return;const P=nlRow(),D=fr.ed=fr.ed||{},g=Number(D.g)||Number((String(P&&P[7]||"").match(/(\d+(?:[.,]\d+)?)\s*(г|мл)/)||[])[1]?.replace(",","."))||0,k=fr.per100&&g?100/g:1,raw=String(i.value).replace(",",".").trim(),v=raw===""?null:Number(raw)/k;if(raw===""||(Number.isFinite(v)&&v>=0))D[fr.edk]=v==null?null:Math.round(v*10)/10;fr.edk=null}
+function nlGrab(){const n=document.getElementById("nlname"),g=document.getElementById("nlg");if(n||g){fr.ed=fr.ed||{};if(n)fr.ed.name=n.value.trim();if(g)fr.ed.g=Number(g.value)||null}}
+function kitchenView(){const h=shelfView("",S.fridge||[]);
+ return h.replace('<div class="fscene door2 shelfmode"><div class="fdoor fz">','<div class="kscene"><div class="ktop"><button class="back" data-a="kback" aria-label="Назад"></button><h2 class="kh">Кухня<small>все продукты и блюда</small></h2></div><div class="kfilters">').replace('<div class="fmain shmain">','<div class="kmain">')}
 function fridgeView(){const F=S.fridge||[],B=S.shop||[],sel=F.find(x=>x.id===fr.sel);
  const seg=`<div class="fmags"><button class="fmag hw ${fr.seg==="home"?"on":""}" data-a="fseg" data-v="home" aria-label="Дома">${F.length?`<small>${F.length}</small>`:""}</button><button class="fmag hw pink ${fr.seg==="shop"?"on":""}" data-a="fseg" data-v="shop" aria-label="Купить">${B.filter(x=>!x.done).length?`<small>${B.filter(x=>!x.done).length}</small>`:""}</button></div>`;
  const add=(l,ph)=>`<div class="fadd"><input id="fn" list="fnl" placeholder="${ph}" enterkeyhint="done" autocomplete="off"><datalist id="fnl">${F100.map(x=>`<option value="${esc(x[0])}">`).join("")}${PRODUCTS.filter(x=>!/^[gotvhk]\d/.test(x[0])).map(x=>`<option value="${esc(x[1])}">`).join("")}</datalist><button class="p" data-a="fadd" data-v="${l}" aria-label="Добавить">+</button></div>`;
+ if(fr.seg==="shelf")return shelfView(seg,F);
  if(fr.seg==="shop"){const open=B.filter(x=>!x.done),done=B.filter(x=>x.done);
   return `<div class="fscene door2"><div class="fdoor fz">${seg}${add("shop","Купить: кефир 2 уп")}<button class="fnote" data-a="fbuy"><b>Что купить?</b><small>тренер составит список</small></button></div>
   <div class="fmain">
@@ -3286,7 +3503,7 @@ let _qf=false;function render(){applyBig();_qf=document.activeElement&&document.
  if(!S.prof&&!wiz)wiz={st:0,p:{sex:"f"}};
  if(wiz){document.getElementById("nav").hidden=true;$.className="";$.innerHTML=onb();return}
  const _m=document.getElementById("tmap"),_sl=_m&&_m.scrollLeft,_st=_m&&_m.scrollTop;
- $.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
+ $.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(kit?kitchenView():meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
  document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k||(k==="home"&&tab==="bowl")?"on":""}" aria-label="${n}"><img class="nim" src="navm-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""><img class="nic" src="navc-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""></button>`).join("")+'<i class="nsel" aria-hidden="true"></i>';navSel();{const nv=document.getElementById("nav");if(nv&&nv.offsetHeight)document.documentElement.style.setProperty("--N",nv.offsetHeight+"px")}if(tab==="coach"){const c=document.getElementById("cmsgs");if(c)c.scrollTop=c.scrollHeight;if(_qf){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}if(tab==="home"&&!meal&&!quest&&!pick&&!wiz){placeStage();catShadow()}fitBoard();if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
 function reward(xp,r){S.xp+=xp;S.coins+=Math.round(xp*(1+.05*perks()));S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -3313,6 +3530,20 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="set"){const x=quest.steps[v];if(x.done>=x.sets){x.done=0;rest=null}else{x.done++;rest=x.done<x.sets&&x.rest?Date.now()+x.rest*1000:null}saveQ();render()}
  else if(a==="skip"){rest=null;render()}
  else if(a==="fseg"){fr.seg=v;fr.sel=null;render()}
+ else if(a==="kitchen"){kit=true;fr.pid=null;render();scrollTo(0,0)}
+ else if(a==="kback"){kit=false;fr.pid=null;render();scrollTo(0,0)}
+ else if(a==="shsel"){fr.pid=v||null;fr.per100=0;fr.ed=null;fr.edk=null;fr.nlerr="";render()}
+ else if(a==="nled"){nlGrab();nlCommit();fr.edk=v;render();const i=document.getElementById("nlin");if(i){i.focus();i.select()}}
+ else if(a==="nlnew"){fr.pid="__new";fr.ed={name:fr.q||"",g:100};fr.edk=null;fr.per100=0;fr.nlerr="";render()}
+ else if(a==="nlbuy"){const P=nlRow();if(!P)return;const m=String(P[1]).match(/^([^:]{2,30}):\s*(.+)$/);fridgeAdd("shop",(m?m[2]:P[1]).toLowerCase(),null,"шт");toast("Добавлено в «Купить»")}
+ else if(a==="nldel"){const P=nlRow();if(!P)return;if(!confirmDel){confirmDel=P[0];toast("Нажми «Удалить» ещё раз — продукт пропадёт из кухни");setTimeout(()=>{confirmDel=null},4000);return}confirmDel=null;(async()=>{try{if(window.foodApi&&window.kotikToken.has()){if(/^u/.test(P[0]))await foodApi("DELETE","/food/"+encodeURIComponent(P[0]));else await foodApi("POST","/food",{id:P[0],name:P[1],hidden:1})}S.hid=[...new Set([...(S.hid||[]),P[0]])];S.dbc=(S.dbc||[]).filter(x=>x[0]!==P[0]);const i=PRODUCTS.findIndex(x=>x[0]===P[0]);if(i>=0)PRODUCTS.splice(i,1);kitKey="";fr.pid=null;fr.ed=null;save();render();toast("Удалено из кухни")}catch(e){fr.nlerr=aiErr(e);render()}})()}
+ else if(a==="nlsave"){nlGrab();nlCommit();const P=nlRow(),isNew=fr.pid==="__new",D=fr.ed||{};if(!isNew&&!Object.keys(D).length){fr.pid=null;render();return}
+  const val=key=>key in D?D[key]:P?{k:P[2],p:P[3],f:P[9],c:P[10],fi:P[11]}[key]:null,m=P&&String(P[1]).match(/^([^:]{2,30}):\s*(.+)$/),name=isNew?(D.name||"").trim():(m?m[2]:P[1]);
+  if(!name){fr.nlerr="Впиши название.";render();return}if(val("k")==null){fr.nlerr="Впиши калории.";render();return}
+  const body={id:isNew?undefined:P[0],name,brand:m?m[1]:undefined,unit:isNew?(D.g||100)+" г":P[7],grams:isNew?(D.g||100):undefined,kcal:val("k"),p:val("p"),f:val("f"),c:val("c"),fi:val("fi"),type:P?P[4]:undefined,kind:m?"dish":undefined,src:"manual"};
+  fr.busy=true;fr.nlerr="";render();(async()=>{try{const j=await foodApi("POST","/food",body);const F={};F[j.item.id]=j.item;window.addDbFoods(F);if(P&&j.item.id!==P[0]){const i=PRODUCTS.findIndex(x=>x[0]===P[0]);if(i>=0)PRODUCTS.splice(i,1);S.hid=[...new Set([...(S.hid||[]),P[0]])]}kitKey="";fr.busy=false;fr.pid=null;fr.ed=null;save();render();toast("Сохранено")}catch(e){fr.busy=false;fr.nlerr=aiErr(e);render()}})()}
+ else if(a==="shper"){fr.per100=v==="1";render()}
+ else if(a==="shz"){fr.z=Number(v);render()}
  else if(a==="fadd"){const n=String((document.getElementById("fn")||{}).value||"").trim();if(!n)return;const m=n.match(/^(.*?)[\s,]+(\d+(?:[.,]\d+)?)\s*(г|гр|кг|шт|уп)?\.?$/i);let nm=n,q=null,u="шт";if(m){nm=m[1];q=parseFloat(m[2].replace(",","."));u=(m[3]||"шт").toLowerCase();if(u==="гр")u="г";if(u==="кг"){u="г";q*=1000}}else if(/грудк|фарш|филе|крупа|греч|рис|сыр|мука|сахар/i.test(n))u="г";fridgeAdd(v,nm,q,u);render();const e=document.getElementById("fn");e&&e.focus()}
  else if(a==="fslot"){const e=document.getElementById("fn");if(e){e.scrollIntoView({block:"center"});e.focus()}}
  else if(a==="fsel"){if(e.target.closest(".qsh")&&b.classList.contains("qov"))return;fr.sel=v||null;render()}

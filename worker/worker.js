@@ -178,6 +178,7 @@ async function foodSearch(env, who, o) {
   if (o.brand) { where.push("sname LIKE ?"); args.push("%" + stem(norm(o.brand)) + "%"); }
   if (o.kind === "dish" || o.kind === "product") { where.push("kind = ?"); args.push(o.kind); }
   if (o.type) { where.push("type = ?"); args.push(String(o.type)); }
+  if (o.types) { const ts = String(o.types).split(",").filter(Boolean).slice(0, 20); if (ts.length) { where.push("type IN (" + ts.map(() => "?").join(",") + ")"); ts.forEach(t => args.push(t)); } }
   if (Number(o.max_kcal) > 0) { where.push("kcal <= ?"); args.push(Number(o.max_kcal)); }
   if (Number(o.min_protein) > 0) { where.push("p >= ?"); args.push(Number(o.min_protein)); }
   if (o.home_only) {
@@ -205,7 +206,7 @@ async function foodApi(env, who, req, url) {
   const id = decodeURIComponent(url.pathname.slice(6) || "");
   if (req.method === "GET" && !id) {
     const g = k => url.searchParams.get(k);
-    return { items: await foodSearch(env, who, { query: g("q"), brand: g("brand"), kind: g("kind"), type: g("type"), max_kcal: g("max_kcal"), min_protein: g("min_p"), sort: g("sort"), limit: g("limit"), ids: g("ids") ? g("ids").split(",").slice(0, 50) : null }) };
+    return { items: await foodSearch(env, who, { query: g("q"), brand: g("brand"), kind: g("kind"), type: g("type"), types: g("types"), max_kcal: g("max_kcal"), min_protein: g("min_p"), sort: g("sort"), limit: g("limit"), ids: g("ids") ? g("ids").split(",").slice(0, 50) : null }) };
   }
   if (req.method === "GET") { const r = await foodGet(env, who, id); if (!r) throw bad("not_found", 404); return { item: r }; }
   if (req.method === "DELETE") {
@@ -216,7 +217,7 @@ async function foodApi(env, who, req, url) {
     let b = {}; try { b = await req.json(); } catch (e) { throw bad("bad_json"); }
     const name = String(b.name || "").trim().slice(0, 120);
     if (!name) throw bad("no_name");
-    const kcal = numOrNull(b.kcal); if (kcal === null) throw bad("no_kcal");
+    const kcal = numOrNull(b.kcal); if (kcal === null && !b.hidden) throw bad("no_kcal");
 
     let rid = String(b.id || "");
     let base = b.base ? String(b.base) : null;
@@ -237,8 +238,8 @@ async function foodApi(env, who, req, url) {
     const row = [rid, who, base, name, brand, kind, unit, numOrNull(b.grams) ?? (gm ? Number(gm[1].replace(",", ".")) : null), numOrNull(b.step) ?? 1,
       kcal, numOrNull(b.p), numOrNull(b.f), numOrNull(b.c), numOrNull(b.fi), b.type ? String(b.type).slice(0, 20) : null,
       ["manual", "photo", "barcode", "off", "web"].includes(b.src) ? b.src : "manual", b.barcode ? String(b.barcode).slice(0, 20) : null,
-      b.fav ? 1 : 0, b.note ? String(b.note).slice(0, 300) : null, norm(name + " " + (brand || "")), Math.floor(Date.now() / 1000)];
-    await env.DB.prepare("INSERT OR REPLACE INTO food(id,owner,base,name,brand,kind,unit,grams,step,kcal,p,f,c,fi,type,src,barcode,fav,note,sname,updated) VALUES(" + row.map(() => "?").join(",") + ")").bind(...row).run();
+      b.fav ? 1 : 0, b.hidden ? 1 : 0, b.note ? String(b.note).slice(0, 300) : null, norm(name + " " + (brand || "")), Math.floor(Date.now() / 1000)];
+    await env.DB.prepare("INSERT OR REPLACE INTO food(id,owner,base,name,brand,kind,unit,grams,step,kcal,p,f,c,fi,type,src,barcode,fav,hidden,note,sname,updated) VALUES(" + row.map(() => "?").join(",") + ")").bind(...row).run();
     return { item: await foodGet(env, who, rid) };
   }
   throw bad("method", 405);
