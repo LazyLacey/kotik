@@ -1915,6 +1915,66 @@ div.wm{min-height:76px!important}
 
 html body button.wm{padding:8px 4px 10px!important}
 .wmh{padding:4px 22px 4px!important}
+
+.qdov{align-items:center!important;overflow:auto}
+.qdsh{margin:0!important;min-height:0!important;background:none!important;padding:8px 0 16px!important;width:100%;max-width:372px;max-height:100%;overflow:auto}
+.qdsh .qxb{grid-template-columns:142px 142px!important}
+.qdsh .qx3{grid-column:1/3;justify-self:center}
+.qdsh button.qdn{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;font:8px/1.5 PS,monospace;color:#3b2116;cursor:default}
+.qdsh button.qdn:active{translate:none}
+.qdi{width:30px;height:auto}
+.qdn b{font-weight:400;min-height:0}
+.qdp{display:flex;flex-direction:column;gap:3px;width:90%}
+.qdp .track{display:block;height:6px;background:#d9b98a;border:1px solid #6e462e}
+.qdp .track i{display:block;height:100%;background:#6aa84f}
+.qdp small{font-size:6.5px;color:#6e462e}
+.qdn.ok b{opacity:.75}
+.qdn .qxs{position:absolute!important;right:4px!important;bottom:8px!important;width:52px!important;height:auto!important;margin:0!important}
+.qdtxt{text-align:center;margin:8px 16px 8px}
+.qdtxt p{font:8px/1.8 PS,monospace;color:#f3d9b6;text-shadow:1px 1px 0 #1e0b10;white-space:normal}
+.qdstreak{display:flex;align-items:center;justify-content:center;gap:8px;font:8px PS,monospace;color:#f3d9b6;margin:6px 0}
+.qdstreak img{width:18px}
+html body .qdstreak button.qdi2{width:22px!important;height:22px!important;min-width:0!important;padding:0!important;border-radius:50%;border:2px solid #f3d9b6!important;border-image:none!important;background:none!important;color:#f3d9b6;font:9px PS,monospace}
+.qdinfo{font:7px/1.8 PS,monospace;color:#e8c9a0;text-align:center;margin:0 20px 8px;white-space:normal}
+.qdsh>button.wide{width:calc(100% - 32px)!important;margin:8px 16px 0!important}
+
+.qov.qdov{background:rgba(24,10,8,.9)!important}
+html body .qdsh .qxb>button.qx3{grid-column:1 / span 2!important;justify-self:center!important}
+html body .qdsh>button.wide{border-image:url(bn-cream.png) 32 40 44 40 fill/8.5px 10.5px 11.5px 10.5px stretch!important;border-style:solid!important;border-width:8.5px 10.5px 11.5px 10.5px!important;background:none!important;color:#3b2116!important;height:auto!important;padding:10px 0 12px!important;font:9px PS,monospace!important}
+
+.qov.qdov{background:rgba(16,7,6,.97)!important}
+html body .qdstreak button.qdi2{height:22px!important;min-height:0!important;max-height:22px!important;flex:none;line-height:18px!important;aspect-ratio:1}
+.qdn .qxs{right:0!important;bottom:2px!important;width:44px!important}
+
+html body .qdsh .qxb>button.qx3{grid-column:auto!important;justify-self:start!important}
+.qdcell{display:flex;align-items:center;justify-content:center;width:142px;height:134px}
+.qdcell .qdc{width:100px;filter:drop-shadow(0 3px 0 rgba(40,14,6,.55))}
+.qov.qdov{background:rgba(30,14,10,.62)!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.qdtxt{margin-top:12px!important}
+
+.qdtxt p,.qdstreak,.qdinfo{text-shadow:0 1px 0 #2a1408,0 0 6px rgba(20,8,4,.85)!important}
+.qdcell .qdc{filter:drop-shadow(2px 3px 0 rgba(60,25,10,.45))!important}
+
+html body .qdsh .qxh{font:14px/1 PS,monospace!important;display:flex!important;align-items:center;justify-content:center;padding-bottom:6px;color:#fbe9c8;text-shadow:2px 2px 0 #3b1a0c}
+
+html body .qdsh button.qdn{justify-content:center!important;padding:40px 16px 12px!important}
+
+html body .qdsh button.qx1.qdn{padding:35px 16px 17px!important}
+html body .qdsh button.qx2.qdn{padding:32px 16px 20px!important}
+html body .qdsh button.qx3.qdn{padding:37px 16px 15px!important}
+
+html body .qdsh .qdn .qxs{right:6px!important;bottom:16px!important;top:auto!important;transform:rotate(-8deg);width:54px!important;z-index:3}
+html body .qdsh .qdn.ok .qdi,html body .qdsh .qdn.ok b{opacity:.5!important}
+
+html body .qdsh .qdn .qxs{width:48px!important;height:auto!important;right:4px!important;bottom:10px!important;transform:rotate(-12deg)!important;opacity:.85;mix-blend-mode:multiply}
+html body .qdsh .qxb button.qdn.ok{padding-right:34px!important}
+
+html body .qdsh .qdn .qxs{width:64px!important;right:2px!important;bottom:6px!important;opacity:.9}
+html body .qdsh .qxb button.qdn.ok{padding-right:16px!important}
+
+html body .qdsh .qdn .qxs{right:12px!important;bottom:12px!important}
+
+html body .qdsh .qdn .qxs{right:-6px!important;bottom:-4px!important}
 </style>
 </head>
 <body>
@@ -1999,9 +2059,11 @@ function roomChest(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||
  const c=room().chest;return `<button class="rshelf" data-a="kitchen" aria-label="Кухня: мои продукты"><img src="m-book.webp" alt=""><span>Кухня</span></button><button class="rchest ${ready?"ready":""} ${open?"done":""}" style="left:${c[0]}%;bottom:${c[1]}%;width:${c[2]}%" data-a="qs" aria-label="Сундук с заданиями дня, выполнено ${n} из 3"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="">${open?"":`<span>${ready?"!":n+"/3"}</span>`}</button>`}
 function streakPill(){const st=streak().n;return `<div class="pill spill" role="button" tabindex="0" data-a="qs" aria-label="Серия ${st} дней подряд"><img src="m-fire.webp" alt="Серия">${st}</div>`}
 function questSheet(){const q=quests(),n=q.filter(x=>x.ok).length,open=(S.chest||{})[day()],sk=streak();
- return `<div class="qov" data-a="qsx"><div class="qsh" data-a="noop"><h2>Задания дня <span>${n} / 3</span></h2>${q.map(x=>`<div class="qi ${x.ok?"ok":""}"><img src="${x.ic}.webp" alt=""><span><b>${esc(x.t)}</b>${x.pg&&!x.ok?`<i class="track"><i style="width:${Math.min(100,x.pg[0]/x.pg[1]*100)}%"></i></i><small>${x.pg[0]} из ${x.pg[1]}${x.pg[2]}</small>`:""}</span>${x.ok?`<img class="qok" src="i-paw.webp" alt="готово">`:""}</div>`).join("")}
- <div class="qchest ${n===3&&!open?"ready":""}"><img src="${open?"m-chest-open":"m-chest"}.webp" alt="Сундук">${open?`<p>Сегодня из сундука: +${open} монет. Завтра новые задания.</p>`:n===3?`<button class="p wide" data-a="chest">Открыть сундук</button>`:`<p>Выполни все три, и сундук откроется.<br>Внутри 15–30 монет.</p>`}</div>
- <p class="mnote">Серия: ${sk.n} подряд с вылазкой или привалом.${tdone().hP?" Пледик прощает один пропуск в неделю"+(sk.skips?", уже спас серию "+sk.skips+" раз":"")+".":" Перк «Пледик» в ветке привычек спасёт серию при пропуске."}</p>
+ const note=(x,k)=>`<button class="qx qx${k} qdn ${x.ok?"ok":""}" data-a="noop"><img class="qdi" src="${x.ic}.webp" alt=""><b>${esc(x.t)}</b>${x.pg&&!x.ok?`<span class="qdp"><i class="track"><i style="width:${Math.min(100,x.pg[0]/x.pg[1]*100)}%"></i></i><small>${x.pg[0]} из ${x.pg[1]}${x.pg[2]}</small></span>`:""}${x.ok?'<img class="qxs" src="qb3-stamp2.png" alt="готово">':""}</button>`;
+ const info=qinfo?`<p class="qdinfo">Серия — дни подряд с вылазкой или привалом.${tdone().hP?" Пледик прощает один пропуск в неделю"+(sk.skips?", уже спас серию "+sk.skips+" раз":"")+".":" Перк «Пледик» в ветке привычек спасёт серию при пропуске."}</p>`:"";
+ return `<div class="qov qdov" data-a="qsx"><div class="qdsh rscene qb3" data-a="noop"><div class="qxwrap"><div class="qxh">Задания дня</div><div class="qxb">${q.map((x,k)=>note(x,k+1)).join("")}<div class="qdcell ${n===3&&!open?"ready":""}"><img class="qdc" src="${open?"m-chest-open":"m-chest"}.webp" alt="Сундук"></div></div></div>
+ <div class="qdtxt">${open?`<p>Сегодня из сундука: +${open} монет. Завтра новые задания.</p>`:n===3?`<button class="p wide" data-a="chest">Открыть сундук</button>`:`<p>Выполни все три, и сундук откроется. Внутри 15–30 монет.</p>`}</div>
+ <div class="qdstreak"><img src="m-fire.webp" alt=""><span>Серия: ${sk.n} подряд</span><button class="qdi2" data-a="qinfo" aria-label="Подробнее">i</button></div>${info}
  <button class="wide" data-a="qsx">Закрыть</button></div></div>`}
 function home(){
  const f=S.food[day()]||[],done=S.log.filter(x=>x.d===day()).length;
@@ -2427,7 +2489,7 @@ function diary(){let top="",rest="";
   top=dpage(`<h4 class="dpt">${esc(p.name||"Я")}${p.cat?" и котик "+esc(p.cat):""}</h4>`+row("di-me","Возраст",(p.a||"?")+" лет")+row("di-chart","Рост",(p.h||"?")+" см")+row("di-scale","Вес и цель",`${p.w||"?"} / ${p.g||"?"} кг`)+row("di-dumb","День",(ACT[p.act]||ACT.sit)[0].toLowerCase())+row("di-cal","Вылазок в неделю",`${p.wk||3} по ${p.min==="30"?"30+":p.min||20} мин`)+row("m-fire","Норма",`${KCAL} ккал`)+row("m-muscle","Белок",`${PROT} г`)+`<button class="dbtn soft" data-a="wedit"><img src="di-me.webp" alt="">Изменить анкету</button>`)+dsec("Удобство","di-gear",`<button class="dbig ${S.big?"on":""}" data-a="big" role="switch" aria-checked="${!!S.big}"><span class="dbt"><b>Крупный текст</b><small>Всё станет крупнее. Можно и двумя пальцами.</small></span><i class="dsw"><i></i></i></button>`);
   rest=dsec("Перенос на другой телефон","di-book",`<div class="xst"><b>1</b><p>На старом телефоне нажми кнопку. Весь прогресс скопируется, как текст.</p></div><button class="dbtn soft" data-a="xexp">Скопировать прогресс</button><div class="xst"><b>2</b><p>На новом телефоне вставь этот текст сюда и нажми «Загрузить».</p></div><textarea id="xfer" class="xft" rows="3" placeholder="вставь скопированный текст"></textarea><button class="dbtn soft" data-a="ximp">Загрузить прогресс</button><p class="xfn">Загрузка заменит всё, что сейчас есть в приложении.</p>`)+(window.logCard?window.logCard():"")}
  return `<div class="dscene dk"><div class="dtabs">${DTABS.map(([k,ic,n])=>`<button class="dtb ${dtab===k?"on":""}" data-a="dtab" data-v="${k}" aria-label="${n}" aria-pressed="${dtab===k}"><img src="${ic}.webp" alt=""></button>`).join("")}</div>${top}${rest}</div>`}
-let QBON=true,confirmDel=null,kit=false,kitRes=null,kitKey="",kitErr="",kitT=0,rOwn=false,sample=null,chat=[],busy=false,draft="";
+let qinfo=false,QBON=true,confirmDel=null,kit=false,kitRes=null,kitKey="",kitErr="",kitT=0,rOwn=false,sample=null,chat=[],busy=false,draft="";
 const CHIPS=[["Разбор недели","Сделай разбор моей недели: что получилось, что улучшить, один шаг на завтра."],["Что сегодня?","Что мне сделать сегодня, учитывая мои уровни и то, что я ела?"],["Нет сил","У меня нет сил. Что самое маленькое можно сделать сегодня?"],["Что приготовить?",""]];
 function profExtra(p){const lab=(L,a)=>(Array.isArray(a)?a:[]).map(x=>(L.find(y=>y[0]===x)||[])[1]).filter(Boolean).join(", ").toLowerCase(),out=[];
  if(lab(WGOAL,p.goals))out.push("Главное: "+lab(WGOAL,p.goals));out.push("Вылазок в неделю: "+(p.wk||3)+", по "+(p.min==="30"?"30+":p.min||20)+" минут");
@@ -3889,6 +3951,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="chtab"){meal.ch.tab=v;meal.ch.key=null;render()}
   else if(a==="chrec"){const i=recents()[Number(v)];if(i){const{b,m,...rest}=i;chPut({...rest},"r"+v)}}
   else if(a==="chadd"){chPut(pItem(v),v)}
+  else if(a==="qinfo"){qinfo=!qinfo;render()}
   else if(a==="ghost"){const i=recents()[Number(v)];if(!i||!meal||!meal.res)return;const{b,m,...rest}=i;setRes([...meal.res.items,{...rest}]);render()}
   else if(a==="gyest"){if(!meal||!meal.res)return;const y=mitems(addD(meal.d||day(),-1),meal.name);if(y.length){setRes([...meal.res.items,...y]);render()}}
   else if(a==="addmore"){addMore(v);meal.pick=v==="pick";render();scrollTo(0,0);if(v==="text")setTimeout(()=>document.getElementById("note")?.focus(),50)}
