@@ -1846,6 +1846,75 @@ body.tbl .bsum{border-image:url(d-card-n.png) 150 fill/18px stretch!important;bo
 .chr>*{margin-top:-4px;margin-bottom:-4px}
 .chr em{top:-6px!important;right:-6px!important}
 .chr.on{outline:none!important;transform:none!important}
+
+.wkt{display:flex;justify-content:space-between;padding:0 6px;margin:0 0 12px}
+.wd{position:relative;width:38px;height:auto;padding:0;background:none;border:0;cursor:pointer}
+.wd img{width:38px;display:block}
+.wd small{position:absolute;left:0;right:0;top:6px;font:5.5px PS,monospace;color:#f3d9b6;text-align:center}
+.wd b{position:absolute;left:0;right:0;top:19px;font:8px PS,monospace;font-weight:400;color:#3b2116;text-align:center}
+.wd.on{transform:translateY(-4px);filter:drop-shadow(0 4px 0 rgba(40,14,6,.55))}
+.wd.fut{opacity:.45}
+body.tbl .bwhead{color:#fac890;text-shadow:1px 1px 0 #3b1a0c}
+.wcnt{color:#f3d9b6;text-shadow:1px 1px 0 #3b1a0c;font:7px PS,monospace;margin:2px 12px 8px}
+.wms{padding:0 6px}
+.wm{position:relative;display:block;width:100%;min-height:96px;margin:0 0 10px;padding:10px 4px;background:none;border:0;text-align:left;cursor:pointer;height:auto}
+.wm::before{content:"";position:absolute;inset:0;border-style:solid;border-width:8px 20px;border-image-source:var(--mat);border-image-slice:34 85 fill;border-image-width:8px 20px;border-image-repeat:round;filter:saturate(.9) brightness(1.07) contrast(.88);z-index:0}
+.wm>*{position:relative;z-index:1}
+.wmh{display:flex;justify-content:space-between;padding:4px 22px 6px;font:8px PS,monospace;color:#fff6e8;text-shadow:1px 0 0 #3b2116,-1px 0 0 #3b2116,0 1px 0 #3b2116,0 -1px 0 #3b2116,1px 1px 0 #3b2116,-1px -1px 0 #3b2116,1px -1px 0 #3b2116,-1px 1px 0 #3b2116}
+.wmi{display:flex;flex-wrap:wrap;gap:2px;padding:0 20px;align-items:center}
+.wmi img{width:36px;height:36px}
+.wmi em{font:8px PS,monospace;color:#fff6e8;font-style:normal;text-shadow:1px 1px 0 #3b2116;margin-left:4px}
+div.wm{display:flex;align-items:center;justify-content:center;cursor:default}
+.wslot{width:calc(100% - 44px);height:auto;padding:10px 6px;font:9px PS,monospace;color:#fbe9c8;background:rgba(59,33,22,.72);border:2px dashed #f3d9b6;cursor:pointer}
+.wslot:active{background:rgba(59,33,22,.88)}
+.wm:active{translate:0 2px}
+.wcat{position:relative;margin:8px 6px 6px;padding-top:56px}
+.wcat img{position:absolute;left:50%;top:0;width:150px;margin-left:-75px}
+.wcat p{position:relative;background:#f6dba8;border:2px solid #3b2116;padding:10px;font:8px/1.7 PS,monospace;text-align:center;color:#3b2116;box-shadow:0 3px 0 rgba(40,14,6,.5)}
+
+html body button.wd,html body button.wd.on{border:0!important;border-image:none!important;background:none!important;min-width:0!important;width:38px!important;height:auto!important;padding:0!important;margin:0!important;box-shadow:none!important}
+html body button.wm{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;width:100%!important;min-height:96px!important;height:auto!important;padding:10px 4px!important;margin:0 0 10px!important}
+.wcat p{white-space:normal!important;overflow-wrap:anywhere}
+.wms{padding-bottom:4px}
+
+body .wcat p{display:block!important;width:auto!important;max-width:none!important;margin:0!important}
+
+.wcat{width:auto!important;margin:8px 12px 24px!important}
+.wcat img{width:160px!important;margin-left:-80px!important}
+.bwhead{padding:0 6px;margin:0 0 10px}
+body.tbl .bwhead .bar1{width:30px!important;height:28px!important;min-width:0!important;border-width:6px!important}
+body.tbl .bwhead .bar1 img{width:12px!important;height:12px!important}
+.bar1.off{opacity:.45;filter:saturate(.5)}
+.bwhead span{font-size:9px}
+.wd.fut{opacity:1;filter:brightness(.78) saturate(.7)}
+body.tbl .wsum .bsum{padding:0 4px!important;margin-bottom:8px}
+body.tbl .wsum .bsum .link{margin-top:2px!important;font-size:7px!important}
+body.tbl .wsum .bsum .bh{margin-bottom:2px!important}
+
+body.tbl .wsum .bbar{display:flex;align-items:center;gap:6px;margin:2px 0 4px!important;padding:0!important}
+body.tbl .wsum .bbar>img{width:18px!important;height:auto!important}
+body.tbl .wsum .bbar>div{flex:1;display:flex;align-items:center;gap:8px}
+body.tbl .wsum .bbar p{margin:0!important;font-size:7px!important;white-space:nowrap;width:118px}
+body.tbl .wsum .bbar p b{font-size:10px!important}
+body.tbl .wsum .bbar .track{flex:1;margin:0!important;height:8px!important}
+
+body.tbl .wsum .bsum .link{margin:6px auto 0!important;padding:4px 0!important;height:auto!important;display:block}
+body.tbl .wsum .bsum{padding-bottom:0!important}
+.wcnt{margin:12px 12px 6px!important;padding-left:4px}
+
+.wd,.wd img,html body button.wd,html body button.wd.on{width:40px!important}
+.wd small{top:4px!important;font-size:5.5px!important;color:#fff3e0!important}
+.wd b{top:23px!important;font-size:9px!important}
+html body button.wm{padding:2px 4px 10px!important}
+.wmh{padding:6px 22px 4px!important}
+
+.wd.p-done b{top:23px!important;right:11px!important}
+.wd.p-today b{top:25px!important}
+html body button.wm{min-height:0!important;padding:2px 4px 8px!important}
+div.wm{min-height:76px!important}
+
+html body button.wm{padding:8px 4px 10px!important}
+.wmh{padding:4px 22px 4px!important}
 </style>
 </head>
 <body>
@@ -2158,19 +2227,18 @@ function bowlView(){const d=bowl.d||day(),M=S.meals||{},t=sm(M[d]);
  const mon=addD(d,-((new Date(d+"T12:00").getDay()+6)%7)),days=[...Array(7)].map((_,i)=>addD(mon,i)),wd=["пн","вт","ср","чт","пт","сб","вс"],mn=x=>new Date(x+"T12:00").toLocaleDateString("ru",{day:"numeric",month:"long"});
  const nextOk=addD(mon,7)<=day();
  const strip=`<div class="bwhead"><button class="bar1" data-a="bweek" data-v="-7" aria-label="Прошлая неделя"><img src="m-back.webp" alt=""></button><span>${Number(mon.slice(8))}–${mn(days[6])}</span><button class="bar1 fwd ${nextOk?"":"off"}" data-a="bweek" data-v="7" ${nextOk?"":"disabled"} aria-label="Следующая неделя"><img src="m-back.webp" alt=""></button></div>
- <div class="bwk">${days.map((x,i)=>{const has=M[x]&&Object.keys(M[x]).length,fut=x>day(),pp=has&&sm(M[x]).p>=PROT*.8;
-  return `<button class="bday ${x===d?"on":""} ${fut?"fut":""}" data-a="bday" data-v="${x}" ${fut?"disabled":""} aria-label="${mn(x)}"><small>${x===day()?"сег":wd[i]}</small><b>${Number(x.slice(8))}</b><img src="m-bowl${has?"full":"empty"}.webp" alt="" class="${has?"":"empty"}">${pp?'<img class="bst" src="i-star.webp" alt="белок в норме">':""}</button>`}).join("")}</div>`;
+ <div class="wkt">${days.map((x,i)=>{const has=M[x]&&Object.keys(M[x]).length,fut=x>day(),src=x===day()?"wk-paper-today":has&&!fut?"wk-paper-done":"wk-paper";
+  return `<button class="wd ${x===d?"on":""} ${fut?"fut":""} ${src.replace("wk-paper","p")}" data-a="bday" data-v="${x}" ${fut?"disabled":""} aria-label="${mn(x)}"><img src="${src}.webp" alt=""><small>${wd[i]}</small><b>${Number(x.slice(8))}</b></button>`}).join("")}</div>`;
  const sum=sumCard(t);
- const fic=i=>fIcon(i.type,i.name).replace(/\.webp$/,"");
- const rows=MEALS.map(([n,ic])=>{const it=mitems(d,n),o=M[d]?.[n],op=bowl.open===n,plain=d===day()&&(S.food?.[d]||[]).includes(n)&&!o;
-  return `<div class="bml ${op?"op":""}"><div class="bhead"><button class="bname" data-a="bopen" data-v="${n}" aria-expanded="${op}"><img src="${ic}.webp" alt=""><span class="bt"><b>${n}</b>${!op&&it.length?`<span class="bicons">${it.slice(0,7).map(i=>`<img src="${fic(i)}.webp" alt="">`).join("")}</span>`:""}</span><span class="bk">${o?r0(o.k)+" ккал":plain?"без подсчёта":""}</span></button><button class="bplus" data-a="badd" data-v="${n}" aria-label="Добавить в ${n.toLowerCase()}">+</button></div>
-  ${op?`<div class="blist">${it.length?it.map((i,k)=>{const sel=bowl.sel===k;return `<div class="brw ${sel?"sel":""}" data-sw="${n}|${k}"><button class="bitem" data-a="bsel" data-v="${k}"><img src="${fic(i)}.webp" alt=""><span><b>${esc(i.name)}</b><small>${Number(i.grams)?Number(i.grams)+" г · ":""}${r0(i.kcal)} ккал · ${r0(i.protein)} г белка</small></span></button>
-   ${sel?`<div class="bport"><small>Порция</small><div class="bchips2">${[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"]].map(([m,l])=>`<button class="${(i.m||1)===m?"on":""}" data-a="bmul" data-v="${m}">${l}</button>`).join("")}</div>
-   ${(i.b?.grams||i.grams)?`<div class="bgr"><input id="bg" type="number" inputmode="decimal" value="${Number(i.grams)||""}" aria-label="Граммы"><span>г</span><button data-a="bgram">Ок</button></div>`:""}
-   <small>Перенести</small><div class="bchips2 mv">${MEALS.filter(([x])=>x!==n).map(([x])=>`<button data-a="bmove" data-v="${x}">${x}</button>`).join("")}</div>
-   <button class="link bdel" data-a="bdel" data-v="${n}|${k}"><img src="m-trash.webp" alt="">Удалить</button></div>`:""}</div>`}).join(""):`<p class="mnote">Пусто. Нажми «+».</p>`}</div>`:""}</div>`}).join("");
+ const fic=i=>fIcon(i.type,i.name);
+ const done=MEALS.filter(([n])=>mitems(d,n).length||(d===day()&&(S.food?.[d]||[]).includes(n))).length;
+ const left=MEALS.filter(([n])=>!(mitems(d,n).length||(d===day()&&(S.food?.[d]||[]).includes(n)))).map(([n])=>n.toLowerCase());
+ const rows=MEALS.map(([n],k)=>{const it=mitems(d,n),o=M[d]?.[n],plain=d===day()&&(S.food?.[d]||[]).includes(n)&&!o,c="yrbg"[k];
+  return it.length||plain?`<button class="wm" style="--mat:url(ml-mat-${c}.webp)" data-a="badd" data-v="${n}"><span class="wmh"><span>${n}</span><span>${o?r0(o.k)+" ккал":"без подсчёта"}</span></span><span class="wmi">${it.slice(0,7).map(i=>`<img src="${fic(i)}" alt="">`).join("")}${it.length>7?`<em>+${it.length-7}</em>`:""}</span></button>`
+  :`<div class="wm" style="--mat:url(ml-mat-${c}.webp)"><button class="wslot" data-a="badd" data-v="${n}">+ ${n}</button></div>`}).join("");
  const toast=bowl.undo?`<div class="btoast"><span>Удалено: ${esc(bowl.undo.item.name).slice(0,22)}</span><button class="link" data-a="bundo">Вернуть</button></div>`:"";
- return `<div class="mtop"><button class="back" data-a="tab" data-v="diary" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Миска</h2></div>${strip}${sum}<div class="card bcard bmeals">${rows}</div>${toast}`}
+ const cat=`<div class="wcat"><img src="m-peek2.webp" alt=""><p>${left.length?(d===day()?"Осталось записать: ":"Не записано: ")+left.join(", "):"Всё записано за день"}</p></div>`;
+ return `<div class="mtop"><button class="back" data-a="tab" data-v="diary" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>Миска</h2></div>${strip}<div class="wsum">${sum}</div><p class="wcnt">Записано ${done} из ${MEALS.length} приёмов</p><div class="wms">${rows}</div>${cat}${toast}`}
 function addSheet(){const n=bowl.add,d=bowl.d||day(),y=mitems(addD(d,-1),n),yk=y.reduce((a,i)=>a+(Number(i.kcal)||0),0),rc=recents(),now=mitems(d,n);
  return `<div class="mtop"><button class="back" data-a="baddx" aria-label="Назад"><img src="m-back.webp" alt=""></button><h2>${n}${d===day()?"":" · "+dt(d)}</h2></div>
  ${now.length?`<p class="mnote" style="text-align:left">Уже записано: ${esc(now.map(i=>i.name).join(", ")).slice(0,120)}</p>`:""}
@@ -3718,7 +3786,7 @@ let _qf=false;function render(){applyBig();_qf=document.activeElement&&document.
  if(!S.prof&&!wiz)wiz={st:0,p:{sex:"f"}};
  if(wiz){document.getElementById("nav").hidden=true;$.className="";$.innerHTML=onb();return}
  const _m=document.getElementById("tmap"),_sl=_m&&_m.scrollLeft,_st=_m&&_m.scrollTop;
- document.body.classList.toggle("tbl",tab==="home"&&!!meal&&!kit&&(!!meal.res&&!meal.pick||meal.mode==="text"));$.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(kit?kitchenView():meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
+ document.body.classList.toggle("tbl",tab==="home"&&!!meal&&!kit&&(!!meal.res&&!meal.pick||meal.mode==="text")||tab==="bowl"&&!meal&&!bowl.add);$.innerHTML=(saving?`<div class="card">${saving}</div>`:"")+(tab==="home"?(kit?kitchenView():meal?mealView():home()):tab==="tree"?tree():tab==="coach"?coach():tab==="shop"?shop():tab==="bowl"?(bowl.add?addSheet():bowlView()):tab==="fridge"?fridgeView():diary());
  document.getElementById("nav").innerHTML=[["home","Домик","house"],["tree","Трюки","sprout"],["fridge","Холодильник","fridge"],["diary","Дневник","book"],["coach","Тренер","chat"]].map(([k,n,i])=>`<button data-a="tab" data-v="${k}" class="${tab===k||(k==="home"&&tab==="bowl")?"on":""}" aria-label="${n}"><img class="nim" src="navm-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""><img class="nic" src="navc-${{house:"house",sprout:"tree",fridge:"fridge",book:"book",chat:"cat"}[i]}.webp" alt=""></button>`).join("")+'<i class="nsel" aria-hidden="true"></i>';navSel();{const nv=document.getElementById("nav");if(nv&&nv.offsetHeight)document.documentElement.style.setProperty("--N",nv.offsetHeight+"px")}if(tab==="coach"){const c=document.getElementById("cmsgs");if(c)c.scrollTop=c.scrollHeight;if(_qf){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}if(tab==="home"&&!meal&&!quest&&!pick&&!wiz){placeStage();catShadow()}fitBoard();if(tab==="tree"&&!wiz){const m=document.getElementById("tmap");if(m){if(_m){m.scrollLeft=_sl;m.scrollTop=_st}else centerMap()}}}
 function reward(xp,r){S.xp+=xp;S.coins+=Math.round(xp*(1+.05*perks()));S.log.push({d:day(),xp,r});S.log=S.log.slice(-200)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
