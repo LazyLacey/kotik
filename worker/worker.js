@@ -150,7 +150,7 @@ async function run(provider, env, model, system, messages, maxTokens, cache) {
 
 
 // ===== База продуктов (D1) =====
-const FOOD_SYSTEM = " У тебя есть база продуктов и блюд пользователя и сетей (Шоколадница, Пельмения, Вкусно — и точка, Теремок, Хлебник, Буханка, Глобус, Озон и др.) — инструменты search_food и get_food. Для любой еды в маркерах ЕДА и РЕЦЕПТ сначала ищи её в базе и пиши позицию как {\"id\":\"…\",\"units\":1} (units — сколько единиц из поля unit; можно дробно, например 1.5 упаковки или 0.5 порции). Блюдо из кафе или готовую еду из магазина ищи целиком по названию и сети и бери как одну позицию; на ингредиенты раскладывай только домашнюю готовку. Если в базе ничего подходящего нет — дай позицию по-старому через ref/grams или per100 и скажи в тексте, что цифры примерные. Выбирая, смотри на калории и белок на единицу и на остаток пользователя на сегодня; можно искать с max_kcal, min_protein и sort=protein. Не выдумывай id — только те, что вернул инструмент.";
+const FOOD_SYSTEM = " У тебя есть база продуктов и блюд пользователя и сетей (Шоколадница, Пельмения, Вкусно — и точка, Теремок, Хлебник, Буханка, Глобус, Озон и др.) — инструменты search_food и get_food. Для любой еды в маркерах ЕДА и РЕЦЕПТ сначала ищи её в базе и пиши позицию как {\"id\":\"…\",\"units\":1} (units — сколько единиц из поля unit; можно дробно, например 1.5 упаковки или 0.5 порции). Блюдо из кафе или готовую еду из магазина ищи целиком по названию и сети и бери как одну позицию; на ингредиенты раскладывай только домашнюю готовку. Если в базе ничего подходящего нет — дай позицию по-старому через ref/grams или per100 и скажи в тексте, что цифры примерные; если это конкретное блюдо сети или продукт с упаковки, предложи добавить его в базу маркером ПРОДУКТ. Выбирая, смотри на калории и белок на единицу и на остаток пользователя на сегодня; можно искать с max_kcal, min_protein и sort=protein. Не выдумывай id — только те, что вернул инструмент.";
 
 const TOOLS = [
   { name: "search_food", description: "Поиск в базе продуктов и блюд. Возвращает до 15 позиций: id, название, сеть, единица (unit), КБЖУ на одну единицу.", input_schema: { type: "object", properties: {
@@ -186,6 +186,7 @@ async function foodSearch(env, who, o) {
     if (!hs.length) return [];
     where.push("(" + hs.map(() => "sname LIKE ?").join(" OR ") + ")"); hs.forEach(h => args.push("%" + h + "%"));
   }
+  if (o.barcode) { where.push("barcode = ?"); args.push(String(o.barcode).replace(/\D/g, "").slice(0, 20)); }
   if (Array.isArray(o.ids) && o.ids.length) { where.push("id IN (" + o.ids.map(() => "?").join(",") + ")"); o.ids.forEach(i => args.push(String(i))); }
   const order = o.sort === "protein" ? "(p * 1.0 / MAX(kcal, 1)) DESC" : o.sort === "kcal" ? "kcal ASC" : "(owner = 'shared') ASC, uses DESC, fav DESC, LENGTH(name) ASC";
   const lim = Math.max(1, Math.min(Number(o.limit) || 15, 50));
@@ -206,7 +207,7 @@ async function foodApi(env, who, req, url) {
   const id = decodeURIComponent(url.pathname.slice(6) || "");
   if (req.method === "GET" && !id) {
     const g = k => url.searchParams.get(k);
-    return { items: await foodSearch(env, who, { query: g("q"), brand: g("brand"), kind: g("kind"), type: g("type"), types: g("types"), max_kcal: g("max_kcal"), min_protein: g("min_p"), sort: g("sort"), limit: g("limit"), ids: g("ids") ? g("ids").split(",").slice(0, 50) : null }) };
+    return { items: await foodSearch(env, who, { query: g("q"), brand: g("brand"), kind: g("kind"), type: g("type"), types: g("types"), max_kcal: g("max_kcal"), min_protein: g("min_p"), sort: g("sort"), limit: g("limit"), barcode: g("barcode"), ids: g("ids") ? g("ids").split(",").slice(0, 50) : null }) };
   }
   if (req.method === "GET") { const r = await foodGet(env, who, id); if (!r) throw bad("not_found", 404); return { item: r }; }
   if (req.method === "DELETE") {
@@ -237,7 +238,7 @@ async function foodApi(env, who, req, url) {
     const gm = unit.match(/(\d+(?:[.,]\d+)?)\s*(г|мл)/);
     const row = [rid, who, base, name, brand, kind, unit, numOrNull(b.grams) ?? (gm ? Number(gm[1].replace(",", ".")) : null), numOrNull(b.step) ?? 1,
       kcal, numOrNull(b.p), numOrNull(b.f), numOrNull(b.c), numOrNull(b.fi), b.type ? String(b.type).slice(0, 20) : null,
-      ["manual", "photo", "barcode", "off", "web"].includes(b.src) ? b.src : "manual", b.barcode ? String(b.barcode).slice(0, 20) : null,
+      ["manual", "photo", "barcode", "off", "web", "coach"].includes(b.src) ? b.src : "manual", b.barcode ? String(b.barcode).slice(0, 20) : null,
       b.fav ? 1 : 0, b.hidden ? 1 : 0, b.note ? String(b.note).slice(0, 300) : null, norm(name + " " + (brand || "")), Math.floor(Date.now() / 1000)];
     await env.DB.prepare("INSERT OR REPLACE INTO food(id,owner,base,name,brand,kind,unit,grams,step,kcal,p,f,c,fi,type,src,barcode,fav,hidden,note,sname,updated) VALUES(" + row.map(() => "?").join(",") + ")").bind(...row).run();
     return { item: await foodGet(env, who, rid) };
